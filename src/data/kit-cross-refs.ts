@@ -2,7 +2,7 @@ import type { CrossSiteKitRef } from '../types/devotional';
 
 export const CROSS_SITE_KIT_REFS: CrossSiteKitRef[] = [
   {
-    slug: 'ganpati-atharvashirsha',
+    slug: 'ganpati-atharvashirsha-pdf',
     domain: 'mantrapdf',
     titleEn: 'Sri Ganapati Atharvashirsha (Opening Invocation)',
     titleHi: 'श्री गणपति अथर्वशीर्ष',
@@ -20,7 +20,25 @@ export const CROSS_SITE_KIT_REFS: CrossSiteKitRef[] = [
     ],
   },
   {
-    slug: 'sukhkarta-dukhharta',
+    slug: 'gayatri-mantra-pdf',
+    domain: 'mantrapdf',
+    titleEn: 'Gayatri Mantra',
+    titleHi: 'गायत्री मंत्र',
+    titleMr: 'गायत्री मंत्र',
+    originLanguage: 'sa',
+    segments: [
+      {
+        id: 'gayatri-bkit',
+        label: 'Rigveda 3.62.10',
+        hi: 'ॐ भूर्भुवः स्वः । तत्सवितुर्वरेण्यं भर्गो देवस्य धीमहि । धियो यो नः प्रचोदयात् ॥',
+        mr: 'ॐ भूर्भुवः स्वः । तत्सवितुर्वरेण्यं भर्गो देवस्य धीमहि । धियो यो नः प्रचोदयात् ॥',
+        hinglish: 'Om Bhur Bhuvah Svah, Tat-savitur varenyam bhargo devasya dhimahi, Dhiyo yo nah prachodayat.',
+        en: 'We meditate upon the supreme radiance of Savitur; may That illumine our intellect.',
+      },
+    ],
+  },
+  {
+    slug: 'sukhkarta-dukhharta-ganpati-aarti-pdf',
     domain: 'aartipdf',
     titleEn: 'Sukhkarta Dukhharta (Ganpati Aarti)',
     titleHi: 'सुखकर्ता दुःखहर्ता (गणपति आरती)',

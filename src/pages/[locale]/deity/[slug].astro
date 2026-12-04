@@ -1,0 +1,23 @@
+---
+import DeityView from '../../../views/DeityView.astro';
+import { DEITIES } from '../../../data/deities';
+import type { DeityMeta, SiteLocale } from '../../../types/devotional';
+
+export function getStaticPaths() {
+  const locales: SiteLocale[] = ['hi', 'mr', 'hinglish'];
+  return locales.flatMap((locale) =>
+    DEITIES.map((deity) => ({
+      params: { locale, slug: deity.slug },
+      props: { deity, locale },
+    }))
+  );
+}
+
+interface Props {
+  deity: DeityMeta;
+  locale: SiteLocale;
+}
+const { deity, locale } = Astro.props;
+---
+
+<DeityView deity={deity} locale={locale} />

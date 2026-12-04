@@ -1,0 +1,23 @@
+---
+import FestivalView from '../../../views/FestivalView.astro';
+import { FESTIVALS } from '../../../data/festivals';
+import type { FestivalMeta, SiteLocale } from '../../../types/devotional';
+
+export function getStaticPaths() {
+  const locales: SiteLocale[] = ['hi', 'mr', 'hinglish'];
+  return locales.flatMap((locale) =>
+    FESTIVALS.map((festival) => ({
+      params: { locale, slug: festival.slug },
+      props: { festival, locale },
+    }))
+  );
+}
+
+interface Props {
+  festival: FestivalMeta;
+  locale: SiteLocale;
+}
+const { festival, locale } = Astro.props;
+---
+
+<FestivalView festival={festival} locale={locale} />

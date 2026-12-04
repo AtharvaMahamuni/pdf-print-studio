@@ -194,8 +194,21 @@ export function initFloatingDock(): void {
     speedBtn.textContent = `${speed}x`;
   });
 
-  bellBtn?.addEventListener('click', () => playTempleBell());
-  conchBtn?.addEventListener('click', () => playShankhCall());
+  const triggerRipple = (btn: HTMLElement | null) => {
+    if (!btn) return;
+    btn.classList.remove('is-ringing');
+    void btn.offsetWidth;
+    btn.classList.add('is-ringing');
+  };
+
+  bellBtn?.addEventListener('click', () => {
+    triggerRipple(bellBtn);
+    playTempleBell();
+  });
+  conchBtn?.addEventListener('click', () => {
+    triggerRipple(conchBtn);
+    playShankhCall();
+  });
 
   shareBtn?.addEventListener('click', async () => {
     const url = window.location.href;

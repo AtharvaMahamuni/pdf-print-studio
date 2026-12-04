@@ -1,18 +1,20 @@
 ---
-import type { DevotionalDocument } from '../types/devotional';
+import type { DevotionalDocument, SiteLocale } from '../types/devotional';
 import { SITE_CONFIG } from '../data/site';
+import { localizedPath } from '../data/locales';
 import { withBase } from '../lib/url';
 
 interface Props {
   doc: DevotionalDocument;
+  locale?: SiteLocale;
 }
-const { doc } = Astro.props;
+const { doc, locale = 'en' } = Astro.props;
 const pairings = doc.ritualContext.pujaKitPairings || [];
 ---
 
 {
   pairings.length > 0 && (
-    <section class="card puja-kit-module no-print" aria-label="Complete Your Puja Kit" style="margin-top: 24px; background: var(--color-canvas-soft);">
+    <section class="card sacred-card puja-kit-module no-print" aria-label="Complete Your Puja Kit" style="margin-top: 24px; background: var(--color-canvas-soft);">
       <div class="mono-badge" style="margin-bottom: 8px;">Complete Your Puja Kit</div>
       <h2 style="margin: 0 0 6px; font-weight: 400; font-size: 1.25rem;">
         Pair with Mantras &amp; Closing Aartis
@@ -31,7 +33,7 @@ const pairings = doc.ritualContext.pujaKitPairings || [];
             </div>
             <div style="display: flex; gap: 8px; flex-wrap: wrap;">
               <a href={pair.url} class="btn-secondary btn-compact" rel="noopener">Read</a>
-              <a href={withBase(`/booklet-builder?kit=${doc.slug},${pair.slug}`)} class="btn-primary btn-compact">
+              <a href={withBase(`${localizedPath(locale, '/booklet-builder')}?kit=${doc.slug},${pair.slug}`)} class="btn-primary btn-compact">
                 + Add to Songbook PDF
               </a>
             </div>

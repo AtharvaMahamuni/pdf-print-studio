@@ -4,7 +4,7 @@ export function resolveTodayPanchang(date = new Date()) {
   return {
     heading: `${dayName} · Satsang & Abhang Songbook`,
     subtitle: 'Bundle 3+ Bhajans or Abhangs to automatically generate a Cover Page + Table of Contents PDF.',
-    slugs: ['haripath', 'sundar-te-dhyan', 'achyutam-keshavam', 'vaishnava-jana-to'],
+    slugs: ['haripath-abhang-pdf', 'sundar-te-dhyan-abhang-pdf', 'achyutam-keshavam-bhajan-pdf', 'vaishnava-jana-to-bhajan-pdf'],
     festivalUrl: '/festival/ekadashi',
   };
 }

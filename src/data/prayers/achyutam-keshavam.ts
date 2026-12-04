@@ -3,9 +3,8 @@ import type { DevotionalDocument } from '../../types/devotional';
 export const achyutamKeshavam: DevotionalDocument = {
   id: 'bhajan-achyutam-keshavam',
   domain: 'bhajanpdf',
-  slug: 'achyutam-keshavam',
-  pdfSlug: 'achyutam-keshavam-pdf',
-  aliases: ['achyutam keshavam krishna damodaram'],
+  slug: 'achyutam-keshavam-bhajan-pdf',
+  aliases: ['achyutam keshavam pdf', 'achyutam keshavam krishna damodaram'],
   category: 'bhajan',
   originLanguage: 'hi',
   deitySlugs: ['krishna', 'vishnu'],
@@ -18,11 +17,19 @@ export const achyutamKeshavam: DevotionalDocument = {
     hi: 'अच्युतम केशवम कृष्ण दामोदरम्',
     mr: 'अच्युतम केशवम कृष्ण दामोदरम्',
     hinglish: 'Achyutam Keshavam Krishna Damodaram',
-    en: 'Achyutam Keshavam — Devotional Krishna Bhajan',
+    en: 'Achyutam Keshavam Bhajan PDF',
+  },
+  seoTitles: {
+    en: 'Achyutam Keshavam Bhajan PDF — Krishna Lyrics & Print | BhajanPDF',
+    hi: 'अच्युतम केशवम कृष्ण दामोदरम् भजन PDF (हिंदी बोल व अर्थ) | BhajanPDF',
+    mr: 'अच्युतम केशवम कृष्ण दामोदरम् मराठी व हिंदी PDF | BhajanPDF',
+    hinglish: 'Achyutam Keshavam Krishna Damodaram Lyrics & PDF | BhajanPDF',
   },
   seoDescriptions: {
-    main: 'Read Achyutam Keshavam Krishna Damodaram lyrics in Hindi, Marathi, Hinglish, and English with Raga notes and Bhavarth.',
-    pdf: 'Download vector Achyutam Keshavam PDF for Krishna Janmashtami and Bhajan Mandal booklets.',
+    en: 'Read and download Achyutam Keshavam Krishna Damodaram Bhajan PDF in Hindi, Marathi, Hinglish, and English.',
+    hi: 'श्रीकृष्ण भजन अच्युतम केशवम कृष्ण दामोदरम् संपूर्ण हिंदी बोल, भावार्थ व वेक्टर A4 PDF डाउनलोड करें।',
+    mr: 'अच्युतम केशवम कृष्ण दामोदरम् श्रीकृष्ण भजन मराठी, हिंदी व हिंग्लिशमध्ये वाचा आणि PDF डाउनलोड करा.',
+    hinglish: 'Achyutam Keshavam Krishna Damodaram lyrics Hinglish aur Hindi mein padhein aur free PDF download karein.',
   },
   segments: [
     {
@@ -47,13 +54,13 @@ export const achyutamKeshavam: DevotionalDocument = {
   ],
   ritualContext: {
     whenToRecite: 'Sung in family bhajans, Janmashtami evenings, and joyful group satsangs.',
-    traditionalSequenceNextSlug: 'vaishnava-jana-to',
+    traditionalSequenceNextSlug: 'vaishnava-jana-to-bhajan-pdf',
     pujaKitPairings: [
       {
         domain: 'aartipdf',
-        slug: 'sukhkarta-dukhharta',
-        label: 'Close Satsang with Aarti on AartiPDF.in',
-        url: 'https://aartipdf.in/sukhkarta-dukhharta',
+        slug: 'sukhkarta-dukhharta-ganpati-aarti-pdf',
+        label: 'Close Satsang with Aarti on AartiPDF',
+        url: 'https://atharvamahamuni.github.io/pdf-booklet-maker/sukhkarta-dukhharta-ganpati-aarti-pdf/',
       },
     ],
     scienceAndMindfulnessNote: 'Call-and-response refrain structure creates effortless emotional warmth during group singing.',

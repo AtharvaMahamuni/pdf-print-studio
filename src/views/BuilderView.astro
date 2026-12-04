@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PdfCustomizer from '../components/PdfCustomizer.astro';
+import { PRAYERS } from '../data/prayers';
+import { SITE_CONFIG } from '../data/site';
+import { SITE_UI, localizedPath } from '../data/locales';
+import type { SiteLocale } from '../types/devotional';
+
+interface Props {
+  locale: SiteLocale;
+}
+const { locale } = Astro.props;
+const ui = SITE_UI[locale];
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: `${SITE_CONFIG.brandName} Satsang Songbook Generator`,
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Any',
+  url: `${SITE_CONFIG.canonicalOrigin}${localizedPath(locale, '/booklet-builder')}`,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
+};
+---
+
+<BaseLayout title={`${ui.navBuilder} (${locale.toUpperCase()}) | ${SITE_CONFIG.brandName}`} description={`${ui.customizePdfSub} (${locale})`} baseRoutePath="/booklet-builder" locale={locale} jsonLd={jsonLd} activeNav="builder">
+  <h1 style="margin: 0 0 12px; font-weight: 400; letter-spacing: -0.02em; font-size: clamp(1.6rem, 3.2vw, 2.2rem);">
+    {ui.customizePdfHeading}
+  </h1>
+  <PdfCustomizer
+    title={ui.navBuilder}
+    subtitle={ui.customizePdfSub}
+    initialDocs={[PRAYERS[0], PRAYERS[1], PRAYERS[2]]}
+    allDomainDocs={PRAYERS}
+    isBookletBuilder={true}
+    locale={locale}
+  />
+</BaseLayout>

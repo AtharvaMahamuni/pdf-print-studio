@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { PRAYERS } from '../data/prayers';
+import { SITE_UI, localizedPath } from '../data/locales';
+import type { FestivalMeta, SiteLocale } from '../types/devotional';
+import { withBase } from '../lib/url';
+
+interface Props {
+  festival: FestivalMeta;
+  locale: SiteLocale;
+}
+
+const { festival, locale } = Astro.props;
+const ui = SITE_UI[locale];
+const docs = festival.recommendedSlugs
+  .map((s) => PRAYERS.find((p) => p.slug === s))
+  .filter((d): d is NonNullable<typeof d> => Boolean(d));
+const displayName = locale === 'mr' ? festival.name.mr : locale === 'hi' ? festival.name.hi : festival.name.en;
+const descByLocale: Record<SiteLocale, string> = {
+  en: `${festival.name.en}: ${festival.summary}`,
+  hi: `${festival.name.hi} सत्संग भजन संग्रह व वेक्टर A4 PDF पुस्तिका हिंदी और मराठी में डाउनलोड करें।`,
+  mr: `${festival.name.mr} संपूर्ण अभंग क्रम अनुक्रमणिकेसह मराठी बाळबोध PDF पुस्तिका डाउनलोड करा.`,
+  hinglish: `${festival.name.en} (${festival.name.hi}) satsang bhajan mandal songbook aur free PDF download karein.`,
+};
+---
+
+<BaseLayout title={`${displayName} PDF (${locale.toUpperCase()}) | BhajanPDF`} description={descByLocale[locale]} baseRoutePath={`/festival/${festival.slug}`} locale={locale} activeNav="festivals">
+  <header class="sacred-hero" style="margin-bottom: 20px;">
+    <div class="mono-badge" style="margin-bottom: 8px;">Satsang Collection</div>
+    <h1 style="margin: 0 0 6px; font-weight: 400; font-size: clamp(1.6rem, 3vw, 2.2rem);">
+      {displayName} ({festival.name.hi})
+    </h1>
+    <p style="margin: 0 0 14px; color: var(--color-body); max-width: 65ch;">{festival.summary}</p>
+    <a href={withBase(`${localizedPath(locale, '/booklet-builder')}?kit=${festival.recommendedSlugs.join(',')}`)} class="btn-primary">
+      {ui.bundlePdf}
+    </a>
+  </header>
+
+  <div class="grid-cards">
+    {
+      docs.map((p, idx) => (
+        <article class="card sacred-card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 12px;">
+          <div>
+            <div class="mono-badge" style="margin-bottom: 8px;">Track {idx + 1}</div>
+            <h2 class="deva-title" lang={p.originLanguage === 'mr' ? 'mr' : 'hi'} style="margin: 0 0 4px; font-size: 1.25rem;">
+              <a href={withBase(localizedPath(locale, `/${p.slug}`))} style="text-decoration: none;">{p.titles.mr}</a>
+            </h2>
+            <p style="margin: 0; font-size: 0.875rem; color: var(--color-body);">{p.titles.en}</p>
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <a href={withBase(localizedPath(locale, `/${p.slug}`))} class="btn-secondary btn-compact">{ui.readAndPdfCta}</a>
+            <a href={withBase(`${localizedPath(locale, `/${p.slug}`)}#pdf-download-section`)} class="btn-primary btn-compact">{ui.downloadPdfCta}</a>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</BaseLayout>

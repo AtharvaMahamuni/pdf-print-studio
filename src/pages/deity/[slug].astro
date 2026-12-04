@@ -1,9 +1,6 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
+import DeityView from '../../views/DeityView.astro';
 import { DEITIES } from '../../data/deities';
-import { getPrayersByDeity } from '../../data/prayers';
-import { SITE_CONFIG } from '../../data/site';
-import { withBase } from '../../lib/url';
 import type { DeityMeta } from '../../types/devotional';
 
 export function getStaticPaths() {
@@ -16,49 +13,7 @@ export function getStaticPaths() {
 interface Props {
   deity: DeityMeta;
 }
-
 const { deity } = Astro.props;
-const docs = getPrayersByDeity(deity.slug);
-const canonicalUrl = `${SITE_CONFIG.canonicalOrigin}/deity/${deity.slug}`;
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'CollectionPage',
-  name: `${deity.name.en} Bhajans & Abhangs PDF`,
-  url: canonicalUrl,
-};
 ---
 
-<BaseLayout
-  title={`${deity.name.en} Bhajans, Abhangs & PDFs | ${SITE_CONFIG.brandName}`}
-  description={deity.summary}
-  canonicalPath={`/deity/${deity.slug}`}
-  jsonLd={jsonLd}
-  activeNav="deities"
->
-  <header style="margin-bottom: 20px;">
-    <div class="mono-badge" style="margin-bottom: 8px;">{deity.recommendedDay}</div>
-    <h1 style="margin: 0 0 6px; font-weight: 400; font-size: clamp(1.6rem, 3vw, 2.2rem);">
-      {deity.name.en} ({deity.name.hi})
-    </h1>
-    <p style="margin: 0; color: var(--color-body); max-width: 65ch;">{deity.summary}</p>
-  </header>
-
-  <div class="grid-cards">
-    {
-      docs.map((p) => (
-        <article class="card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 12px;">
-          <div>
-            <h2 class="deva-title" lang={p.originLanguage === 'mr' ? 'mr' : 'hi'} style="margin: 0 0 4px; font-size: 1.25rem;">
-              <a href={withBase(`/${p.slug}`)} style="text-decoration: none;">{p.titles.mr}</a>
-            </h2>
-            <p style="margin: 0; font-size: 0.875rem; color: var(--color-body);">{p.titles.en}</p>
-          </div>
-          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-            <a href={withBase(`/${p.slug}`)} class="btn-secondary btn-compact">Read</a>
-            <a href={withBase(`/${p.pdfSlug}`)} class="btn-primary btn-compact">PDF</a>
-          </div>
-        </article>
-      ))
-    }
-  </div>
-</BaseLayout>
+<DeityView deity={deity} locale="en" />

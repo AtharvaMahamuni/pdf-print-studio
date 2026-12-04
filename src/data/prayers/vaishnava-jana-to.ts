@@ -3,9 +3,8 @@ import type { DevotionalDocument } from '../../types/devotional';
 export const vaishnavaJanaTo: DevotionalDocument = {
   id: 'bhajan-vaishnava-jana-to',
   domain: 'bhajanpdf',
-  slug: 'vaishnava-jana-to',
-  pdfSlug: 'vaishnava-jana-to-pdf',
-  aliases: ['vaishnav jan to', 'narsinh mehta bhajan'],
+  slug: 'vaishnava-jana-to-bhajan-pdf',
+  aliases: ['vaishnava jana to pdf', 'vaishnav jan to', 'narsinh mehta bhajan'],
   category: 'bhajan',
   originLanguage: 'hi',
   deitySlugs: ['vishnu', 'vitthal'],
@@ -18,11 +17,19 @@ export const vaishnavaJanaTo: DevotionalDocument = {
     hi: 'वैष्णव जन तो तेने कहिये',
     mr: 'वैष्णव जन तो तेने कहिये',
     hinglish: 'Vaishnava Jana To Tene Kahiye',
-    en: 'Vaishnava Jana To — Sant Narsinh Mehta',
+    en: 'Vaishnava Jana To Bhajan PDF',
+  },
+  seoTitles: {
+    en: 'Vaishnava Jana To Bhajan PDF — Sant Narsinh Mehta Lyrics | BhajanPDF',
+    hi: 'वैष्णव जन तो तेने कहिये भजन PDF (हिंदी अर्थ सहित) | BhajanPDF',
+    mr: 'वैष्णव जन तो भजन मराठी व हिंदी PDF | BhajanPDF',
+    hinglish: 'Vaishnava Jana To Tene Kahiye Lyrics & PDF | BhajanPDF',
   },
   seoDescriptions: {
-    main: 'Read Vaishnava Jana To by Sant Narsinh Mehta in Devanagari, Hinglish, and English with Bhavarth and Raga/Taal notes.',
-    pdf: 'Download vector Vaishnava Jana To PDF standalone or inside an Auto-Indexed Satsang Songbook.',
+    en: 'Read and download Vaishnava Jana To Bhajan PDF by Sant Narsinh Mehta in Hindi, Marathi, Hinglish, and English.',
+    hi: 'संत नरसी मेहता रचित वैष्णव जन तो तेने कहिये संपूर्ण हिंदी बोल, अर्थ व A4 PDF डाउनलोड करें।',
+    mr: 'वैष्णव जन तो तेने कहिये भजन मराठी, हिंदी व हिंग्लिशमध्ये वाचा आणि सत्संग पुस्तिकेत डाउनलोड करा.',
+    hinglish: 'Vaishnava Jana To Tene Kahiye lyrics aur free PDF Hinglish & Hindi mein download karein.',
   },
   segments: [
     {
@@ -50,9 +57,9 @@ export const vaishnavaJanaTo: DevotionalDocument = {
     pujaKitPairings: [
       {
         domain: 'mantrapdf',
-        slug: 'gayatri-mantra',
-        label: 'Pair with Gayatri Mantra on MantraPDF.in',
-        url: 'https://mantrapdf.in/gayatri-mantra',
+        slug: 'gayatri-mantra-pdf',
+        label: 'Pair with Gayatri Mantra on MantraPDF',
+        url: 'https://atharvamahamuni.github.io/pdf-generator/gayatri-mantra-pdf/',
       },
     ],
     scienceAndMindfulnessNote: 'Reflective lyrics cultivate empathy, humility, and emotional regulation.',

@@ -1,22 +1,31 @@
 ---
 import { resolveTodayPanchang } from '../data/panchang';
+import { SITE_UI, localizedPath } from '../data/locales';
+import type { SiteLocale } from '../types/devotional';
 import { withBase } from '../lib/url';
 
+interface Props {
+  locale?: SiteLocale;
+}
+const { locale = 'en' } = Astro.props;
+const ui = SITE_UI[locale];
 const initialPanchang = resolveTodayPanchang(new Date());
 ---
 
-<section class="panchang-strip" aria-label="Today's Panchang & Ritual Sequence">
+<section class="panchang-strip" aria-label={ui.todayLabel}>
   <div>
-    <div class="mono-badge" style="margin-bottom: 6px;">Today's Sequence</div>
+    <div class="mono-badge" style="margin-bottom: 6px;">{ui.todayLabel}</div>
     <div id="panchang-heading" style="font-weight: 600; font-size: 1rem;">{initialPanchang.heading}</div>
     <p id="panchang-subtitle" style="margin: 4px 0 0; font-size: 0.875rem; color: var(--color-body);">
       {initialPanchang.subtitle}
     </p>
   </div>
   <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-    <a href={withBase(initialPanchang.festivalUrl)} class="btn-secondary">View Sequence</a>
-    <a href={withBase(`/booklet-builder?kit=${initialPanchang.slugs.join(',')}`)} class="btn-primary">
-      Bundle Puja PDF
+    <a href={withBase(localizedPath(locale, initialPanchang.festivalUrl))} class="btn-secondary">
+      {ui.viewSequence}
+    </a>
+    <a href={withBase(`${localizedPath(locale, '/booklet-builder')}?kit=${initialPanchang.slugs.join(',')}`)} class="btn-primary">
+      {ui.bundlePdf}
     </a>
   </div>
 </section>

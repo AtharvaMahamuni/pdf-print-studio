@@ -3,9 +3,8 @@ import type { DevotionalDocument } from '../../types/devotional';
 export const sundarTeDhyan: DevotionalDocument = {
   id: 'bhajan-sundar-te-dhyan',
   domain: 'bhajanpdf',
-  slug: 'sundar-te-dhyan',
-  pdfSlug: 'sundar-te-dhyan-pdf',
-  aliases: ['tukaram abhang', 'sundar te dhyan ubhe vitevari'],
+  slug: 'sundar-te-dhyan-abhang-pdf',
+  aliases: ['sundar te dhyan pdf', 'tukaram abhang', 'sundar te dhyan ubhe vitevari'],
   category: 'abhang',
   originLanguage: 'mr',
   deitySlugs: ['vitthal', 'krishna'],
@@ -18,11 +17,19 @@ export const sundarTeDhyan: DevotionalDocument = {
     hi: 'सुंदर तें ध्यान उभे विटेवरी',
     mr: 'सुंदर तें ध्यान उभे विटेवरी',
     hinglish: 'Sundar Te Dhyan Ubhe Vitevari',
-    en: 'Sundar Te Dhyan — Sant Tukaram Vitthal Abhang',
+    en: 'Sundar Te Dhyan Abhang PDF — Sant Tukaram',
+  },
+  seoTitles: {
+    en: 'Sundar Te Dhyan Abhang PDF — Sant Tukaram Lyrics & Print | BhajanPDF',
+    hi: 'सुंदर तें ध्यान उभे विटेवरी अभंग PDF (हिंदी व मराठी) | BhajanPDF',
+    mr: 'सुंदर ते ध्यान उभे विटेवरी — संत तुकाराम अभंग मराठी PDF | BhajanPDF',
+    hinglish: 'Sundar Te Dhyan Ubhe Vitevari Lyrics & PDF | BhajanPDF',
   },
   seoDescriptions: {
-    main: 'Read Sant Tukaram’s Sundar Te Dhyan Abhang in Marathi Balbodh, Hindi, Hinglish, and English with Bhavarth and Raga notes.',
-    pdf: 'Download vector Sundar Te Dhyan Abhang PDF for Ekadashi, Warkari satsang, and Pandharpur Vitthal bhajan booklets.',
+    en: 'Read and download Sant Tukaram Sundar Te Dhyan Abhang PDF in Marathi Balbodh, Hindi, Hinglish, and English.',
+    hi: 'संत तुकाराम महाराज रचित विठ्ठल अभंग सुंदर तें ध्यान हिंदी व मराठी अर्थ सहित पढ़ें व PDF डाउनलोड करें।',
+    mr: 'संत तुकाराम महाराजांचा प्रसिद्ध अभंग सुंदर ते ध्यान उभे विटेवरी मराठी बाळबोध PDF व भावारथासह वाचा.',
+    hinglish: 'Sundar Te Dhyan Ubhe Vitevari Sant Tukaram abhang lyrics aur PDF download karein.',
   },
   segments: [
     {
@@ -39,13 +46,13 @@ export const sundarTeDhyan: DevotionalDocument = {
   ],
   ritualContext: {
     whenToRecite: 'Sung at the opening of Pandharpur Vitthal bhajans, Ashadhi/Kartiki Ekadashi, and evening satsangs.',
-    traditionalSequenceNextSlug: 'achyutam-keshavam',
+    traditionalSequenceNextSlug: 'achyutam-keshavam-bhajan-pdf',
     pujaKitPairings: [
       {
         domain: 'aartipdf',
-        slug: 'sukhkarta-dukhharta',
-        label: 'Pair with Sukhkarta Dukhharta on AartiPDF.in',
-        url: 'https://aartipdf.in/sukhkarta-dukhharta',
+        slug: 'sukhkarta-dukhharta-ganpati-aarti-pdf',
+        label: 'Pair with Sukhkarta Dukhharta on AartiPDF',
+        url: 'https://atharvamahamuni.github.io/pdf-booklet-maker/sukhkarta-dukhharta-ganpati-aarti-pdf/',
       },
     ],
     scienceAndMindfulnessNote: 'Visualizing a steady, calm posture ("ubhe vitevari") anchors meditative imagery alongside devotional singing.',

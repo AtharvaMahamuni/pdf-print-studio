@@ -1,0 +1,14 @@
+---
+import BuilderView from '../../views/BuilderView.astro';
+import type { SiteLocale } from '../../types/devotional';
+
+export function getStaticPaths() {
+  return (['hi', 'mr', 'hinglish'] as const).map((locale) => ({
+    params: { locale },
+  }));
+}
+
+const { locale } = Astro.params as { locale: SiteLocale };
+---
+
+<BuilderView locale={locale} />

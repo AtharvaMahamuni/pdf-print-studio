@@ -1,10 +1,8 @@
 ---
-import { withBase } from '../lib/url';
-
 interface Props {
-  pdfSlug: string;
+  pdfTarget?: string;
 }
-const { pdfSlug } = Astro.props;
+const { pdfTarget = '#pdf-download-section' } = Astro.props;
 ---
 
 <aside class="floating-dock no-print" aria-label="Hands-free recitation controls">
@@ -27,7 +25,7 @@ const { pdfSlug } = Astro.props;
     <button type="button" id="dock-conch-btn" class="btn-secondary btn-compact" aria-label="Play Shankh conch sound">
       Shankh
     </button>
-    <a href={withBase(`/${pdfSlug}`)} class="btn-primary btn-compact">PDF</a>
+    <a href={pdfTarget} class="btn-primary btn-compact">PDF</a>
     <button type="button" id="dock-share-btn" class="btn-secondary btn-compact">Share</button>
   </div>
 </aside>

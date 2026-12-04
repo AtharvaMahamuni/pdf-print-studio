@@ -1,33 +1,5 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import PdfCustomizer from '../components/PdfCustomizer.astro';
-import { PRAYERS } from '../data/prayers';
-import { SITE_CONFIG } from '../data/site';
-
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'WebApplication',
-  name: `${SITE_CONFIG.brandName} Auto-Indexed Satsang Songbook`,
-  applicationCategory: 'UtilitiesApplication',
-  operatingSystem: 'Any',
-  url: `${SITE_CONFIG.canonicalOrigin}/booklet-builder`,
-  offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
-};
+import BuilderView from '../views/BuilderView.astro';
 ---
 
-<BaseLayout
-  title={`Auto-Indexed Satsang Songbook PDF Builder | ${SITE_CONFIG.brandName}`}
-  description="Bundle 3+ Bhajans and Sant Abhangs to automatically generate a Cover Page + Table of Contents vector A4 PDF booklet."
-  canonicalPath="/booklet-builder"
-  jsonLd={jsonLd}
-  activeNav="builder"
->
-  <PdfCustomizer
-    title="Satsang Songbook PDF Generator"
-    subtitle="Bundling 3+ Bhajans or Abhangs automatically adds a Cover Page & numbered Table of Contents for group singing."
-    initialDocs={PRAYERS}
-    allDomainDocs={PRAYERS}
-    isBookletBuilder={true}
-    defaultAvartanGrid={false}
-  />
-</BaseLayout>
+<BuilderView locale="en" />

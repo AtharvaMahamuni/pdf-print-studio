@@ -1,28 +1,53 @@
 ---
 import { SITE_CONFIG } from '../data/site';
+import {
+  LOCALE_SHORT_LABEL,
+  SITE_LOCALES,
+  SITE_UI,
+  localizedPath,
+} from '../data/locales';
+import type { SiteLocale } from '../types/devotional';
 import { withBase } from '../lib/url';
+import SacredDecor from './SacredDecor.astro';
 
 interface Props {
   activeNav?: string;
+  locale?: SiteLocale;
+  baseRoutePath?: string;
 }
-const { activeNav } = Astro.props;
+const { activeNav, locale = 'en', baseRoutePath = '/' } = Astro.props;
+const ui = SITE_UI[locale];
 ---
 
 <header class="top-utility-bar no-print">
   <div class="container top-bar-inner">
-    <a href={withBase('/')} class="brand-link">
-      <span class="brand-dot" aria-hidden="true"></span>
+    <a href={withBase(localizedPath(locale, '/'))} class="brand-link">
+      <SacredDecor variant="diya" />
       <span>{SITE_CONFIG.brandName}</span>
     </a>
 
     <nav class="nav-links" aria-label="Primary navigation">
-      <a href={withBase('/')} aria-current={activeNav === 'home' ? 'page' : undefined}>Bhajans</a>
-      <a href={withBase('/deity/vitthal')} aria-current={activeNav === 'deities' ? 'page' : undefined}>Deities</a>
-      <a href={withBase('/festival/ekadashi')} aria-current={activeNav === 'festivals' ? 'page' : undefined}>Satsangs</a>
-      <a href={withBase('/booklet-builder')} aria-current={activeNav === 'builder' ? 'page' : undefined}>Songbook Builder</a>
+      <a href={withBase(localizedPath(locale, '/'))} aria-current={activeNav === 'home' ? 'page' : undefined}>{ui.navMain}</a>
+      <a href={withBase(localizedPath(locale, '/deity/ganesh'))} aria-current={activeNav === 'deities' ? 'page' : undefined}>{ui.navDeities}</a>
+      <a href={withBase(localizedPath(locale, '/festival/ganeshotsav'))} aria-current={activeNav === 'festivals' ? 'page' : undefined}>{ui.navFestivals}</a>
+      <a href={withBase(localizedPath(locale, '/booklet-builder'))} aria-current={activeNav === 'builder' ? 'page' : undefined}>{ui.navBuilder}</a>
     </nav>
 
     <div class="utility-controls">
+      <div class="site-locale-pills" role="navigation" aria-label="Site language">
+        {
+          SITE_LOCALES.map((loc) => (
+            <a
+              href={withBase(localizedPath(loc, baseRoutePath))}
+              class="locale-pill"
+              aria-current={loc === locale ? 'true' : undefined}
+              lang={loc === 'hi' ? 'hi' : loc === 'mr' ? 'mr' : 'en'}
+            >
+              {LOCALE_SHORT_LABEL[loc]}
+            </a>
+          ))
+        }
+      </div>
       <button type="button" id="font-dec" class="btn-icon btn-compact" aria-label="Decrease reading font size">अ−</button>
       <button type="button" id="font-inc" class="btn-icon btn-compact" aria-label="Increase reading font size">अ+</button>
       <button type="button" id="script-face-toggle" class="btn-icon btn-compact" aria-pressed="false" aria-label="Toggle Devanagari Serif or Sans typeface">Sans</button>

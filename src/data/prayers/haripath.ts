@@ -3,9 +3,8 @@ import type { DevotionalDocument } from '../../types/devotional';
 export const haripath: DevotionalDocument = {
   id: 'bhajan-haripath',
   domain: 'bhajanpdf',
-  slug: 'haripath',
-  pdfSlug: 'haripath-pdf',
-  aliases: ['dnyaneshwar haripath', 'devaachiye dwari'],
+  slug: 'haripath-abhang-pdf',
+  aliases: ['haripath pdf', 'dnyaneshwar haripath', 'devaachiye dwari'],
   category: 'abhang',
   originLanguage: 'mr',
   deitySlugs: ['vitthal', 'vishnu'],
@@ -18,11 +17,19 @@ export const haripath: DevotionalDocument = {
     hi: 'श्री हरिपाठ (अभंग १)',
     mr: 'श्री हरिपाठ (अभंग १ — देवाचिये द्वारीं)',
     hinglish: 'Shri Haripath (Abhang 1 — Sant Dnyaneshwar)',
-    en: 'Haripath — Opening Abhang by Sant Dnyaneshwar',
+    en: 'Haripath Abhang PDF — Sant Dnyaneshwar',
+  },
+  seoTitles: {
+    en: 'Haripath Abhang PDF — Marathi, Hindi & Meaning | BhajanPDF',
+    hi: 'श्री हरिपाठ PDF (संत ज्ञानेश्वर अभंग व हिंदी भावार्थ) | BhajanPDF',
+    mr: 'संत ज्ञानेश्वर श्री हरिपाठ मराठी PDF (अभंग १ व अर्थ) | BhajanPDF',
+    hinglish: 'Haripath PDF in Marathi & Hinglish — Devaachiye Dwari | BhajanPDF',
   },
   seoDescriptions: {
-    main: 'Read Sant Dnyaneshwar Haripath Abhang 1 (Devaachiye Dwari) in Marathi Balbodh, Hindi, Hinglish, and English with Bhavarth and Raga/Taal notes.',
-    pdf: 'Download vector Haripath PDF in Marathi Balbodh, Hindi, or dual-language A4 format for Warkari satsang and Ekadashi.',
+    en: 'Read and download Sant Dnyaneshwar Haripath PDF in Marathi Balbodh, Hindi, Hinglish, and English with Bhavarth and Raga/Taal notes.',
+    hi: 'संत ज्ञानेश्वर महाराज रचित श्री हरिपाठ (देवाचिये द्वारीं) हिंदी व मराठी अर्थ सहित पढ़ें एवं A4 PDF डाउनलोड करें।',
+    mr: 'संत ज्ञानेश्वर महाराजांचा पावन श्री हरिपाठ (अभंग १) मराठी बाळबोध PDF, अर्थ व राग-तालासह डाउनलोड करा.',
+    hinglish: 'Haripath PDF (Devaachiye Dwari) Marathi, Hindi aur Hinglish mein arth ke saath free download karein.',
   },
   segments: [
     {
@@ -41,19 +48,19 @@ export const haripath: DevotionalDocument = {
   ],
   ritualContext: {
     whenToRecite: 'Recited daily during evening Warkari Bhajan Mandal gatherings and on Ekadashi.',
-    traditionalSequenceNextSlug: 'sundar-te-dhyan',
+    traditionalSequenceNextSlug: 'sundar-te-dhyan-abhang-pdf',
     pujaKitPairings: [
       {
         domain: 'aartipdf',
-        slug: 'sukhkarta-dukhharta',
-        label: 'Pair with Sukhkarta Dukhharta on AartiPDF.in',
-        url: 'https://aartipdf.in/sukhkarta-dukhharta',
+        slug: 'sukhkarta-dukhharta-ganpati-aarti-pdf',
+        label: 'Pair with Sukhkarta Dukhharta on AartiPDF',
+        url: 'https://atharvamahamuni.github.io/pdf-booklet-maker/sukhkarta-dukhharta-ganpati-aarti-pdf/',
       },
       {
         domain: 'mantrapdf',
-        slug: 'gayatri-mantra',
-        label: 'Pair with Gayatri Mantra on MantraPDF.in',
-        url: 'https://mantrapdf.in/gayatri-mantra',
+        slug: 'gayatri-mantra-pdf',
+        label: 'Pair with Gayatri Mantra on MantraPDF',
+        url: 'https://atharvamahamuni.github.io/pdf-generator/gayatri-mantra-pdf/',
       },
     ],
     scienceAndMindfulnessNote:

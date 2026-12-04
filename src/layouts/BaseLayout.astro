@@ -3,32 +3,50 @@ import '../styles/tokens.css';
 import '../styles/devanagari.css';
 import '../styles/global.css';
 import { SITE_CONFIG } from '../data/site';
+import {
+  LOCALE_HREFLANG,
+  LOCALE_HTML_LANG,
+  SITE_LOCALES,
+  localizedPath,
+} from '../data/locales';
+import type { SiteLocale } from '../types/devotional';
 import TopUtilityBar from '../components/TopUtilityBar.astro';
 
 interface Props {
   title: string;
   description: string;
-  canonicalPath: string;
+  baseRoutePath: string;
+  locale?: SiteLocale;
   jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
   activeNav?: string;
 }
 
-const { title, description, canonicalPath, jsonLd, activeNav } = Astro.props;
+const { title, description, baseRoutePath, locale = 'en', jsonLd, activeNav } = Astro.props;
 const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || SITE_CONFIG.canonicalOrigin;
 const baseUrl = import.meta.env.BASE_URL === '/' ? '' : import.meta.env.BASE_URL.replace(/\/$/, '');
-const canonicalHref = `${siteOrigin}${baseUrl}${canonicalPath === '/' ? '/' : canonicalPath}`;
+const canonicalHref = `${siteOrigin}${baseUrl}${localizedPath(locale, baseRoutePath)}`;
 const faviconHref = `${baseUrl}/favicon.svg`;
 const schemas = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={LOCALE_HTML_LANG[locale]}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalHref} />
+    {
+      SITE_LOCALES.map((loc) => (
+        <link
+          rel="alternate"
+          hreflang={LOCALE_HREFLANG[loc]}
+          href={`${siteOrigin}${baseUrl}${localizedPath(loc, baseRoutePath)}`}
+        />
+      ))
+    }
+    <link rel="alternate" hreflang="x-default" href={`${siteOrigin}${baseUrl}${localizedPath('en', baseRoutePath)}`} />
     <link rel="icon" type="image/svg+xml" href={faviconHref} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
@@ -41,33 +59,27 @@ const schemas = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
       (() => {
         try {
           const root = document.documentElement;
-          const theme = localStorage.getItem('ab_theme');
-          if (theme === 'sandhya') root.dataset.theme = 'sandhya';
+          if (localStorage.getItem('ab_theme') === 'sandhya') root.dataset.theme = 'sandhya';
           const scale = localStorage.getItem('ab_scale');
           if (scale) root.style.setProperty('--reader-scale', scale);
-          const face = localStorage.getItem('ab_script_face');
-          if (face === 'sans') root.dataset.scriptFace = 'sans';
+          if (localStorage.getItem('ab_script_face') === 'sans') root.dataset.scriptFace = 'sans';
         } catch {}
       })();
     </script>
-    {
-      schemas.map((schema) => (
-        <script type="application/ld+json" set:html={JSON.stringify(schema)} />
-      ))
-    }
+    {schemas.map((schema) => <script type="application/ld+json" set:html={JSON.stringify(schema)} />)}
   </head>
   <body>
     <a class="sr-only" href="#main-content">Skip to main content</a>
-    <TopUtilityBar activeNav={activeNav} />
-    <main id="main-content" class="container" style="padding-top: 24px; padding-bottom: 40px;">
+    <TopUtilityBar activeNav={activeNav} locale={locale} baseRoutePath={baseRoutePath} />
+    <main id="main-content" class="container" style="padding-top: 20px; padding-bottom: 40px;">
       <slot />
     </main>
     <footer class="container no-print" style="border-top: 1px solid var(--color-hairline); padding-top: 20px; padding-bottom: 24px; font-size: 0.875rem; color: var(--color-muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;">
-      <span>{SITE_CONFIG.brandName} · Distraction-free devotional reading &amp; client-side vector PDFs.</span>
-      <span style="display: flex; gap: 16px;">
+      <span>{SITE_CONFIG.brandName} · Distraction-free Aartis &amp; client-side vector PDFs.</span>
+      <span style="display: flex; gap: 16px; flex-wrap: wrap;">
         <a href={`${baseUrl}/about`}>About</a>
         <a href={`${baseUrl}/privacy`}>Privacy</a>
-        <a href={`${baseUrl}/booklet-builder`}>PDF Booklet Builder</a>
+        <a href={`${baseUrl}${localizedPath(locale, '/booklet-builder')}`}>Sequence Builder</a>
       </span>
     </footer>
     <script>

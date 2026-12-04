@@ -1,6 +1,7 @@
 export type DomainKey = 'aartipdf' | 'bhajanpdf' | 'mantrapdf';
 
 export type LanguageCode = 'hi' | 'mr' | 'hinglish' | 'en';
+export type SiteLocale = 'en' | 'hi' | 'mr' | 'hinglish';
 
 export type SegmentSectionType =
   | 'shanti_mantra'
@@ -33,8 +34,8 @@ export interface TextSegment {
 export interface DevotionalDocument {
   id: string;
   domain: DomainKey;
+  /** Primary SEO-friendly canonical slug e.g. "sri-suktam-pdf" */
   slug: string;
-  pdfSlug: string;
   aliases: string[];
   category:
     | 'aarti'
@@ -57,10 +58,8 @@ export interface DevotionalDocument {
     hinglish: string;
     en: string;
   };
-  seoDescriptions: {
-    main: string;
-    pdf: string;
-  };
+  seoTitles?: Record<SiteLocale, string>;
+  seoDescriptions: Record<SiteLocale, string>;
   supportsAvartanCounter?: boolean;
   defaultAvartanTargets?: number[];
   variantSlugs?: string[];
@@ -94,6 +93,7 @@ export interface DeityMeta {
     hi: string;
     mr: string;
     en: string;
+    hinglish?: string;
   };
   summary: string;
   recommendedDay: string;
@@ -105,6 +105,7 @@ export interface FestivalMeta {
     hi: string;
     mr: string;
     en: string;
+    hinglish?: string;
   };
   summary: string;
   recommendedSlugs: string[];

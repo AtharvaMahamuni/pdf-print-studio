@@ -4,6 +4,10 @@
   box-sizing: border-box;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 html {
   background-color: var(--color-canvas);
   color: var(--color-ink);
@@ -20,6 +24,7 @@ html {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }
@@ -28,10 +33,23 @@ body {
   margin: 0;
   min-height: 100dvh;
   background-color: var(--color-canvas);
+  background-image: radial-gradient(
+    ellipse 80% 420px at 50% 0%,
+    var(--color-gold-soft),
+    transparent 72%
+  );
   color: var(--color-ink);
   line-height: 1.55;
   overflow-x: clip;
-  padding-bottom: calc(88px + env(safe-area-inset-bottom));
+  padding-bottom: calc(92px + env(safe-area-inset-bottom));
+}
+
+[data-theme='sandhya'] body {
+  background-image: radial-gradient(
+    ellipse 75% 460px at 50% 0%,
+    rgba(245, 106, 36, 0.11),
+    transparent 74%
+  );
 }
 
 a {
@@ -72,6 +90,119 @@ select:focus-visible {
   margin: 0 auto;
 }
 
+/* Sacred Animations */
+@keyframes mandalaSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes diyaBreathe {
+  0%,
+  100% {
+    transform: scale(1) translateY(0);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scale(1.06) translateY(-1px);
+    opacity: 1;
+  }
+}
+
+@keyframes naadRipple {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+@keyframes pothiReveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sacred-hero {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--color-hairline);
+  border-radius: 16px;
+  background: var(--color-surface-card);
+  padding: 28px 24px 24px;
+  margin-bottom: 24px;
+}
+
+.sacred-hero::before,
+.sacred-hero::after {
+  content: '';
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-color: var(--color-gold);
+  border-style: solid;
+  pointer-events: none;
+}
+
+.sacred-hero::before {
+  top: 10px;
+  left: 10px;
+  border-width: 1.5px 0 0 1.5px;
+  border-top-left-radius: 4px;
+}
+
+.sacred-hero::after {
+  bottom: 10px;
+  right: 10px;
+  border-width: 0 1.5px 1.5px 0;
+  border-bottom-right-radius: 4px;
+}
+
+.mandala-backdrop {
+  position: absolute;
+  right: -54px;
+  top: -54px;
+  width: 240px;
+  height: 240px;
+  color: var(--color-gold);
+  opacity: 0.16;
+  pointer-events: none;
+  animation: mandalaSpin 90s linear infinite;
+}
+
+.diya-flame {
+  transform-origin: center bottom;
+  animation: diyaBreathe 2.8s ease-in-out infinite;
+}
+
+.pothi-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 26px 0 18px;
+  color: var(--color-gold);
+}
+
+.pothi-divider::before,
+.pothi-divider::after {
+  content: '';
+  height: 1px;
+  flex: 1;
+  background: var(--color-hairline);
+}
+
 /* Header / Top Utility Bar */
 .top-utility-bar {
   position: sticky;
@@ -86,8 +217,8 @@ select:focus-visible {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  min-height: 56px;
+  gap: 10px;
+  min-height: 54px;
   flex-wrap: wrap;
   padding: 6px 0;
 }
@@ -97,23 +228,15 @@ select:focus-visible {
   align-items: center;
   gap: 8px;
   font-weight: 600;
-  font-size: 1rem;
+  font-size: 0.96875rem;
   letter-spacing: -0.02em;
   text-decoration: none;
-}
-
-.brand-dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 9999px;
-  background: var(--color-primary);
-  display: inline-block;
 }
 
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 14px;
   font-size: 0.875rem;
   font-weight: 500;
   color: var(--color-body);
@@ -122,6 +245,7 @@ select:focus-visible {
 .nav-links a {
   text-decoration: none;
   padding: 6px 4px;
+  white-space: nowrap;
 }
 
 .nav-links a:hover,
@@ -133,6 +257,36 @@ select:focus-visible {
   display: flex;
   align-items: center;
   gap: 6px;
+  flex-wrap: wrap;
+}
+
+.site-locale-pills {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--color-hairline);
+  border-radius: 8px;
+  background: var(--color-canvas-soft);
+  padding: 2px;
+  gap: 2px;
+}
+
+.locale-pill {
+  padding: 4px 7px;
+  min-height: 30px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--color-body);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.locale-pill[aria-current='true'] {
+  background: var(--color-surface-card);
+  color: var(--color-ink);
+  border: 1px solid var(--color-hairline-strong);
 }
 
 /* Hairline Buttons & Pills (44x44 minimum interactive hit area) */
@@ -152,9 +306,10 @@ select:focus-visible {
   font-weight: 500;
   cursor: pointer;
   text-decoration: none;
+  position: relative;
   transition: background-color var(--duration-fast) var(--ease-calm),
     border-color var(--duration-fast) var(--ease-calm),
-    color var(--duration-fast) var(--ease-calm);
+    transform var(--duration-fast) var(--ease-calm);
 }
 
 .btn-icon,
@@ -167,6 +322,7 @@ select:focus-visible {
 .btn-icon:hover,
 .btn-secondary:hover {
   background: var(--color-canvas-soft);
+  border-color: var(--color-gold);
 }
 
 .btn-primary {
@@ -185,21 +341,29 @@ select:focus-visible {
   min-width: 36px;
   padding: 0 10px;
   font-size: 0.8125rem;
-  position: relative;
 }
 
-/* Expand touch target invisibly to 44px on compact icon buttons */
 .btn-compact::after {
   content: '';
   position: absolute;
   inset: -4px;
 }
 
+.is-ringing::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  border: 2px solid var(--color-gold);
+  animation: naadRipple 560ms var(--ease-calm) forwards;
+  pointer-events: none;
+}
+
 .mono-badge {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   font-size: 0.75rem;
-  padding: 3px 8px;
+  padding: 3px 9px;
   border-radius: 9999px;
   background: var(--color-surface-strong);
   color: var(--color-ink);
@@ -239,19 +403,37 @@ select:focus-visible {
   border-color: var(--color-hairline-strong);
 }
 
-/* Cards & Sections (Hairline-only depth, zero drop shadows) */
+/* Sacred Pothi Cards */
 .card {
+  position: relative;
   background: var(--color-surface-card);
   border: 1px solid var(--color-hairline);
   border-radius: 12px;
   padding: 20px;
+  transition: transform var(--duration-normal) var(--ease-calm),
+    border-color var(--duration-normal) var(--ease-calm);
+}
+
+.sacred-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-gold);
+}
+
+.sacred-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 16px;
+  right: 16px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-gold-soft), transparent);
 }
 
 .panchang-strip {
   background: var(--color-canvas-soft);
   border: 1px solid var(--color-hairline);
   border-radius: 12px;
-  padding: 14px 18px;
+  padding: 14px 16px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -262,23 +444,27 @@ select:focus-visible {
 
 .grid-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
   gap: 16px;
 }
 
 /* Reader Segments & Phalashruti Loop States */
 .segment-card {
+  position: relative;
   background: var(--color-surface-card);
   border: 1px solid var(--color-hairline);
+  border-left: 3px solid var(--color-gold);
   border-radius: 12px;
   padding: 20px 22px;
   margin-bottom: 14px;
+  animation: pothiReveal 320ms var(--ease-calm) both;
   transition: opacity var(--duration-normal) var(--ease-calm),
     border-color var(--duration-normal) var(--ease-calm);
 }
 
 .segment-card[data-phalashruti-state='dimmed'] {
   opacity: 0.5;
+  border-left-color: var(--color-hairline-strong);
   background: var(--color-canvas-soft);
 }
 
@@ -288,6 +474,7 @@ select:focus-visible {
 
 .segment-card[data-phalashruti-state='active-final'] {
   border-color: var(--color-primary);
+  border-left-color: var(--color-primary);
 }
 
 .segment-header {
@@ -326,7 +513,6 @@ select:focus-visible {
   display: none;
 }
 
-/* Glossary Interactive Term */
 .glossary-term {
   appearance: none;
   background: none;
@@ -347,28 +533,28 @@ select:focus-visible {
   width: min(92vw, 440px);
   z-index: 60;
   background: var(--color-surface-card);
-  border: 1px solid var(--color-hairline-strong);
+  border: 1px solid var(--color-gold);
   border-radius: 12px;
   padding: 16px;
 }
 
-/* Floating Aarti / Mantra Mode Dock */
+/* Floating Sanctuary Dock (Thumb-Zone Mobile Ergonomics) */
 .floating-dock {
   position: fixed;
   left: 50%;
-  bottom: calc(14px + env(safe-area-inset-bottom));
+  bottom: calc(10px + env(safe-area-inset-bottom));
   transform: translateX(-50%);
   z-index: 50;
   width: min(96vw, 720px);
   background: var(--color-surface-card);
   border: 1px solid var(--color-hairline-strong);
   border-radius: 14px;
-  padding: 8px 10px;
+  padding: 7px 10px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 6px;
 }
 
 .dock-group {
@@ -378,10 +564,10 @@ select:focus-visible {
   flex-wrap: wrap;
 }
 
-/* PDF Customizer Layout */
+/* PDF Customizer Layout (Mobile Aspect-Ratio Safe) */
 .pdf-workspace {
   display: grid;
-  grid-template-columns: 340px minmax(0, 1fr);
+  grid-template-columns: 330px minmax(0, 1fr);
   gap: 20px;
   align-items: start;
 }
@@ -390,13 +576,13 @@ select:focus-visible {
   background: var(--color-canvas-soft);
   border: 1px solid var(--color-hairline-strong);
   border-radius: 12px;
-  padding: 16px;
-  min-height: 460px;
+  padding: 14px;
+  width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-  gap: 14px;
+  gap: 12px;
   overflow: auto;
 }
 
@@ -404,6 +590,7 @@ select:focus-visible {
   width: 100%;
   max-width: 560px;
   height: auto;
+  aspect-ratio: 210 / 297;
   background: #ffffff;
   border: 1px solid var(--color-hairline);
 }
@@ -415,6 +602,15 @@ select:focus-visible {
 }
 
 @media (max-width: 640px) {
+  .sacred-hero {
+    padding: 20px 16px 18px;
+  }
+  .mandala-backdrop {
+    width: 160px;
+    height: 160px;
+    right: -40px;
+    top: -40px;
+  }
   .nav-links {
     order: 3;
     width: 100%;
@@ -423,7 +619,22 @@ select:focus-visible {
     justify-content: flex-start;
     overflow-x: auto;
   }
+  .segmented-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: 100%;
+  }
+  .seg-btn {
+    padding: 0 6px;
+    font-size: 0.8125rem;
+  }
   .segment-card {
     padding: 16px;
+  }
+  .floating-dock {
+    justify-content: center;
+  }
+  .a4-preview-frame {
+    padding: 10px;
   }
 }

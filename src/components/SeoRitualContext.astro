@@ -1,12 +1,14 @@
 ---
-import type { DevotionalDocument } from '../types/devotional';
+import type { DevotionalDocument, SiteLocale } from '../types/devotional';
 import { getPrayerBySlug } from '../data/prayers';
+import { localizedPath } from '../data/locales';
 import { withBase } from '../lib/url';
 
 interface Props {
   doc: DevotionalDocument;
+  locale?: SiteLocale;
 }
-const { doc } = Astro.props;
+const { doc, locale = 'en' } = Astro.props;
 const nextPrayer = doc.ritualContext.traditionalSequenceNextSlug
   ? getPrayerBySlug(doc.ritualContext.traditionalSequenceNextSlug)
   : undefined;
@@ -57,12 +59,12 @@ const nextPrayer = doc.ritualContext.traditionalSequenceNextSlug
 
   {
     nextPrayer && (
-      <div class="card no-print" style="margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+      <div class="card sacred-card no-print" style="margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
         <div>
           <div class="mono-badge" style="margin-bottom: 4px;">Next in Sequence</div>
           <div style="font-weight: 600;">{nextPrayer.titles.en}</div>
         </div>
-        <a href={withBase(`/${nextPrayer.slug}`)} class="btn-secondary">
+        <a href={withBase(localizedPath(locale, `/${nextPrayer.slug}`))} class="btn-secondary">
           Continue Reading →
         </a>
       </div>

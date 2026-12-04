@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getPrayersByDeity } from '../data/prayers';
+import { SITE_CONFIG } from '../data/site';
+import { SITE_UI, localizedPath } from '../data/locales';
+import type { DeityMeta, SiteLocale } from '../types/devotional';
+import { withBase } from '../lib/url';
+
+interface Props {
+  deity: DeityMeta;
+  locale: SiteLocale;
+}
+
+const { deity, locale } = Astro.props;
+const ui = SITE_UI[locale];
+const docs = getPrayersByDeity(deity.slug);
+const baseRoutePath = `/deity/${deity.slug}`;
+const displayName = locale === 'mr' ? deity.name.mr : locale === 'hi' ? deity.name.hi : deity.name.en;
+const descByLocale: Record<SiteLocale, string> = {
+  en: `${deity.name.en}: ${deity.summary}`,
+  hi: `${deity.name.hi} के संपूर्ण भजन, अभंग व वेक्टर PDF हिंदी, मराठी और हिंग्लिश में पढ़ें व डाउनलोड करें। (${deity.recommendedDay})`,
+  mr: `${deity.name.mr} यांचे संपूर्ण अभंग व हरिपाठ मराठी बाळबोध PDF आणि भावारथासह वाचा व डाउनलोड करा. (${deity.recommendedDay})`,
+  hinglish: `${deity.name.en} (${deity.name.hi}) ke sabhi Bhajan aur Abhang lyrics free PDF me download karein. (${deity.recommendedDay})`,
+};
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: `${displayName} Bhajans & Abhangs PDF`,
+  url: `${SITE_CONFIG.canonicalOrigin}${localizedPath(locale, baseRoutePath)}`,
+};
+---
+
+<BaseLayout title={`${displayName} Bhajans & PDFs (${locale.toUpperCase()}) | ${SITE_CONFIG.brandName}`} description={descByLocale[locale]} baseRoutePath={baseRoutePath} locale={locale} jsonLd={jsonLd} activeNav="deities">
+  <header class="sacred-hero" style="margin-bottom: 20px;">
+    <div class="mono-badge" style="margin-bottom: 8px;">{deity.recommendedDay}</div>
+    <h1 style="margin: 0 0 6px; font-weight: 400; font-size: clamp(1.6rem, 3vw, 2.2rem);">
+      {displayName} ({deity.name.hi})
+    </h1>
+    <p style="margin: 0; color: var(--color-body); max-width: 65ch;">{deity.summary}</p>
+  </header>
+
+  <div class="grid-cards">
+    {
+      docs.map((p) => (
+        <article class="card sacred-card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 12px;">
+          <div>
+            <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px;">
+              <span class="mono-badge" style="text-transform: uppercase;">{p.category}</span>
+              {p.composer && <span class="mono-badge">{p.composer}</span>}
+            </div>
+            <h2 class="deva-title" lang={p.originLanguage === 'mr' ? 'mr' : 'hi'} style="margin: 0 0 4px; font-size: 1.25rem;">
+              <a href={withBase(localizedPath(locale, `/${p.slug}`))} style="text-decoration: none;">{p.titles.mr}</a>
+            </h2>
+            <p style="margin: 0; font-size: 0.875rem; color: var(--color-body);">{p.titles.en}</p>
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <a href={withBase(localizedPath(locale, `/${p.slug}`))} class="btn-secondary btn-compact">{ui.readAndPdfCta}</a>
+            <a href={withBase(`${localizedPath(locale, `/${p.slug}`)}#pdf-download-section`)} class="btn-primary btn-compact">{ui.downloadPdfCta}</a>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</BaseLayout>

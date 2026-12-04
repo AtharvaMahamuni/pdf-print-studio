@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FourLangReader from '../components/FourLangReader.astro';
+import FloatingDock from '../components/FloatingDock.astro';
+import PdfCustomizer from '../components/PdfCustomizer.astro';
+import CompletePujaKit from '../components/CompletePujaKit.astro';
+import SeoRitualContext from '../components/SeoRitualContext.astro';
+import SacredDecor from '../components/SacredDecor.astro';
+import { PRAYERS } from '../data/prayers';
+import { SITE_CONFIG } from '../data/site';
+import { LOCALE_HTML_LANG, SITE_UI, localizedPath } from '../data/locales';
+import type { DevotionalDocument, SiteLocale } from '../types/devotional';
+
+interface Props {
+  doc: DevotionalDocument;
+  locale: SiteLocale;
+}
+
+const { doc, locale } = Astro.props;
+const ui = SITE_UI[locale];
+const baseRoutePath = `/${doc.slug}`;
+const canonicalUrl = `${SITE_CONFIG.canonicalOrigin}${localizedPath(locale, baseRoutePath)}`;
+const pageTitle = doc.seoTitles?.[locale] || `${doc.titles.hinglish} | ${SITE_CONFIG.brandName}`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: pageTitle,
+    inLanguage: LOCALE_HTML_LANG[locale],
+    author: { '@type': 'Person', name: SITE_CONFIG.authorName, alternateName: SITE_CONFIG.authorHandle },
+    mainEntityOfPage: canonicalUrl,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: `${doc.titles.en} Generator`,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any',
+    url: canonicalUrl,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
+  },
+];
+---
+
+<BaseLayout title={pageTitle} description={doc.seoDescriptions[locale]} baseRoutePath={baseRoutePath} locale={locale} jsonLd={jsonLd}>
+  <FourLangReader doc={doc} locale={locale} />
+  <SacredDecor variant="divider" label="॥ PDF डाउनलोड ॥" />
+  <section id="pdf-download-section" style="margin-top: 8px;">
+    <PdfCustomizer
+      title={ui.customizePdfHeading}
+      subtitle={ui.customizePdfSub}
+      initialDocs={[doc]}
+      allDomainDocs={PRAYERS}
+      locale={locale}
+    />
+  </section>
+  <div class="reader-container"><CompletePujaKit doc={doc} locale={locale} /></div>
+  <SeoRitualContext doc={doc} locale={locale} />
+  <FloatingDock pdfTarget="#pdf-download-section" />
+</BaseLayout>

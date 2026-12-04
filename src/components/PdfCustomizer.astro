@@ -1,6 +1,7 @@
 ---
-import type { DevotionalDocument } from '../types/devotional';
+import type { DevotionalDocument, LanguageCode, SiteLocale } from '../types/devotional';
 import { SITE_CONFIG } from '../data/site';
+import { LOCALE_READER_DEFAULT } from '../data/locales';
 
 interface Props {
   title: string;
@@ -9,6 +10,8 @@ interface Props {
   allDomainDocs: DevotionalDocument[];
   isBookletBuilder?: boolean;
   defaultAvartanGrid?: boolean;
+  locale?: SiteLocale;
+  lazy?: boolean;
 }
 
 const {
@@ -18,9 +21,13 @@ const {
   allDomainDocs,
   isBookletBuilder = false,
   defaultAvartanGrid = false,
+  locale = 'en',
+  lazy = false,
 } = Astro.props;
 
 const baseUrl = import.meta.env.BASE_URL || '/';
+const defaultPdfLang: LanguageCode =
+  locale === 'en' ? 'hi' : LOCALE_READER_DEFAULT[locale];
 ---
 
 <section
@@ -28,12 +35,14 @@ const baseUrl = import.meta.env.BASE_URL || '/';
   data-base-url={baseUrl}
   data-site-brand={`${SITE_CONFIG.brandName}.in`}
   data-is-builder={String(isBookletBuilder)}
+  data-lazy={String(lazy)}
+  data-default-lang={defaultPdfLang}
 >
   <header style="margin-bottom: 18px;">
     <div class="mono-badge" style="margin-bottom: 8px;">100% Client-Side Vector PDF · OpenType Devanagari</div>
-    <h1 style="margin: 0 0 6px; font-weight: 400; letter-spacing: -0.02em; font-size: clamp(1.5rem, 3vw, 2.1rem);">
+    <h2 style="margin: 0 0 6px; font-weight: 400; letter-spacing: -0.02em; font-size: clamp(1.35rem, 2.8vw, 1.85rem);">
       {title}
-    </h1>
+    </h2>
     <p style="margin: 0; color: var(--color-body); font-size: 0.9375rem;">{subtitle}</p>
   </header>
 
@@ -44,10 +53,10 @@ const baseUrl = import.meta.env.BASE_URL || '/';
           Primary Language
         </label>
         <select id="pdf-primary-lang" class="btn-secondary" style="width: 100%; justify-content: flex-start;">
-          <option value="hi">हिंदी (Hindi Devanagari)</option>
-          <option value="mr">मराठी (Marathi Balbodh)</option>
-          <option value="hinglish">Hinglish (Romanized)</option>
-          <option value="en">English Meaning</option>
+          <option value="hi" selected={defaultPdfLang === 'hi'}>हिंदी (Hindi Devanagari)</option>
+          <option value="mr" selected={defaultPdfLang === 'mr'}>मराठी (Marathi Balbodh)</option>
+          <option value="hinglish" selected={defaultPdfLang === 'hinglish'}>Hinglish (Romanized)</option>
+          <option value="en" selected={defaultPdfLang === 'en'}>English Meaning</option>
         </select>
       </div>
 
@@ -141,15 +150,20 @@ const baseUrl = import.meta.env.BASE_URL || '/';
       </div>
 
       <p id="pdf-status-line" aria-live="polite" style="margin: 0; font-size: 0.8125rem; color: var(--color-muted);">
-        Preparing live Typst A4 preview…
+        {lazy ? 'Scroll here or tap Preview to render live A4 sheet.' : 'Preparing live Typst A4 preview…'}
       </p>
     </form>
 
     <section class="a4-preview-frame" aria-label="Live A4 PDF preview">
       <div id="pdf-svg-preview" style="width: 100%; display: flex; flex-direction: column; align-items: center; gap: 12px;">
-        <p style="color: var(--color-muted); font-size: 0.875rem;">
-          Loading embedded Devanagari vector engine…
-        </p>
+        <button type="button" id="pdf-load-preview-btn" class="btn-secondary" hidden={!lazy}>
+          Render Live A4 Vector Preview
+        </button>
+        {!lazy && (
+          <p style="color: var(--color-muted); font-size: 0.875rem;">
+            Loading embedded Devanagari vector engine…
+          </p>
+        )}
       </div>
     </section>
   </div>
@@ -174,6 +188,7 @@ const baseUrl = import.meta.env.BASE_URL || '/';
   if (root) {
     const basePath = root.dataset.baseUrl || '/';
     const siteBrand = root.dataset.siteBrand || 'MantraPDF.in';
+    const isLazy = root.dataset.lazy === 'true';
 
     const primaryLangEl = document.getElementById('pdf-primary-lang') as HTMLSelectElement;
     const layoutEl = document.getElementById('pdf-layout-mode') as HTMLSelectElement;
@@ -184,11 +199,11 @@ const baseUrl = import.meta.env.BASE_URL || '/';
     const gridEl = document.getElementById('pdf-avartan-grid') as HTMLInputElement;
     const statusEl = document.getElementById('pdf-status-line')!;
     const previewEl = document.getElementById('pdf-svg-preview')!;
+    const loadPreviewBtn = document.getElementById('pdf-load-preview-btn');
     const downloadBtn = document.getElementById('pdf-download-btn') as HTMLButtonElement;
     const shareBtn = document.getElementById('pdf-share-btn') as HTMLButtonElement;
     const kitNoteEl = document.getElementById('kit-external-note')!;
 
-    // Read ?kit= slugs (supports cross-domain handoffs!)
     const params = new URLSearchParams(window.location.search);
     const kitParam = params.get('kit');
     const externalKitDocs: PdfRenderDoc[] = [];
@@ -233,8 +248,10 @@ const baseUrl = import.meta.env.BASE_URL || '/';
       };
     };
 
+    let initialized = !isLazy;
     let renderTimer: number | undefined;
     const refreshPreview = async () => {
+      initialized = true;
       secondaryWrap.hidden = layoutEl.value === 'single';
       statusEl.textContent = 'Rendering vector A4 preview…';
       try {
@@ -258,6 +275,8 @@ const baseUrl = import.meta.env.BASE_URL || '/';
     for (const cb of root.querySelectorAll('.bundle-doc-checkbox')) {
       cb.addEventListener('change', scheduleRefresh);
     }
+
+    loadPreviewBtn?.addEventListener('click', () => void refreshPreview());
 
     downloadBtn.addEventListener('click', async () => {
       downloadBtn.disabled = true;
@@ -303,6 +322,19 @@ const baseUrl = import.meta.env.BASE_URL || '/';
       }
     });
 
-    void refreshPreview();
+    if (!isLazy) {
+      void refreshPreview();
+    } else if ('IntersectionObserver' in window) {
+      const obs = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting) && !initialized) {
+            obs.disconnect();
+            void refreshPreview();
+          }
+        },
+        { rootMargin: '120px' }
+      );
+      obs.observe(root);
+    }
   }
 </script>

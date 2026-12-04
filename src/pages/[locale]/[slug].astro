@@ -1,0 +1,23 @@
+---
+import PrayerView from '../../views/PrayerView.astro';
+import { PRAYERS } from '../../data/prayers';
+import type { DevotionalDocument, SiteLocale } from '../../types/devotional';
+
+export function getStaticPaths() {
+  const locales: SiteLocale[] = ['hi', 'mr', 'hinglish'];
+  return locales.flatMap((locale) =>
+    PRAYERS.map((doc) => ({
+      params: { locale, slug: doc.slug },
+      props: { doc, locale },
+    }))
+  );
+}
+
+interface Props {
+  doc: DevotionalDocument;
+  locale: SiteLocale;
+}
+const { doc, locale } = Astro.props;
+---
+
+<PrayerView doc={doc} locale={locale} />

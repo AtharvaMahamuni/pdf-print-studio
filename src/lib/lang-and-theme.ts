@@ -91,11 +91,7 @@ export function initReaderControls(): void {
     } catch {}
   };
 
-  let initialLang = (reader.dataset.defaultLang as LanguageCode) || 'hi';
-  try {
-    const saved = localStorage.getItem('ab_lang') as LanguageCode | null;
-    if (saved && ['hi', 'mr', 'hinglish', 'en'].includes(saved)) initialLang = saved;
-  } catch {}
+  const initialLang = (reader.dataset.defaultLang as LanguageCode) || 'hi';
   applyLang(initialLang);
 
   for (const btn of langButtons) {

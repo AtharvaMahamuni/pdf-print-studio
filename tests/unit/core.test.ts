@@ -3,8 +3,9 @@ import { PRAYERS } from '../../src/data/prayers';
 import { buildTypstSource, docToPdfRenderDoc } from '../../src/lib/typst-pdf';
 
 describe('BhajanPDF content & Satsang TOC integrity', () => {
-  it('all Bhajans and Abhangs have 4-language verses and Sant composer metadata', () => {
+  it('all Bhajans and Abhangs use SEO -pdf slugs, 4-language verses, and Sant composer metadata', () => {
     for (const doc of PRAYERS) {
+      expect(doc.slug.endsWith('-pdf')).toBe(true);
       expect(doc.composer?.length).toBeGreaterThan(0);
       expect(doc.segments.length).toBeGreaterThan(0);
       for (const seg of doc.segments) {
