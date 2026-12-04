@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '../data/site';
+---
+
+<BaseLayout
+  title={`Privacy — ${SITE_CONFIG.brandName}`}
+  description="Zero third-party trackers. All PDF generation, Avartan counting, and reading preferences stay locally in your browser."
+  canonicalPath="/privacy"
+>
+  <article class="reader-container">
+    <h1 style="font-weight: 400; font-size: clamp(1.6rem, 3vw, 2.2rem); margin: 0 0 12px;">
+      Privacy Policy
+    </h1>
+    <p style="color: var(--color-body);">
+      {SITE_CONFIG.brandName} is a static website. It runs zero third-party ad networks, zero behavioral trackers, and zero analytics cookies.
+    </p>
+    <ul style="color: var(--color-body); line-height: 1.7;">
+      <li><strong>Client-Side PDF Generation:</strong> Custom event headers, language choices, and PDF files are compiled strictly inside your browser.</li>
+      <li><strong>Local Preferences:</strong> Language tab, Sandhya mode, font scale, and Avartan count progress are saved only in browser <code>localStorage</code>.</li>
+      <li><strong>Static Hosting:</strong> Served as static HTML/assets via GitHub Pages.</li>
+    </ul>
+  </article>
+</BaseLayout>

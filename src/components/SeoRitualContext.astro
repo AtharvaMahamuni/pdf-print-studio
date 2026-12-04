@@ -1,0 +1,71 @@
+---
+import type { DevotionalDocument } from '../types/devotional';
+import { getPrayerBySlug } from '../data/prayers';
+import { withBase } from '../lib/url';
+
+interface Props {
+  doc: DevotionalDocument;
+}
+const { doc } = Astro.props;
+const nextPrayer = doc.ritualContext.traditionalSequenceNextSlug
+  ? getPrayerBySlug(doc.ritualContext.traditionalSequenceNextSlug)
+  : undefined;
+---
+
+<section class="reader-container" style="margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--color-hairline);">
+  <h2 style="margin: 0 0 10px; font-weight: 400; font-size: 1.375rem;">
+    When &amp; How to Recite
+  </h2>
+  <p style="margin: 0 0 14px; color: var(--color-body); font-size: 0.9375rem;">
+    {doc.ritualContext.whenToRecite}
+  </p>
+
+  {
+    doc.ritualContext.avartanRuleNote && (
+      <div class="card" style="margin-bottom: 14px; background: var(--color-canvas-soft);">
+        <strong style="display: block; font-size: 0.875rem; margin-bottom: 4px;">Avartan &amp; Phalashruti Rule</strong>
+        <p style="margin: 0; font-size: 0.875rem; color: var(--color-body);">{doc.ritualContext.avartanRuleNote}</p>
+      </div>
+    )
+  }
+
+  <div class="card" style="margin-bottom: 14px;">
+    <strong style="display: block; font-size: 0.875rem; margin-bottom: 4px;">Breathwork &amp; Acoustic Wellness</strong>
+    <p style="margin: 0; font-size: 0.875rem; color: var(--color-body);">{doc.ritualContext.scienceAndMindfulnessNote}</p>
+    {
+      doc.ritualContext.sourceNote && (
+        <p style="margin: 8px 0 0; font-size: 0.8125rem; color: var(--color-muted);">
+          Textual source: {doc.ritualContext.sourceNote}
+        </p>
+      )
+    }
+  </div>
+
+  {
+    doc.qa && doc.qa.length > 0 && (
+      <div style="margin-top: 16px;">
+        <h3 style="margin: 0 0 8px; font-weight: 600; font-size: 1rem;">Common Questions</h3>
+        {doc.qa.map((item) => (
+          <details class="card" style="margin-bottom: 8px; padding: 12px 16px;">
+            <summary style="font-weight: 500; cursor: pointer; font-size: 0.9375rem;">{item.question}</summary>
+            <p style="margin: 8px 0 0; font-size: 0.875rem; color: var(--color-body);">{item.answer}</p>
+          </details>
+        ))}
+      </div>
+    )
+  }
+
+  {
+    nextPrayer && (
+      <div class="card no-print" style="margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+        <div>
+          <div class="mono-badge" style="margin-bottom: 4px;">Next in Sequence</div>
+          <div style="font-weight: 600;">{nextPrayer.titles.en}</div>
+        </div>
+        <a href={withBase(`/${nextPrayer.slug}`)} class="btn-secondary">
+          Continue Reading →
+        </a>
+      </div>
+    )
+  }
+</section>

@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PdfCustomizer from '../components/PdfCustomizer.astro';
+import CompletePujaKit from '../components/CompletePujaKit.astro';
+import { PRAYERS } from '../data/prayers';
+import { SITE_CONFIG } from '../data/site';
+import { withBase } from '../lib/url';
+import type { DevotionalDocument } from '../types/devotional';
+
+export function getStaticPaths() {
+  return PRAYERS.map((doc) => ({
+    params: { pdfSlug: doc.pdfSlug },
+    props: { doc },
+  }));
+}
+
+interface Props {
+  doc: DevotionalDocument;
+}
+
+const { doc } = Astro.props;
+const canonicalUrl = `${SITE_CONFIG.canonicalOrigin}/${doc.pdfSlug}`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: `${doc.titles.en} PDF Generator`,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any',
+    url: canonicalUrl,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: SITE_CONFIG.brandName, item: SITE_CONFIG.canonicalOrigin },
+      { '@type': 'ListItem', position: 2, name: doc.titles.en, item: `${SITE_CONFIG.canonicalOrigin}/${doc.slug}` },
+      { '@type': 'ListItem', position: 3, name: 'PDF Generator', item: canonicalUrl },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title={`${doc.titles.hinglish} PDF Download (Hindi, Marathi, Hinglish) | ${SITE_CONFIG.brandName}`}
+  description={doc.seoDescriptions.pdf}
+  canonicalPath={`/${doc.pdfSlug}`}
+  jsonLd={jsonLd}
+  activeNav="builder"
+>
+  <nav aria-label="Breadcrumb" style="font-size: 0.875rem; color: var(--color-muted); margin-bottom: 12px;">
+    <a href={withBase('/')}>Home</a> · <a href={withBase(`/${doc.slug}`)}>{doc.titles.en}</a> · <span>PDF</span>
+  </nav>
+
+  <PdfCustomizer
+    title={`${doc.titles.hinglish} PDF Generator`}
+    subtitle="Customize language layout, paper style, custom family header, or append an Avartan tracker grid — rendered 100% in your browser."
+    initialDocs={[doc]}
+    allDomainDocs={PRAYERS}
+    defaultAvartanGrid={Boolean(doc.supportsAvartanCounter)}
+  />
+
+  <CompletePujaKit doc={doc} />
+</BaseLayout>

@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../lib/url';
+---
+
+<BaseLayout
+  title="Page Not Found | BhajanPDF.in"
+  description="The requested Bhajan or Songbook PDF page was not found."
+  canonicalPath="/404"
+>
+  <section class="reader-container card" style="text-align: center; padding: 36px 24px;">
+    <div class="mono-badge" style="margin-bottom: 10px;">404</div>
+    <h1 style="margin: 0 0 8px; font-weight: 400;">Page Not Found</h1>
+    <p style="margin: 0 0 16px; color: var(--color-body);">
+      Return to BhajanPDF to browse Bhajans, Abhangs, and Satsang Songbook PDFs.
+    </p>
+    <a href={withBase('/')} class="btn-primary">Back to Bhajans</a>
+  </section>
+</BaseLayout>

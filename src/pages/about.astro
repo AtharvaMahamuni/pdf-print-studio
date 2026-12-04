@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '../data/site';
+---
+
+<BaseLayout
+  title={`About ${SITE_CONFIG.brandName} — Sources & Editorial Standards`}
+  description="Editorial standards, Devanagari typography craft, and client-side vector PDF architecture behind MantraPDF.in."
+  canonicalPath="/about"
+>
+  <article class="reader-container">
+    <h1 style="font-weight: 400; font-size: clamp(1.6rem, 3vw, 2.2rem); margin: 0 0 12px;">
+      About {SITE_CONFIG.brandName}
+    </h1>
+    <p style="color: var(--color-body);">
+      {SITE_CONFIG.brandName} provides distraction-free, ad-free devotional texts across Hindi, Marathi, Hinglish, and English, paired with an interactive Avartan repetition counter and 100% client-side vector PDF generation.
+    </p>
+    <div class="card" style="margin-top: 16px;">
+      <h2 style="margin: 0 0 8px; font-weight: 600; font-size: 1.0625rem;">Devanagari &amp; PDF Craft</h2>
+      <p style="margin: 0; color: var(--color-body); font-size: 0.9375rem;">
+        Every Sanskrit and Marathi Balbodh text uses OpenType shaping both on screen (Tiro Devanagari &amp; Noto Sans Devanagari) and inside generated A4 PDFs (Typst WASM), ensuring zero broken matras or split conjuncts.
+      </p>
+    </div>
+    <p style="margin-top: 16px; font-size: 0.875rem; color: var(--color-muted);">
+      Maintained by {SITE_CONFIG.authorName} ({SITE_CONFIG.authorHandle}).
+    </p>
+  </article>
+</BaseLayout>

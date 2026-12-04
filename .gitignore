@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.astro/
+public/pdf-assets/*.wasm
+.env
+.env.*
+!.env.example
+npm-debug.log*
+coverage/
+playwright-report/
+test-results/
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/

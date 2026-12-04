@@ -1,0 +1,30 @@
+import { describe, expect, it } from 'vitest';
+import { PRAYERS } from '../../src/data/prayers';
+import { buildTypstSource, docToPdfRenderDoc } from '../../src/lib/typst-pdf';
+
+describe('BhajanPDF content & Satsang TOC integrity', () => {
+  it('all Bhajans and Abhangs have 4-language verses and Sant composer metadata', () => {
+    for (const doc of PRAYERS) {
+      expect(doc.composer?.length).toBeGreaterThan(0);
+      expect(doc.segments.length).toBeGreaterThan(0);
+      for (const seg of doc.segments) {
+        expect(seg.hi.trim().length).toBeGreaterThan(0);
+        expect(seg.mr.trim().length).toBeGreaterThan(0);
+        expect(seg.hinglish.trim().length).toBeGreaterThan(0);
+        expect(seg.en.trim().length).toBeGreaterThan(0);
+      }
+    }
+  });
+
+  it('auto-generates Satsang Songbook TOC when bundling 3+ items', () => {
+    const typ = buildTypstSource({
+      docs: PRAYERS.slice(0, 3).map(docToPdfRenderDoc),
+      primaryLang: 'mr',
+      layout: 'single',
+      theme: 'temple-manuscript',
+      siteBrand: 'BhajanPDF.in',
+    });
+    expect(typ).toContain('#outline(');
+    expect(typ).toContain('Puja Booklet Contents');
+  });
+});

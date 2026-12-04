@@ -1,0 +1,90 @@
+/* Self-hosted fonts & script-aware Devanagari rules */
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/jetbrains-mono/400.css';
+@import '@fontsource/jetbrains-mono/500.css';
+@import '@fontsource/tiro-devanagari-hindi/400.css';
+@import '@fontsource/tiro-devanagari-marathi/400.css';
+@import '@fontsource/noto-sans-devanagari/400.css';
+@import '@fontsource/noto-sans-devanagari/500.css';
+@import '@fontsource/noto-sans-devanagari/600.css';
+
+/* Hindi / Sanskrit use Tiro Devanagari Hindi; Marathi Balbodh uses Tiro Devanagari Marathi */
+:lang(hi),
+:lang(sa) {
+  --font-deva-active: var(--font-deva-hindi);
+}
+
+:lang(mr) {
+  --font-deva-active: var(--font-deva-marathi);
+}
+
+[data-script-face='sans'] :lang(hi),
+[data-script-face='sans'] :lang(mr),
+[data-script-face='sans'] :lang(sa) {
+  --font-deva-active: var(--font-deva-sans);
+}
+
+/* Preserve continuous Shirorekha & prevent matra collisions */
+.deva-title {
+  font-family: var(--font-deva-active, var(--font-deva-hindi));
+  font-weight: 400;
+  letter-spacing: normal;
+  line-height: 1.42;
+}
+
+.deva-verse {
+  font-family: var(--font-deva-active, var(--font-deva-hindi));
+  font-size: calc(1.1875rem * var(--reader-scale, 1));
+  line-height: 1.84;
+  letter-spacing: normal;
+  font-feature-settings: 'kern' 1, 'liga' 1, 'calt' 1;
+  text-rendering: optimizeLegibility;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.latin-verse {
+  font-family: var(--font-sans);
+  font-size: calc(1.0625rem * var(--reader-scale, 1));
+  line-height: 1.68;
+  letter-spacing: 0;
+  overflow-wrap: break-word;
+}
+
+.verse-text-pre {
+  white-space: pre-line;
+  margin: 0;
+}
+
+/* 4-Language SSR visibility: all 4 texts sit in raw HTML; active language switches via CSS attribute */
+[data-active-lang='hi'] .verse-lang:not([data-lang='hi']),
+[data-active-lang='mr'] .verse-lang:not([data-lang='mr']),
+[data-active-lang='hinglish'] .verse-lang:not([data-lang='hinglish']),
+[data-active-lang='en'] .verse-lang:not([data-lang='en']) {
+  display: none;
+}
+
+/* Print Stylesheet Fallback (works on every reader page immediately) */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #1a1916 !important;
+  }
+  .no-print,
+  .top-utility-bar,
+  .floating-dock,
+  .avartan-controls,
+  .puja-kit-module {
+    display: none !important;
+  }
+  .reader-sheet {
+    border: none !important;
+    padding: 0 !important;
+  }
+  .segment-card {
+    break-inside: avoid;
+    border-color: #d4d4d4 !important;
+  }
+}

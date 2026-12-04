@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { FESTIVALS } from '../../data/festivals';
+import { PRAYERS } from '../../data/prayers';
+import { withBase } from '../../lib/url';
+import type { FestivalMeta } from '../../types/devotional';
+
+export function getStaticPaths() {
+  return FESTIVALS.map((festival) => ({
+    params: { slug: festival.slug },
+    props: { festival },
+  }));
+}
+
+interface Props {
+  festival: FestivalMeta;
+}
+
+const { festival } = Astro.props;
+const docs = festival.recommendedSlugs
+  .map((s) => PRAYERS.find((p) => p.slug === s))
+  .filter((d): d is NonNullable<typeof d> => Boolean(d));
+---
+
+<BaseLayout
+  title={`${festival.name.en} PDF | BhajanPDF`}
+  description={festival.summary}
+  canonicalPath={`/festival/${festival.slug}`}
+  activeNav="festivals"
+>
+  <header style="margin-bottom: 20px;">
+    <div class="mono-badge" style="margin-bottom: 8px;">Satsang Songbook</div>
+    <h1 style="margin: 0 0 6px; font-weight: 400; font-size: clamp(1.6rem, 3vw, 2.2rem);">
+      {festival.name.en} ({festival.name.hi})
+    </h1>
+    <p style="margin: 0 0 14px; color: var(--color-body); max-width: 65ch;">{festival.summary}</p>
+    <a href={withBase(`/booklet-builder?kit=${festival.recommendedSlugs.join(',')}`)} class="btn-primary">
+      Download Auto-Indexed Songbook PDF
+    </a>
+  </header>
+
+  <div class="grid-cards">
+    {
+      docs.map((p, idx) => (
+        <article class="card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 12px;">
+          <div>
+            <div class="mono-badge" style="margin-bottom: 8px;">Track {idx + 1}</div>
+            <h2 class="deva-title" lang={p.originLanguage === 'mr' ? 'mr' : 'hi'} style="margin: 0 0 4px; font-size: 1.25rem;">
+              <a href={withBase(`/${p.slug}`)} style="text-decoration: none;">{p.titles.mr}</a>
+            </h2>
+            <p style="margin: 0; font-size: 0.875rem; color: var(--color-body);">{p.titles.en}</p>
+          </div>
+          <div style="display: flex; gap: 8px;">
+            <a href={withBase(`/${p.slug}`)} class="btn-secondary btn-compact">Read</a>
+            <a href={withBase(`/${p.pdfSlug}`)} class="btn-primary btn-compact">PDF</a>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</BaseLayout>

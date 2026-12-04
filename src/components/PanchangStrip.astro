@@ -1,0 +1,22 @@
+---
+import { resolveTodayPanchang } from '../data/panchang';
+import { withBase } from '../lib/url';
+
+const initialPanchang = resolveTodayPanchang(new Date());
+---
+
+<section class="panchang-strip" aria-label="Today's Panchang & Ritual Sequence">
+  <div>
+    <div class="mono-badge" style="margin-bottom: 6px;">Today's Sequence</div>
+    <div id="panchang-heading" style="font-weight: 600; font-size: 1rem;">{initialPanchang.heading}</div>
+    <p id="panchang-subtitle" style="margin: 4px 0 0; font-size: 0.875rem; color: var(--color-body);">
+      {initialPanchang.subtitle}
+    </p>
+  </div>
+  <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+    <a href={withBase(initialPanchang.festivalUrl)} class="btn-secondary">View Sequence</a>
+    <a href={withBase(`/booklet-builder?kit=${initialPanchang.slugs.join(',')}`)} class="btn-primary">
+      Bundle Puja PDF
+    </a>
+  </div>
+</section>

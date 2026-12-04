@@ -1,0 +1,38 @@
+---
+import { withBase } from '../lib/url';
+
+interface Props {
+  pdfSlug: string;
+}
+const { pdfSlug } = Astro.props;
+---
+
+<aside class="floating-dock no-print" aria-label="Hands-free recitation controls">
+  <div class="dock-group">
+    <button type="button" id="dock-scroll-toggle" class="btn-secondary btn-compact" aria-pressed="false">
+      Auto-Scroll
+    </button>
+    <button type="button" id="dock-speed-btn" class="btn-secondary btn-compact" aria-label="Cycle auto-scroll speed">
+      1x
+    </button>
+    <span id="wake-lock-badge" class="mono-badge" hidden style="color: var(--color-semantic-success);">
+      Awake
+    </span>
+  </div>
+
+  <div class="dock-group">
+    <button type="button" id="dock-bell-btn" class="btn-secondary btn-compact" aria-label="Ring temple bell Ghanti">
+      Bell (Ghanti)
+    </button>
+    <button type="button" id="dock-conch-btn" class="btn-secondary btn-compact" aria-label="Play Shankh conch sound">
+      Shankh
+    </button>
+    <a href={withBase(`/${pdfSlug}`)} class="btn-primary btn-compact">PDF</a>
+    <button type="button" id="dock-share-btn" class="btn-secondary btn-compact">Share</button>
+  </div>
+</aside>
+
+<script>
+  import { initFloatingDock } from '../lib/aarti-mode';
+  initFloatingDock();
+</script>
