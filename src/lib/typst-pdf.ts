@@ -31,6 +31,18 @@ export interface PdfBuildOptions {
   avartanGridCount?: 21 | 108;
   includeSatsangToc?: boolean;
   siteBrand?: string;
+  siteUrl?: string;
+}
+
+function escapeTypstString(str: string): string {
+  return str.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
+}
+
+function resolveSafeUrl(candidate: string | undefined, fallback: string): string {
+  if (candidate && /^https?:\/\//i.test(candidate.trim())) {
+    return candidate.trim();
+  }
+  return fallback;
 }
 
 export function escapeTypst(value: string): string {
@@ -105,7 +117,12 @@ export function buildTypstSource(opts: PdfBuildOptions): string {
     ? opts.secondaryLang
     : 'en';
   const showToc = opts.includeSatsangToc ?? opts.docs.length >= 3;
-  const brand = opts.siteBrand || 'MantraPDF.in';
+  const brand = opts.siteBrand || 'BhajanPDF.in';
+  const siteUrl = resolveSafeUrl(
+    opts.siteUrl,
+    'https://atharvamahamuni.github.io/pdf-print-studio/'
+  );
+  const safeHref = escapeTypstString(siteUrl);
 
   const pageBorder =
     opts.theme === 'temple-manuscript'
@@ -113,7 +130,7 @@ export function buildTypstSource(opts: PdfBuildOptions): string {
       : '';
 
   const lines: string[] = [
-    `#set page(paper: "a4", margin: (x: ${margin}, y: ${margin}), ${pageBorder} footer: context [#set text(size: 8.5pt, fill: rgb("#5a574f"), font: ("Noto Sans", "Noto Sans Devanagari")); #grid(columns: (1fr, auto), align: (left, right), [${escapeTypst(opts.footerNote || brand)}], [Page #counter(page).display()])])`,
+    `#set page(paper: "a4", margin: (x: ${margin}, y: ${margin}), ${pageBorder} footer: context [#set text(size: 8.5pt, fill: rgb("#5a574f"), font: ("Noto Sans", "Noto Sans Devanagari")); #grid(columns: (1fr, auto), align: (left, right), [#link("${safeHref}")[#text(fill: rgb("#b83a00"))[${escapeTypst(opts.footerNote || brand)} · #underline[${escapeTypst(siteUrl)}]]]], [Page #counter(page).display()])])`,
     `#set text(size: ${baseSize}, fill: rgb("#1f1e18"), font: ${langFontExpr(opts.primaryLang, useSans)})`,
     `#set par(leading: 0.92em, justify: false)`,
   ];
@@ -191,6 +208,11 @@ export function buildTypstSource(opts: PdfBuildOptions): string {
       `#block(breakable: false)[#text(size: 10pt, weight: "bold", font: ("Noto Sans",))[${total}-Avartan / Japa Recitation Tracker] #v(4pt) #grid(columns: (${Array(cols).fill('1fr').join(', ')}), gutter: 4pt, ..(${cells}).map(n => box(width: 100%, height: 18pt, stroke: 0.6pt + rgb("#cfcdc4"), radius: 2pt, inset: 3pt)[#align(center + horizon)[#text(size: 8pt, font: ("Noto Sans",))[#n]]]))]`
     );
   }
+
+  lines.push(`#v(10pt)`);
+  lines.push(
+    `#align(center)[#link("${safeHref}")[#text(size: 8.5pt, fill: rgb("#b83a00"), font: ("Noto Sans",))[Read online & create custom devotional PDFs at #underline[${escapeTypst(siteUrl)}]]]]`
+  );
 
   return lines.join('\n');
 }

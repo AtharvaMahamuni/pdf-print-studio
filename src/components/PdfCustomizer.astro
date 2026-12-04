@@ -26,6 +26,15 @@ const {
 } = Astro.props;
 
 const baseUrl = import.meta.env.BASE_URL || '/';
+const cleanBase = baseUrl === '/' ? '' : baseUrl.replace(/\/$/, '');
+const defaultPublicOrigin: Record<string, string> = {
+  mantrapdf: 'https://atharvamahamuni.github.io/pdf-generator',
+  aartipdf: 'https://atharvamahamuni.github.io/pdf-booklet-maker',
+  bhajanpdf: 'https://atharvamahamuni.github.io/pdf-print-studio',
+};
+const publicBaseUrl = Astro.site
+  ? `${Astro.site.toString().replace(/\/$/, '')}${cleanBase}`
+  : defaultPublicOrigin[SITE_CONFIG.domainKey];
 const defaultPdfLang: LanguageCode =
   locale === 'en' ? 'hi' : LOCALE_READER_DEFAULT[locale];
 ---
@@ -33,6 +42,7 @@ const defaultPdfLang: LanguageCode =
 <section
   id="pdf-customizer-root"
   data-base-url={baseUrl}
+  data-public-base-url={publicBaseUrl}
   data-site-brand={`${SITE_CONFIG.brandName}.in`}
   data-is-builder={String(isBookletBuilder)}
   data-lazy={String(lazy)}
@@ -196,8 +206,14 @@ const defaultPdfLang: LanguageCode =
   const root = document.getElementById('pdf-customizer-root');
   if (root) {
     const basePath = root.dataset.baseUrl || '/';
+    const publicBaseUrl = root.dataset.publicBaseUrl || 'https://atharvamahamuni.github.io/pdf-print-studio';
     const siteBrand = root.dataset.siteBrand || 'BhajanPDF.in';
     const isLazy = root.dataset.lazy === 'true';
+    const isLocalHost =
+      window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+    const siteUrl = isLocalHost
+      ? `${publicBaseUrl}${window.location.pathname}`
+      : `${window.location.origin}${window.location.pathname}`;
 
     const primaryLangEl = document.getElementById('pdf-primary-lang') as HTMLSelectElement;
     const largePrintEl = document.getElementById('pdf-large-print-toggle') as HTMLInputElement;
@@ -266,6 +282,7 @@ const defaultPdfLang: LanguageCode =
         includeAvartanGrid: gridEl.checked,
         avartanGridCount: 21,
         siteBrand,
+        siteUrl,
       };
     };
 
