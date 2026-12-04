@@ -3,7 +3,6 @@ import { SITE_CONFIG } from '../data/site';
 import {
   LOCALE_SHORT_LABEL,
   SITE_LOCALES,
-  SITE_UI,
   localizedPath,
 } from '../data/locales';
 import type { SiteLocale } from '../types/devotional';
@@ -15,8 +14,7 @@ interface Props {
   locale?: SiteLocale;
   baseRoutePath?: string;
 }
-const { activeNav, locale = 'en', baseRoutePath = '/' } = Astro.props;
-const ui = SITE_UI[locale];
+const { locale = 'en', baseRoutePath = '/' } = Astro.props;
 ---
 
 <header class="top-utility-bar no-print">
@@ -26,15 +24,8 @@ const ui = SITE_UI[locale];
       <span>{SITE_CONFIG.brandName}</span>
     </a>
 
-    <nav class="nav-links" aria-label="Primary navigation">
-      <a href={withBase(localizedPath(locale, '/'))} aria-current={activeNav === 'home' ? 'page' : undefined}>{ui.navMain}</a>
-      <a href={withBase(localizedPath(locale, '/deity/ganesh'))} aria-current={activeNav === 'deities' ? 'page' : undefined}>{ui.navDeities}</a>
-      <a href={withBase(localizedPath(locale, '/festival/ganeshotsav'))} aria-current={activeNav === 'festivals' ? 'page' : undefined}>{ui.navFestivals}</a>
-      <a href={withBase(localizedPath(locale, '/booklet-builder'))} aria-current={activeNav === 'builder' ? 'page' : undefined}>{ui.navBuilder}</a>
-    </nav>
-
     <div class="utility-controls">
-      <div class="site-locale-pills" role="navigation" aria-label="Site language">
+      <div class="site-locale-pills" role="navigation" aria-label="Choose language">
         {
           SITE_LOCALES.map((loc) => (
             <a
@@ -48,10 +39,9 @@ const ui = SITE_UI[locale];
           ))
         }
       </div>
-      <button type="button" id="font-dec" class="btn-icon btn-compact" aria-label="Decrease reading font size">अ−</button>
-      <button type="button" id="font-inc" class="btn-icon btn-compact" aria-label="Increase reading font size">अ+</button>
-      <button type="button" id="script-face-toggle" class="btn-icon btn-compact" aria-pressed="false" aria-label="Toggle Devanagari Serif or Sans typeface">Sans</button>
-      <button type="button" id="theme-toggle" class="btn-icon btn-compact" aria-pressed="false" aria-label="Switch to Sandhya low-light mode">Sandhya</button>
+      <button type="button" id="font-dec" class="btn-icon btn-compact" aria-label="Smaller text">A−</button>
+      <button type="button" id="font-inc" class="btn-icon btn-compact" aria-label="Bigger text">A+</button>
+      <button type="button" id="theme-toggle" class="btn-icon btn-compact" aria-pressed="false" aria-label="Switch to night reading mode">Night</button>
     </div>
   </div>
 </header>

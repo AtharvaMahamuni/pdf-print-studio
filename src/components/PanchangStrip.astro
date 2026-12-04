@@ -12,20 +12,16 @@ const ui = SITE_UI[locale];
 const initialPanchang = resolveTodayPanchang(new Date());
 ---
 
-<section class="panchang-strip" aria-label={ui.todayLabel}>
+<section class="today-pill" aria-label={ui.todayLabel}>
   <div>
-    <div class="mono-badge" style="margin-bottom: 6px;">{ui.todayLabel}</div>
-    <div id="panchang-heading" style="font-weight: 600; font-size: 1rem;">{initialPanchang.heading}</div>
-    <p id="panchang-subtitle" style="margin: 4px 0 0; font-size: 0.875rem; color: var(--color-body);">
-      {initialPanchang.subtitle}
-    </p>
+    <div style="font-size: 0.75rem; font-weight: 600; color: var(--color-primary-ink); text-transform: uppercase; letter-spacing: 0.04em;">
+      {ui.todayLabel}
+    </div>
+    <div id="panchang-heading" style="font-weight: 500; font-size: 1rem; margin-top: 2px;">
+      {initialPanchang.heading}
+    </div>
   </div>
-  <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-    <a href={withBase(localizedPath(locale, initialPanchang.festivalUrl))} class="btn-secondary">
-      {ui.viewSequence}
-    </a>
-    <a href={withBase(`${localizedPath(locale, '/booklet-builder')}?kit=${initialPanchang.slugs.join(',')}`)} class="btn-primary">
-      {ui.bundlePdf}
-    </a>
-  </div>
+  <a href={withBase(localizedPath(locale, initialPanchang.festivalUrl))} class="btn-secondary">
+    {ui.viewSequence} →
+  </a>
 </section>

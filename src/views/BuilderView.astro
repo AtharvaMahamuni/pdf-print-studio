@@ -5,6 +5,7 @@ import { PRAYERS } from '../data/prayers';
 import { SITE_CONFIG } from '../data/site';
 import { SITE_UI, localizedPath } from '../data/locales';
 import type { SiteLocale } from '../types/devotional';
+import { withBase } from '../lib/url';
 
 interface Props {
   locale: SiteLocale;
@@ -23,15 +24,20 @@ const jsonLd = {
 ---
 
 <BaseLayout title={`${ui.navBuilder} (${locale.toUpperCase()}) | ${SITE_CONFIG.brandName}`} description={`${ui.customizePdfSub} (${locale})`} baseRoutePath="/booklet-builder" locale={locale} jsonLd={jsonLd} activeNav="builder">
-  <h1 style="margin: 0 0 12px; font-weight: 400; letter-spacing: -0.02em; font-size: clamp(1.6rem, 3.2vw, 2.2rem);">
-    {ui.customizePdfHeading}
-  </h1>
-  <PdfCustomizer
-    title={ui.navBuilder}
-    subtitle={ui.customizePdfSub}
-    initialDocs={[PRAYERS[0], PRAYERS[1], PRAYERS[2]]}
-    allDomainDocs={PRAYERS}
-    isBookletBuilder={true}
-    locale={locale}
-  />
+  <div style="max-width: 840px; margin: 0 auto;">
+    <nav class="back-bar no-print" aria-label="Breadcrumb">
+      <a href={withBase(localizedPath(locale, '/'))} class="back-pill">← {ui.navMain}</a>
+    </nav>
+    <h1 style="margin: 0 0 12px; text-align: center; font-weight: 400; letter-spacing: -0.02em; font-size: clamp(1.65rem, 3.5vw, 2.25rem);">
+      {ui.customizePdfHeading}
+    </h1>
+    <PdfCustomizer
+      title={ui.navBuilder}
+      subtitle={ui.customizePdfSub}
+      initialDocs={[PRAYERS[0], PRAYERS[1], PRAYERS[2]]}
+      allDomainDocs={PRAYERS}
+      isBookletBuilder={true}
+      locale={locale}
+    />
+  </div>
 </BaseLayout>

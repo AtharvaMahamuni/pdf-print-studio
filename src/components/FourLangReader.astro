@@ -1,6 +1,7 @@
 ---
 import type { DevotionalDocument, LanguageCode, SiteLocale } from '../types/devotional';
-import { LOCALE_READER_DEFAULT, SITE_UI } from '../data/locales';
+import { LOCALE_READER_DEFAULT, SITE_UI, localizedPath } from '../data/locales';
+import { withBase } from '../lib/url';
 import SacredDecor from './SacredDecor.astro';
 
 interface Props {
@@ -22,54 +23,54 @@ const defaultLang: LanguageCode =
   data-active-lang={defaultLang}
   data-default-lang={defaultLang}
 >
-  <header class="sacred-hero" style="margin-bottom: 18px;">
-    <SacredDecor variant="mandala" />
-    <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px;">
-      <span class="mono-badge" style="text-transform: uppercase;">{doc.category}</span>
-      <span class="mono-badge">{doc.recitationMinutes} min read</span>
-      {doc.composer && <span class="mono-badge">{doc.composer}</span>}
-      {doc.ragaTaal && <span class="mono-badge">{doc.ragaTaal}</span>}
-    </div>
+  <nav class="back-bar no-print" aria-label="Breadcrumb">
+    <a href={withBase(localizedPath(locale, '/'))} class="back-pill">← {ui.navMain}</a>
+  </nav>
 
-    <h1 class="deva-title" data-title-lang="hi" lang="hi" hidden={defaultLang !== 'hi'} style="margin: 0 0 6px; font-size: clamp(1.65rem, 3.4vw, 2.35rem);">
+  <header class="reader-hero-header">
+    <SacredDecor variant="mandala" />
+    {doc.composer && <span class="mono-badge" style="margin-bottom: 10px;">{doc.composer}</span>}
+    <h1 class="deva-title" data-title-lang="hi" lang="hi" hidden={defaultLang !== 'hi'} style="margin: 0 0 6px; font-size: clamp(1.8rem, 4vw, 2.55rem);">
       {doc.titles.hi}
     </h1>
-    <h1 class="deva-title" data-title-lang="mr" lang="mr" hidden={defaultLang !== 'mr'} style="margin: 0 0 6px; font-size: clamp(1.65rem, 3.4vw, 2.35rem);">
+    <h1 class="deva-title" data-title-lang="mr" lang="mr" hidden={defaultLang !== 'mr'} style="margin: 0 0 6px; font-size: clamp(1.8rem, 4vw, 2.55rem);">
       {doc.titles.mr}
     </h1>
-    <h1 data-title-lang="hinglish" hidden={defaultLang !== 'hinglish'} style="margin: 0 0 6px; font-weight: 400; letter-spacing: -0.02em; font-size: clamp(1.5rem, 3vw, 2.15rem);">
+    <h1 data-title-lang="hinglish" hidden={defaultLang !== 'hinglish'} style="margin: 0 0 6px; font-weight: 400; letter-spacing: -0.02em; font-size: clamp(1.65rem, 3.5vw, 2.3rem);">
       {doc.titles.hinglish}
     </h1>
-    <h1 data-title-lang="en" hidden={defaultLang !== 'en'} style="margin: 0 0 6px; font-weight: 400; letter-spacing: -0.02em; font-size: clamp(1.5rem, 3vw, 2.15rem);">
+    <h1 data-title-lang="en" hidden={defaultLang !== 'en'} style="margin: 0 0 6px; font-weight: 400; letter-spacing: -0.02em; font-size: clamp(1.65rem, 3.5vw, 2.3rem);">
       {doc.titles.en}
     </h1>
-    <p style="margin: 0; font-size: 0.9375rem; color: var(--color-body);">{doc.titles.en}</p>
+    <p style="margin: 0; font-size: 0.9375rem; color: var(--color-muted);">
+      {doc.titles.en}{doc.ragaTaal ? ` · ${doc.ragaTaal}` : ''} · {doc.recitationMinutes} min read
+    </p>
   </header>
 
-  <div class="no-print" style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 16px;">
-    <div class="segmented-tabs" role="group" aria-label="Verse script switcher">
+  <div class="no-print" style="display: flex; flex-direction: column; align-items: center; gap: 12px; margin-bottom: 22px;">
+    <div class="segmented-tabs" role="group" aria-label="Choose reading script">
       <button type="button" class="seg-btn" data-set-lang="hi" aria-pressed={defaultLang === 'hi'}>हिंदी</button>
       <button type="button" class="seg-btn" data-set-lang="mr" aria-pressed={defaultLang === 'mr'}>मराठी</button>
       <button type="button" class="seg-btn" data-set-lang="hinglish" aria-pressed={defaultLang === 'hinglish'}>Hinglish</button>
       <button type="button" class="seg-btn" data-set-lang="en" aria-pressed={defaultLang === 'en'}>English</button>
     </div>
 
-    <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+    <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center;">
       <button type="button" id="toggle-meaning" class="btn-secondary btn-compact" aria-pressed="false">
         {ui.meaningToggle}
       </button>
-      <a href="#pdf-download-section" class="btn-primary btn-compact">
+      <a href="#pdf-download-section" class="btn-primary">
         {ui.downloadPdfCta} ↓
       </a>
     </div>
   </div>
 
-  <div>
+  <div class="pothi-paper">
     {
-      doc.segments.map((seg, idx) => (
-        <article class="segment-card" style={`animation-delay: ${Math.min(idx * 45, 240)}ms;`}>
+      doc.segments.map((seg) => (
+        <article class="segment-card">
           <div class="segment-header">
-            <span style="font-size: 0.8125rem; font-weight: 600; color: var(--color-muted);">
+            <span style="font-size: 0.8125rem; font-weight: 500; color: var(--color-muted);">
               {seg.label || 'Verse'}
             </span>
           </div>

@@ -5,12 +5,12 @@ interface Props {
 const { pdfTarget = '#pdf-download-section' } = Astro.props;
 ---
 
-<aside class="floating-dock no-print" aria-label="Hands-free recitation controls">
+<aside class="floating-dock no-print" aria-label="Reading helpers">
   <div class="dock-group">
     <button type="button" id="dock-scroll-toggle" class="btn-secondary btn-compact" aria-pressed="false">
       Auto-Scroll
     </button>
-    <button type="button" id="dock-speed-btn" class="btn-secondary btn-compact" aria-label="Cycle auto-scroll speed">
+    <button type="button" id="dock-speed-btn" class="btn-secondary btn-compact" aria-label="Change scroll speed">
       1x
     </button>
     <span id="wake-lock-badge" class="mono-badge" hidden style="color: var(--color-semantic-success);">
@@ -19,14 +19,10 @@ const { pdfTarget = '#pdf-download-section' } = Astro.props;
   </div>
 
   <div class="dock-group">
-    <button type="button" id="dock-bell-btn" class="btn-secondary btn-compact" aria-label="Ring temple bell Ghanti">
-      Bell (Ghanti)
+    <button type="button" id="dock-bell-btn" class="btn-secondary btn-compact" aria-label="Ring temple bell">
+      Bell
     </button>
-    <button type="button" id="dock-conch-btn" class="btn-secondary btn-compact" aria-label="Play Shankh conch sound">
-      Shankh
-    </button>
-    <a href={pdfTarget} class="btn-primary btn-compact">PDF</a>
-    <button type="button" id="dock-share-btn" class="btn-secondary btn-compact">Share</button>
+    <a href={pdfTarget} class="btn-primary btn-compact">PDF ↓</a>
   </div>
 </aside>
 

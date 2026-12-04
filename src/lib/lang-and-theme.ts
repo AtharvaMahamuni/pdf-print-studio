@@ -10,7 +10,7 @@ export function initGlobalControls(): void {
     const isSandhya = root.dataset.theme === 'sandhya';
     if (themeBtn) {
       themeBtn.setAttribute('aria-pressed', String(isSandhya));
-      themeBtn.textContent = isSandhya ? 'Prabhat' : 'Sandhya';
+      themeBtn.textContent = isSandhya ? 'Day' : 'Night';
       themeBtn.setAttribute(
         'aria-label',
         isSandhya ? 'Switch to Prabhat light reading mode' : 'Switch to Sandhya low-light mode'

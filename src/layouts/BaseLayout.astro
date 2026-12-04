@@ -21,16 +21,26 @@ interface Props {
   activeNav?: string;
 }
 
-const { title, description, baseRoutePath, locale = 'en', jsonLd, activeNav } = Astro.props;
+const {
+  title,
+  description,
+  baseRoutePath,
+  locale = 'en',
+  jsonLd,
+  activeNav,
+} = Astro.props;
+
 const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || SITE_CONFIG.canonicalOrigin;
 const baseUrl = import.meta.env.BASE_URL === '/' ? '' : import.meta.env.BASE_URL.replace(/\/$/, '');
-const canonicalHref = `${siteOrigin}${baseUrl}${localizedPath(locale, baseRoutePath)}`;
+const canonicalRel = localizedPath(locale, baseRoutePath);
+const canonicalHref = `${siteOrigin}${baseUrl}${canonicalRel}`;
 const faviconHref = `${baseUrl}/favicon.svg`;
 const schemas = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
+const htmlLang = LOCALE_HTML_LANG[locale];
 ---
 
 <!doctype html>
-<html lang={LOCALE_HTML_LANG[locale]}>
+<html lang={htmlLang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -59,27 +69,32 @@ const schemas = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
       (() => {
         try {
           const root = document.documentElement;
-          if (localStorage.getItem('ab_theme') === 'sandhya') root.dataset.theme = 'sandhya';
+          const theme = localStorage.getItem('ab_theme');
+          if (theme === 'sandhya') root.dataset.theme = 'sandhya';
           const scale = localStorage.getItem('ab_scale');
           if (scale) root.style.setProperty('--reader-scale', scale);
-          if (localStorage.getItem('ab_script_face') === 'sans') root.dataset.scriptFace = 'sans';
         } catch {}
       })();
     </script>
-    {schemas.map((schema) => <script type="application/ld+json" set:html={JSON.stringify(schema)} />)}
+    {
+      schemas.map((schema) => (
+        <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+      ))
+    }
   </head>
   <body>
     <a class="sr-only" href="#main-content">Skip to main content</a>
     <TopUtilityBar activeNav={activeNav} locale={locale} baseRoutePath={baseRoutePath} />
-    <main id="main-content" class="container" style="padding-top: 20px; padding-bottom: 40px;">
+    <main id="main-content" class="container" style="padding-top: 22px; padding-bottom: 44px;">
       <slot />
     </main>
     <footer class="container no-print" style="border-top: 1px solid var(--color-hairline); padding-top: 20px; padding-bottom: 24px; font-size: 0.875rem; color: var(--color-muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;">
-      <span>{SITE_CONFIG.brandName} · Distraction-free Aartis &amp; client-side vector PDFs.</span>
+      <span>{SITE_CONFIG.brandName} · Free, peaceful, ad-free sacred reading &amp; printable PDFs.</span>
       <span style="display: flex; gap: 16px; flex-wrap: wrap;">
+        <a href={`${baseUrl}${localizedPath(locale, '/')}`}>All Prayers</a>
+        <a href={`${baseUrl}${localizedPath(locale, '/booklet-builder')}`}>Make Booklet PDF</a>
         <a href={`${baseUrl}/about`}>About</a>
         <a href={`${baseUrl}/privacy`}>Privacy</a>
-        <a href={`${baseUrl}${localizedPath(locale, '/booklet-builder')}`}>Sequence Builder</a>
       </span>
     </footer>
     <script>

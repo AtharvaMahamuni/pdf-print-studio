@@ -34,34 +34,26 @@ body {
   min-height: 100dvh;
   background-color: var(--color-canvas);
   background-image: radial-gradient(
-    ellipse 80% 420px at 50% 0%,
+    ellipse 70% 340px at 50% 0%,
     var(--color-gold-soft),
     transparent 72%
   );
   color: var(--color-ink);
-  line-height: 1.55;
+  line-height: 1.6;
   overflow-x: clip;
-  padding-bottom: calc(92px + env(safe-area-inset-bottom));
-}
-
-[data-theme='sandhya'] body {
-  background-image: radial-gradient(
-    ellipse 75% 460px at 50% 0%,
-    rgba(245, 106, 36, 0.11),
-    transparent 74%
-  );
+  padding-bottom: calc(88px + env(safe-area-inset-bottom));
 }
 
 a {
   color: inherit;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
+  text-underline-offset: 0.18em;
 }
 
 a:focus-visible,
 button:focus-visible,
+select:focus-visible,
 input:focus-visible,
-select:focus-visible {
+summary:focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 2px;
 }
@@ -80,17 +72,17 @@ select:focus-visible {
 
 .container {
   width: 100%;
-  max-width: 1080px;
+  max-width: 920px;
   margin: 0 auto;
-  padding: 0 16px;
+  padding: 0 18px;
 }
 
 .reader-container {
-  max-width: 780px;
+  max-width: 720px;
   margin: 0 auto;
 }
 
-/* Sacred Animations */
+/* Gentle Sacred Animations */
 @keyframes mandalaSpin {
   from {
     transform: rotate(0deg);
@@ -123,75 +115,30 @@ select:focus-visible {
   }
 }
 
-@keyframes pothiReveal {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.sacred-hero {
-  position: relative;
-  overflow: hidden;
-  border: 1px solid var(--color-hairline);
-  border-radius: 16px;
-  background: var(--color-surface-card);
-  padding: 28px 24px 24px;
-  margin-bottom: 24px;
-}
-
-.sacred-hero::before,
-.sacred-hero::after {
-  content: '';
-  position: absolute;
-  width: 18px;
-  height: 18px;
-  border-color: var(--color-gold);
-  border-style: solid;
-  pointer-events: none;
-}
-
-.sacred-hero::before {
-  top: 10px;
-  left: 10px;
-  border-width: 1.5px 0 0 1.5px;
-  border-top-left-radius: 4px;
-}
-
-.sacred-hero::after {
-  bottom: 10px;
-  right: 10px;
-  border-width: 0 1.5px 1.5px 0;
-  border-bottom-right-radius: 4px;
-}
-
-.mandala-backdrop {
-  position: absolute;
-  right: -54px;
-  top: -54px;
-  width: 240px;
-  height: 240px;
-  color: var(--color-gold);
-  opacity: 0.16;
-  pointer-events: none;
-  animation: mandalaSpin 90s linear infinite;
-}
-
 .diya-flame {
   transform-origin: center bottom;
   animation: diyaBreathe 2.8s ease-in-out infinite;
+}
+
+.mandala-ambient {
+  position: absolute;
+  left: 50%;
+  top: -36px;
+  width: 240px;
+  height: 240px;
+  margin-left: -120px;
+  color: var(--color-gold);
+  opacity: 0.085;
+  pointer-events: none;
+  animation: mandalaSpin 120s linear infinite;
 }
 
 .pothi-divider {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  margin: 26px 0 18px;
+  gap: 14px;
+  margin: 34px 0 24px;
   color: var(--color-gold);
 }
 
@@ -203,7 +150,7 @@ select:focus-visible {
   background: var(--color-hairline);
 }
 
-/* Header / Top Utility Bar */
+/* Calm Minimal Header */
 .top-utility-bar {
   position: sticky;
   top: 0;
@@ -217,10 +164,10 @@ select:focus-visible {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 12px;
   min-height: 54px;
-  flex-wrap: wrap;
   padding: 6px 0;
+  flex-wrap: wrap;
 }
 
 .brand-link {
@@ -228,59 +175,44 @@ select:focus-visible {
   align-items: center;
   gap: 8px;
   font-weight: 600;
-  font-size: 0.96875rem;
+  font-size: 1rem;
   letter-spacing: -0.02em;
   text-decoration: none;
-}
-
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--color-body);
-}
-
-.nav-links a {
-  text-decoration: none;
-  padding: 6px 4px;
-  white-space: nowrap;
-}
-
-.nav-links a:hover,
-.nav-links a[aria-current='page'] {
-  color: var(--color-ink);
+  min-height: 44px;
 }
 
 .utility-controls {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   flex-wrap: wrap;
 }
 
 .site-locale-pills {
   display: inline-flex;
   align-items: center;
-  border: 1px solid var(--color-hairline);
-  border-radius: 8px;
   background: var(--color-canvas-soft);
-  padding: 2px;
+  border: 1px solid var(--color-hairline);
+  border-radius: 9999px;
+  padding: 3px;
   gap: 2px;
 }
 
 .locale-pill {
-  padding: 4px 7px;
-  min-height: 30px;
+  padding: 5px 10px;
+  min-height: 32px;
   display: inline-flex;
   align-items: center;
-  border-radius: 6px;
-  font-size: 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.8125rem;
   font-weight: 500;
   color: var(--color-body);
   text-decoration: none;
   white-space: nowrap;
+}
+
+.locale-pill:hover {
+  color: var(--color-ink);
 }
 
 .locale-pill[aria-current='true'] {
@@ -289,7 +221,124 @@ select:focus-visible {
   border: 1px solid var(--color-hairline-strong);
 }
 
-/* Hairline Buttons & Pills (44x44 minimum interactive hit area) */
+/* Simple Back Navigation Pill */
+.back-bar {
+  margin-bottom: 14px;
+}
+
+.back-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 9999px;
+  border: 1px solid var(--color-hairline);
+  background: var(--color-surface-card);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-body);
+  text-decoration: none;
+}
+
+.back-pill:hover {
+  color: var(--color-ink);
+  border-color: var(--color-gold);
+}
+
+/* Open Editorial Welcome (No heavy container box) */
+.home-welcome {
+  position: relative;
+  text-align: center;
+  padding: 28px 8px 18px;
+  max-width: 680px;
+  margin: 0 auto 24px;
+}
+
+.today-pill {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 720px;
+  margin: 22px auto 0;
+  padding: 14px 18px;
+  background: var(--color-surface-card);
+  border: 1px solid var(--color-hairline);
+  border-radius: 14px;
+  text-align: left;
+}
+
+/* Printed-Index List (.pothi-list) */
+.pothi-list {
+  background: var(--color-surface-card);
+  border: 1px solid var(--color-hairline);
+  border-radius: 16px;
+  overflow: hidden;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.pothi-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px 22px;
+  min-height: 76px;
+  text-decoration: none;
+  border-bottom: 1px solid var(--color-hairline-soft);
+  transition: background-color var(--duration-fast) var(--ease-calm);
+}
+
+.pothi-row:last-child {
+  border-bottom: none;
+}
+
+.pothi-row:hover {
+  background: var(--color-canvas-soft);
+}
+
+.pothi-row-action {
+  flex-shrink: 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-primary-ink);
+  padding: 8px 14px;
+  border-radius: 9999px;
+  background: var(--color-primary-soft);
+  white-space: nowrap;
+}
+
+.pill-links-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.topic-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 9999px;
+  background: var(--color-surface-card);
+  border: 1px solid var(--color-hairline);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--color-ink);
+}
+
+.topic-pill:hover {
+  border-color: var(--color-gold);
+  background: var(--color-canvas-soft);
+}
+
+/* Buttons & Interactive Controls (44x44 minimum hit area) */
 .btn-icon,
 .btn-secondary,
 .btn-primary {
@@ -299,17 +348,16 @@ select:focus-visible {
   gap: 6px;
   min-height: 44px;
   min-width: 44px;
-  padding: 0 14px;
-  border-radius: 8px;
+  padding: 0 16px;
+  border-radius: 10px;
   font-family: var(--font-sans);
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   font-weight: 500;
   cursor: pointer;
   text-decoration: none;
   position: relative;
   transition: background-color var(--duration-fast) var(--ease-calm),
-    border-color var(--duration-fast) var(--ease-calm),
-    transform var(--duration-fast) var(--ease-calm);
+    border-color var(--duration-fast) var(--ease-calm);
 }
 
 .btn-icon,
@@ -339,8 +387,8 @@ select:focus-visible {
 .btn-compact {
   min-height: 36px;
   min-width: 36px;
-  padding: 0 10px;
-  font-size: 0.8125rem;
+  padding: 0 12px;
+  font-size: 0.875rem;
 }
 
 .btn-compact::after {
@@ -363,7 +411,7 @@ select:focus-visible {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   font-size: 0.75rem;
-  padding: 3px 9px;
+  padding: 4px 10px;
   border-radius: 9999px;
   background: var(--color-surface-strong);
   color: var(--color-ink);
@@ -380,18 +428,18 @@ select:focus-visible {
   padding: 4px;
   background: var(--color-canvas-soft);
   border: 1px solid var(--color-hairline);
-  border-radius: 10px;
+  border-radius: 12px;
 }
 
 .seg-btn {
-  min-height: 40px;
-  padding: 0 12px;
+  min-height: 44px;
+  padding: 0 14px;
   border: 1px solid transparent;
-  border-radius: 7px;
+  border-radius: 8px;
   background: transparent;
   color: var(--color-body);
   font-family: var(--font-sans);
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   font-weight: 500;
   cursor: pointer;
 }
@@ -403,69 +451,52 @@ select:focus-visible {
   border-color: var(--color-hairline-strong);
 }
 
-/* Sacred Pothi Cards */
+/* Clean Editorial Cards */
 .card {
   position: relative;
   background: var(--color-surface-card);
   border: 1px solid var(--color-hairline);
-  border-radius: 12px;
-  padding: 20px;
-  transition: transform var(--duration-normal) var(--ease-calm),
-    border-color var(--duration-normal) var(--ease-calm);
-}
-
-.sacred-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--color-gold);
-}
-
-.sacred-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 16px;
-  right: 16px;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, var(--color-gold-soft), transparent);
-}
-
-.panchang-strip {
-  background: var(--color-canvas-soft);
-  border: 1px solid var(--color-hairline);
-  border-radius: 12px;
-  padding: 14px 16px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 16px;
+  border-radius: 14px;
+  padding: 22px;
 }
 
 .grid-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
 }
 
-/* Reader Segments & Phalashruti Loop States */
-.segment-card {
+/* Serene Printed Pothi Reading Sheet */
+.reader-hero-header {
   position: relative;
+  text-align: center;
+  padding: 16px 8px 18px;
+}
+
+.pothi-paper {
   background: var(--color-surface-card);
   border: 1px solid var(--color-hairline);
-  border-left: 3px solid var(--color-gold);
-  border-radius: 12px;
-  padding: 20px 22px;
-  margin-bottom: 14px;
-  animation: pothiReveal 320ms var(--ease-calm) both;
-  transition: opacity var(--duration-normal) var(--ease-calm),
-    border-color var(--duration-normal) var(--ease-calm);
+  border-radius: 18px;
+  padding: clamp(20px, 4.5vw, 44px);
+}
+
+.segment-card {
+  padding: 22px 0;
+  border-bottom: 1px solid var(--color-hairline-soft);
+  transition: opacity var(--duration-normal) var(--ease-calm);
+}
+
+.segment-card:first-child {
+  padding-top: 4px;
+}
+
+.segment-card:last-child {
+  border-bottom: none;
+  padding-bottom: 4px;
 }
 
 .segment-card[data-phalashruti-state='dimmed'] {
-  opacity: 0.5;
-  border-left-color: var(--color-hairline-strong);
-  background: var(--color-canvas-soft);
+  opacity: 0.48;
 }
 
 .segment-card[data-phalashruti-state='dimmed'] .segment-body {
@@ -473,8 +504,8 @@ select:focus-visible {
 }
 
 .segment-card[data-phalashruti-state='active-final'] {
-  border-color: var(--color-primary);
-  border-left-color: var(--color-primary);
+  padding-left: 14px;
+  border-left: 3px solid var(--color-primary);
 }
 
 .segment-header {
@@ -483,13 +514,14 @@ select:focus-visible {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 
 .bhavarth-box {
   margin-top: 14px;
-  padding-top: 12px;
-  border-top: 1px solid var(--color-hairline-soft);
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: var(--color-canvas-soft);
   font-size: 0.9375rem;
   color: var(--color-body);
   line-height: 1.65;
@@ -501,10 +533,9 @@ select:focus-visible {
 
 .samasa-box {
   margin-top: 10px;
-  padding: 10px 12px;
+  padding: 10px 14px;
   border-radius: 8px;
   background: var(--color-canvas-soft);
-  border: 1px solid var(--color-hairline-soft);
   font-size: 0.875rem;
   color: var(--color-body);
 }
@@ -538,57 +569,74 @@ select:focus-visible {
   padding: 16px;
 }
 
-/* Floating Sanctuary Dock (Thumb-Zone Mobile Ergonomics) */
+/* Whisper-Clean Bottom Control Pill */
 .floating-dock {
   position: fixed;
   left: 50%;
-  bottom: calc(10px + env(safe-area-inset-bottom));
+  bottom: calc(12px + env(safe-area-inset-bottom));
   transform: translateX(-50%);
   z-index: 50;
-  width: min(96vw, 720px);
+  width: fit-content;
+  max-width: calc(100vw - 20px);
   background: var(--color-surface-card);
   border: 1px solid var(--color-hairline-strong);
-  border-radius: 14px;
-  padding: 7px 10px;
+  border-radius: 9999px;
+  padding: 6px 10px;
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   gap: 6px;
+  flex-wrap: wrap;
 }
 
 .dock-group {
   display: flex;
   align-items: center;
   gap: 6px;
-  flex-wrap: wrap;
 }
 
-/* PDF Customizer Layout (Mobile Aspect-Ratio Safe) */
+/* PDF Customizer Layout */
 .pdf-workspace {
   display: grid;
-  grid-template-columns: 330px minmax(0, 1fr);
+  grid-template-columns: 340px minmax(0, 1fr);
   gap: 20px;
   align-items: start;
 }
 
+.pdf-advanced-drawer {
+  border-top: 1px solid var(--color-hairline-soft);
+  padding-top: 12px;
+}
+
+.pdf-advanced-drawer > summary {
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-body);
+  padding: 6px 0;
+  list-style: none;
+}
+
+.pdf-advanced-drawer > summary::-webkit-details-marker {
+  display: none;
+}
+
 .a4-preview-frame {
   background: var(--color-canvas-soft);
-  border: 1px solid var(--color-hairline-strong);
-  border-radius: 12px;
+  border: 1px solid var(--color-hairline);
+  border-radius: 14px;
   padding: 14px;
   width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: flex-start;
   gap: 12px;
   overflow: auto;
 }
 
 .a4-preview-frame svg {
   width: 100%;
-  max-width: 560px;
+  max-width: 520px;
   height: auto;
   aspect-ratio: 210 / 297;
   background: #ffffff;
@@ -602,22 +650,8 @@ select:focus-visible {
 }
 
 @media (max-width: 640px) {
-  .sacred-hero {
-    padding: 20px 16px 18px;
-  }
-  .mandala-backdrop {
-    width: 160px;
-    height: 160px;
-    right: -40px;
-    top: -40px;
-  }
-  .nav-links {
-    order: 3;
-    width: 100%;
-    border-top: 1px solid var(--color-hairline-soft);
-    padding-top: 6px;
-    justify-content: flex-start;
-    overflow-x: auto;
+  .pothi-row {
+    padding: 16px;
   }
   .segmented-tabs {
     display: grid;
@@ -625,14 +659,15 @@ select:focus-visible {
     width: 100%;
   }
   .seg-btn {
-    padding: 0 6px;
+    padding: 0 4px;
     font-size: 0.8125rem;
   }
-  .segment-card {
-    padding: 16px;
+  .pothi-paper {
+    padding: 18px 16px;
   }
   .floating-dock {
-    justify-content: center;
+    border-radius: 16px;
+    padding: 6px 8px;
   }
   .a4-preview-frame {
     padding: 10px;

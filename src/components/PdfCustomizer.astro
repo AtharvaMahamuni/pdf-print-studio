@@ -38,130 +38,139 @@ const defaultPdfLang: LanguageCode =
   data-lazy={String(lazy)}
   data-default-lang={defaultPdfLang}
 >
-  <header style="margin-bottom: 18px;">
-    <div class="mono-badge" style="margin-bottom: 8px;">100% Client-Side Vector PDF · OpenType Devanagari</div>
-    <h2 style="margin: 0 0 6px; font-weight: 400; letter-spacing: -0.02em; font-size: clamp(1.35rem, 2.8vw, 1.85rem);">
+  <header style="margin-bottom: 18px; text-align: center;">
+    <h2 style="margin: 0 0 6px; font-weight: 400; letter-spacing: -0.02em; font-size: clamp(1.45rem, 3vw, 1.95rem);">
       {title}
     </h2>
-    <p style="margin: 0; color: var(--color-body); font-size: 0.9375rem;">{subtitle}</p>
+    <p style="margin: 0 auto; max-width: 58ch; color: var(--color-body); font-size: 0.9375rem;">{subtitle}</p>
   </header>
 
   <div class="pdf-workspace">
-    <form id="pdf-options-form" class="card" style="display: flex; flex-direction: column; gap: 14px;">
+    <form id="pdf-options-form" class="card" style="display: flex; flex-direction: column; gap: 16px;">
       <div>
-        <label for="pdf-primary-lang" style="display: block; font-size: 0.8125rem; font-weight: 600; margin-bottom: 6px;">
-          Primary Language
+        <label for="pdf-primary-lang" style="display: block; font-size: 0.875rem; font-weight: 600; margin-bottom: 6px;">
+          Language in PDF
         </label>
         <select id="pdf-primary-lang" class="btn-secondary" style="width: 100%; justify-content: flex-start;">
-          <option value="hi" selected={defaultPdfLang === 'hi'}>हिंदी (Hindi Devanagari)</option>
-          <option value="mr" selected={defaultPdfLang === 'mr'}>मराठी (Marathi Balbodh)</option>
-          <option value="hinglish" selected={defaultPdfLang === 'hinglish'}>Hinglish (Romanized)</option>
-          <option value="en" selected={defaultPdfLang === 'en'}>English Meaning</option>
+          <option value="hi" selected={defaultPdfLang === 'hi'}>हिंदी (Hindi)</option>
+          <option value="mr" selected={defaultPdfLang === 'mr'}>मराठी (Marathi)</option>
+          <option value="hinglish" selected={defaultPdfLang === 'hinglish'}>Hinglish</option>
+          <option value="en" selected={defaultPdfLang === 'en'}>English</option>
         </select>
       </div>
 
-      <div>
-        <label for="pdf-layout-mode" style="display: block; font-size: 0.8125rem; font-weight: 600; margin-bottom: 6px;">
-          Layout Mode
-        </label>
-        <select id="pdf-layout-mode" class="btn-secondary" style="width: 100%; justify-content: flex-start;">
-          <option value="single">Single Language (Clean Fit)</option>
-          <option value="dual-stacked">Dual-Language Stacked (+ Meaning/Hinglish)</option>
-          <option value="dual-columns">Dual-Language Side-by-Side (2 Columns)</option>
-        </select>
-      </div>
-
-      <div id="pdf-secondary-wrap" hidden>
-        <label for="pdf-secondary-lang" style="display: block; font-size: 0.8125rem; font-weight: 600; margin-bottom: 6px;">
-          Companion Language
-        </label>
-        <select id="pdf-secondary-lang" class="btn-secondary" style="width: 100%; justify-content: flex-start;">
-          <option value="en">English Meaning</option>
-          <option value="hinglish">Hinglish</option>
-          <option value="hi">हिंदी (Hindi)</option>
-          <option value="mr">मराठी (Marathi)</option>
-        </select>
-      </div>
-
-      <div>
-        <label for="pdf-paper-theme" style="display: block; font-size: 0.8125rem; font-weight: 600; margin-bottom: 6px;">
-          Paper Style
-        </label>
-        <select id="pdf-paper-theme" class="btn-secondary" style="width: 100%; justify-content: flex-start;">
-          <option value="temple-manuscript">Temple Manuscript (Border + Invocation)</option>
-          <option value="minimal-print">Minimal Ink-Saving Print (Clean White)</option>
-          <option value="large-print">Large-Print Senior Edition (14pt+)</option>
-        </select>
-      </div>
-
-      <div>
-        <label for="pdf-custom-header" style="display: block; font-size: 0.8125rem; font-weight: 600; margin-bottom: 6px;">
-          Custom Family / Event Header (Optional)
-        </label>
-        <input
-          id="pdf-custom-header"
-          type="text"
-          placeholder="e.g., Sharma Family Sankashti Puja"
-          maxlength="80"
-          style="width: 100%; min-height: 44px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--color-hairline-strong); background: var(--color-surface-card); color: var(--color-ink); font: inherit;"
-        />
-      </div>
-
-      <label style="display: flex; align-items: center; gap: 10px; font-size: 0.875rem; min-height: 36px; cursor: pointer;">
-        <input id="pdf-avartan-grid" type="checkbox" checked={defaultAvartanGrid} />
-        <span>Include 21-Avartan / Japa Tick-Box Grid</span>
+      <label style="display: flex; align-items: center; gap: 10px; font-size: 0.9375rem; min-height: 44px; cursor: pointer;">
+        <input id="pdf-large-print-toggle" type="checkbox" style="width: 18px; height: 18px;" />
+        <span><strong>Large Print</strong> (Bigger text for easy reading)</span>
       </label>
-
-      {
-        allDomainDocs.length > 1 && (
-          <fieldset style="border: 1px solid var(--color-hairline); border-radius: 8px; padding: 10px 12px; margin: 0;">
-            <legend style="font-size: 0.8125rem; font-weight: 600; padding: 0 4px;">
-              {isBookletBuilder ? 'Included Prayers in Booklet' : 'Append Related Prayers to PDF'}
-            </legend>
-            <div style="display: flex; flex-direction: column; gap: 6px; max-height: 180px; overflow-y: auto;">
-              {allDomainDocs.map((d) => {
-                const isChecked = initialDocs.some((init) => init.slug === d.slug);
-                return (
-                  <label style="display: flex; align-items: center; gap: 8px; font-size: 0.8125rem; cursor: pointer;">
-                    <input
-                      type="checkbox"
-                      class="bundle-doc-checkbox"
-                      value={d.slug}
-                      checked={isChecked}
-                    />
-                    <span>{d.titles.en}</span>
-                  </label>
-                );
-              })}
-            </div>
-          </fieldset>
-        )
-      }
 
       <div id="kit-external-note" class="mono-badge" hidden></div>
 
-      <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 4px;">
-        <button type="button" id="pdf-download-btn" class="btn-primary" style="width: 100%;">
-          Download Vector PDF
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <button type="button" id="pdf-download-btn" class="btn-primary" style="width: 100%; min-height: 50px; font-size: 1rem;">
+          Download Printable PDF
         </button>
         <button type="button" id="pdf-share-btn" class="btn-secondary" style="width: 100%;">
-          Send PDF via Share / WhatsApp
+          Share via WhatsApp
         </button>
       </div>
 
-      <p id="pdf-status-line" aria-live="polite" style="margin: 0; font-size: 0.8125rem; color: var(--color-muted);">
-        {lazy ? 'Scroll here or tap Preview to render live A4 sheet.' : 'Preparing live Typst A4 preview…'}
+      <p id="pdf-status-line" aria-live="polite" style="margin: 0; font-size: 0.8125rem; color: var(--color-muted); text-align: center;">
+        {lazy ? 'Tap below to preview A4 sheet.' : 'Preparing crisp printable preview…'}
       </p>
+
+      <details id="pdf-advanced-options" class="pdf-advanced-drawer" open={isBookletBuilder}>
+        <summary>More PDF Options (2 Languages, Family Name, Paper Style) ▾</summary>
+        <div style="display: flex; flex-direction: column; gap: 12px; padding-top: 12px;">
+          <div>
+            <label for="pdf-layout-mode" style="display: block; font-size: 0.8125rem; font-weight: 600; margin-bottom: 6px;">
+              Page Layout
+            </label>
+            <select id="pdf-layout-mode" class="btn-secondary" style="width: 100%; justify-content: flex-start;">
+              <option value="single">Single Language</option>
+              <option value="dual-stacked">With Meaning Underneath</option>
+              <option value="dual-columns">Side-by-Side (2 Columns)</option>
+            </select>
+          </div>
+
+          <div id="pdf-secondary-wrap" hidden>
+            <label for="pdf-secondary-lang" style="display: block; font-size: 0.8125rem; font-weight: 600; margin-bottom: 6px;">
+              Second Language
+            </label>
+            <select id="pdf-secondary-lang" class="btn-secondary" style="width: 100%; justify-content: flex-start;">
+              <option value="en">English Meaning</option>
+              <option value="hinglish">Hinglish</option>
+              <option value="hi">हिंदी (Hindi)</option>
+              <option value="mr">मराठी (Marathi)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="pdf-paper-theme" style="display: block; font-size: 0.8125rem; font-weight: 600; margin-bottom: 6px;">
+              Paper Style
+            </label>
+            <select id="pdf-paper-theme" class="btn-secondary" style="width: 100%; justify-content: flex-start;">
+              <option value="temple-manuscript">Sacred Border (Recommended)</option>
+              <option value="minimal-print">Plain White (Save Ink)</option>
+              <option value="large-print">Large-Print Senior Edition (14pt+)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="pdf-custom-header" style="display: block; font-size: 0.8125rem; font-weight: 600; margin-bottom: 6px;">
+              Family / Event Name at Top (Optional)
+            </label>
+            <input
+              id="pdf-custom-header"
+              type="text"
+              placeholder="e.g., Sharma Family Puja"
+              maxlength="80"
+              style="width: 100%; min-height: 44px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--color-hairline-strong); background: var(--color-surface-card); color: var(--color-ink); font: inherit;"
+            />
+          </div>
+
+          <label style="display: flex; align-items: center; gap: 10px; font-size: 0.875rem; min-height: 36px; cursor: pointer;">
+            <input id="pdf-avartan-grid" type="checkbox" checked={defaultAvartanGrid} />
+            <span>Add 21-Round Counting Boxes</span>
+          </label>
+
+          {
+            allDomainDocs.length > 1 && (
+              <fieldset style="border: 1px solid var(--color-hairline); border-radius: 8px; padding: 10px 12px; margin: 0;">
+                <legend style="font-size: 0.8125rem; font-weight: 600; padding: 0 4px;">
+                  {isBookletBuilder ? 'Prayers Included in Booklet' : 'Add More Prayers to Same PDF'}
+                </legend>
+                <div style="display: flex; flex-direction: column; gap: 6px; max-height: 180px; overflow-y: auto;">
+                  {allDomainDocs.map((d) => {
+                    const isChecked = initialDocs.some((init) => init.slug === d.slug);
+                    return (
+                      <label style="display: flex; align-items: center; gap: 8px; font-size: 0.875rem; cursor: pointer;">
+                        <input
+                          type="checkbox"
+                          class="bundle-doc-checkbox"
+                          value={d.slug}
+                          checked={isChecked}
+                        />
+                        <span>{d.titles.en}</span>
+                      </label>
+                    );
+                  })}
+                </div>
+              </fieldset>
+            )
+          }
+        </div>
+      </details>
     </form>
 
     <section class="a4-preview-frame" aria-label="Live A4 PDF preview">
       <div id="pdf-svg-preview" style="width: 100%; display: flex; flex-direction: column; align-items: center; gap: 12px;">
         <button type="button" id="pdf-load-preview-btn" class="btn-secondary" hidden={!lazy}>
-          Render Live A4 Vector Preview
+          Show Page Preview
         </button>
         {!lazy && (
           <p style="color: var(--color-muted); font-size: 0.875rem;">
-            Loading embedded Devanagari vector engine…
+            Preparing printable page preview…
           </p>
         )}
       </div>
@@ -187,10 +196,12 @@ const defaultPdfLang: LanguageCode =
   const root = document.getElementById('pdf-customizer-root');
   if (root) {
     const basePath = root.dataset.baseUrl || '/';
-    const siteBrand = root.dataset.siteBrand || 'MantraPDF.in';
+    const siteBrand = root.dataset.siteBrand || 'BhajanPDF.in';
     const isLazy = root.dataset.lazy === 'true';
 
     const primaryLangEl = document.getElementById('pdf-primary-lang') as HTMLSelectElement;
+    const largePrintEl = document.getElementById('pdf-large-print-toggle') as HTMLInputElement;
+    const advDetailsEl = document.getElementById('pdf-advanced-options') as HTMLDetailsElement;
     const layoutEl = document.getElementById('pdf-layout-mode') as HTMLSelectElement;
     const secondaryWrap = document.getElementById('pdf-secondary-wrap')!;
     const secondaryLangEl = document.getElementById('pdf-secondary-lang') as HTMLSelectElement;
@@ -209,6 +220,7 @@ const defaultPdfLang: LanguageCode =
     const externalKitDocs: PdfRenderDoc[] = [];
 
     if (kitParam) {
+      if (advDetailsEl) advDetailsEl.open = true;
       const slugs = kitParam.split(',').map((s) => s.trim()).filter(Boolean);
       const checkboxes = Array.from(root.querySelectorAll<HTMLInputElement>('.bundle-doc-checkbox'));
       for (const slug of slugs) {
@@ -222,9 +234,18 @@ const defaultPdfLang: LanguageCode =
       }
       if (externalKitDocs.length > 0) {
         kitNoteEl.hidden = false;
-        kitNoteEl.textContent = `+ ${externalKitDocs.length} Puja Kit item(s) linked from sibling site`;
+        kitNoteEl.textContent = `+ ${externalKitDocs.length} companion prayer added`;
       }
     }
+
+    largePrintEl?.addEventListener('change', () => {
+      themeEl.value = largePrintEl.checked ? 'large-print' : 'temple-manuscript';
+      scheduleRefresh();
+    });
+
+    themeEl?.addEventListener('change', () => {
+      if (largePrintEl) largePrintEl.checked = themeEl.value === 'large-print';
+    });
 
     const collectOptions = (): PdfBuildOptions => {
       const checkedSlugs = Array.from(root.querySelectorAll<HTMLInputElement>('.bundle-doc-checkbox:checked'))
@@ -253,88 +274,91 @@ const defaultPdfLang: LanguageCode =
     const refreshPreview = async () => {
       initialized = true;
       secondaryWrap.hidden = layoutEl.value === 'single';
-      statusEl.textContent = 'Rendering vector A4 preview…';
+      statusEl.textContent = 'Updating page preview…';
       try {
         const svg = await renderTypstSvgPreview(collectOptions(), basePath);
         previewEl.innerHTML = svg;
-        statusEl.textContent = 'Ready · Selectable Devanagari vector PDF';
+        statusEl.textContent = 'Ready to print or save';
       } catch (err) {
-        statusEl.textContent = `Preview error: ${err instanceof Error ? err.message : String(err)}`;
+        statusEl.textContent = `Preview error: ${(err as Error).message}`;
       }
     };
 
     const scheduleRefresh = () => {
       window.clearTimeout(renderTimer);
-      renderTimer = window.setTimeout(() => void refreshPreview(), 140);
+      renderTimer = window.setTimeout(() => void refreshPreview(), 220);
     };
 
-    for (const el of [primaryLangEl, layoutEl, secondaryLangEl, themeEl, headerEl, gridEl]) {
-      el.addEventListener('change', scheduleRefresh);
-      el.addEventListener('input', scheduleRefresh);
-    }
-    for (const cb of root.querySelectorAll('.bundle-doc-checkbox')) {
-      cb.addEventListener('change', scheduleRefresh);
-    }
+    root.querySelectorAll('select, input').forEach((el) => {
+      if (el !== largePrintEl) {
+        el.addEventListener('change', scheduleRefresh);
+      }
+      if (el instanceof HTMLInputElement && el.type === 'text') {
+        el.addEventListener('input', scheduleRefresh);
+      }
+    });
 
     loadPreviewBtn?.addEventListener('click', () => void refreshPreview());
 
-    downloadBtn.addEventListener('click', async () => {
-      downloadBtn.disabled = true;
-      statusEl.textContent = 'Compiling vector PDF…';
-      try {
-        const opts = collectOptions();
-        const bytes = await compileTypstPdfBytes(opts, basePath);
-        const blob = new Blob([new Uint8Array(bytes)], { type: 'application/pdf' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        const firstSlug = opts.docs[0]?.slug || 'puja-booklet';
-        a.href = url;
-        a.download = `${firstSlug}-${opts.primaryLang}.pdf`;
-        a.click();
-        URL.revokeObjectURL(url);
-        statusEl.textContent = 'PDF downloaded cleanly.';
-      } catch (err) {
-        statusEl.textContent = `Download error: ${err instanceof Error ? err.message : String(err)}`;
-      } finally {
-        downloadBtn.disabled = false;
-      }
-    });
-
-    shareBtn.addEventListener('click', async () => {
-      try {
-        const opts = collectOptions();
-        const bytes = await compileTypstPdfBytes(opts, basePath);
-        const firstSlug = opts.docs[0]?.slug || 'puja-booklet';
-        const file = new File([new Uint8Array(bytes)], `${firstSlug}-${opts.primaryLang}.pdf`, {
-          type: 'application/pdf',
-        });
-        if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          await navigator.share({
-            title: opts.docs[0]?.titleEn || 'Puja Booklet PDF',
-            files: [file],
-          });
-          statusEl.textContent = 'Shared PDF.';
-          return;
-        }
-        downloadBtn.click();
-      } catch {
-        downloadBtn.click();
-      }
-    });
-
     if (!isLazy) {
       void refreshPreview();
-    } else if ('IntersectionObserver' in window) {
-      const obs = new IntersectionObserver(
+    } else {
+      const observer = new IntersectionObserver(
         (entries) => {
           if (entries.some((e) => e.isIntersecting) && !initialized) {
-            obs.disconnect();
+            observer.disconnect();
             void refreshPreview();
           }
         },
-        { rootMargin: '120px' }
+        { rootMargin: '200px' }
       );
-      obs.observe(root);
+      observer.observe(root);
     }
+
+    const triggerDownload = async () => {
+      downloadBtn.disabled = true;
+      const oldLabel = downloadBtn.textContent;
+      downloadBtn.textContent = 'Preparing PDF…';
+      try {
+        const opts = collectOptions();
+        const bytes = await compileTypstPdfBytes(opts, basePath);
+        const slugPart = opts.docs.length > 1 ? 'puja-booklet' : opts.docs[0].slug;
+        const filename = `${slugPart}-${opts.primaryLang}.pdf`;
+        const blob = new Blob([bytes.buffer as ArrayBuffer], { type: 'application/pdf' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        a.click();
+        window.setTimeout(() => URL.revokeObjectURL(url), 4000);
+        statusEl.textContent = `Saved ${filename}`;
+      } catch (err) {
+        statusEl.textContent = `Download error: ${(err as Error).message}`;
+      } finally {
+        downloadBtn.disabled = false;
+        downloadBtn.textContent = oldLabel || 'Download Printable PDF';
+      }
+    };
+
+    downloadBtn.addEventListener('click', () => void triggerDownload());
+
+    shareBtn.addEventListener('click', async () => {
+      const opts = collectOptions();
+      const shareData = {
+        title: opts.docs.map((d) => d.titleEn).join(' + '),
+        text: `Printable PDF on ${siteBrand}`,
+        url: window.location.href,
+      };
+      if (navigator.share) {
+        try {
+          await navigator.share(shareData);
+          return;
+        } catch {}
+      }
+      if (navigator.clipboard) {
+        await navigator.clipboard.writeText(window.location.href);
+        statusEl.textContent = 'Link copied — paste in WhatsApp to share!';
+      }
+    });
   }
 </script>
