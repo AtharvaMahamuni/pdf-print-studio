@@ -74,6 +74,11 @@ const defaultPdfLang: LanguageCode =
         <span><strong>Large Print</strong> (Bigger text for easy reading)</span>
       </label>
 
+      <label style="display: flex; align-items: center; gap: 10px; font-size: 0.9375rem; min-height: 44px; cursor: pointer;">
+        <input id="pdf-watermark-toggle" type="checkbox" checked style="width: 18px; height: 18px;" />
+        <span><strong>Sacred Background Art</strong> (Faint motif matching prayer)</span>
+      </label>
+
       <div id="kit-external-note" class="mono-badge" hidden></div>
 
       <div style="display: flex; flex-direction: column; gap: 10px;">
@@ -258,6 +263,7 @@ const defaultPdfLang: LanguageCode =
 
     const primaryLangEl = document.getElementById('pdf-primary-lang') as HTMLSelectElement;
     const largePrintEl = document.getElementById('pdf-large-print-toggle') as HTMLInputElement;
+    const watermarkEl = document.getElementById('pdf-watermark-toggle') as HTMLInputElement;
     const advDetailsEl = document.getElementById('pdf-advanced-options') as HTMLDetailsElement;
     const layoutEl = document.getElementById('pdf-layout-mode') as HTMLSelectElement;
     const secondaryWrap = document.getElementById('pdf-secondary-wrap')!;
@@ -467,6 +473,9 @@ const defaultPdfLang: LanguageCode =
 
     themeEl?.addEventListener('change', () => {
       if (largePrintEl) largePrintEl.checked = themeEl.value === 'large-print';
+      if (watermarkEl && themeEl.value === 'minimal-print') {
+        watermarkEl.checked = false;
+      }
     });
 
     const collectOptions = (): PdfBuildOptions => {
@@ -487,6 +496,7 @@ const defaultPdfLang: LanguageCode =
         customHeader: headerEl.value,
         includeAvartanGrid: gridEl.checked,
         avartanGridCount: 21,
+        includeWatermark: watermarkEl?.checked ?? true,
         siteBrand,
         siteUrl,
       };

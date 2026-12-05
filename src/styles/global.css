@@ -92,6 +92,28 @@ summary:focus-visible {
   }
 }
 
+@keyframes auraPulse {
+  0%,
+  100% {
+    transform: scale(0.97);
+    opacity: 0.13;
+  }
+  50% {
+    transform: scale(1.04);
+    opacity: 0.2;
+  }
+}
+
+@keyframes instrumentSway {
+  0%,
+  100% {
+    transform: rotate(-2deg) scale(1);
+  }
+  50% {
+    transform: rotate(2deg) scale(1.03);
+  }
+}
+
 @keyframes diyaBreathe {
   0%,
   100% {
@@ -123,14 +145,61 @@ summary:focus-visible {
 .mandala-ambient {
   position: absolute;
   left: 50%;
-  top: -36px;
-  width: 240px;
-  height: 240px;
-  margin-left: -120px;
+  top: -28px;
+  width: 248px;
+  height: 248px;
+  margin-left: -124px;
   color: var(--color-gold);
-  opacity: 0.085;
+  opacity: 0.13;
   pointer-events: none;
-  animation: mandalaSpin 120s linear infinite;
+  z-index: 0;
+}
+
+.mandala-spin {
+  animation: mandalaSpin 110s linear infinite;
+}
+
+.aura-pulse {
+  animation: auraPulse 4.4s ease-in-out infinite;
+}
+
+.instrument-sway {
+  animation: instrumentSway 7s ease-in-out infinite;
+}
+
+[data-theme='sandhya'] .mandala-ambient {
+  opacity: 0.18;
+}
+
+.title-lockup {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  max-width: 100%;
+}
+
+.section-heading-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.pothi-row-main {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.sacred-emblem {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-gold);
 }
 
 .pothi-divider {

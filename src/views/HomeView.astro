@@ -42,14 +42,17 @@ const jsonLd = [
 >
   <section class="home-welcome">
     <SacredDecor variant="mandala" />
-    <h1
-      class={locale === 'hi' || locale === 'mr' ? 'deva-title' : ''}
-      lang={locale === 'hi' ? 'hi' : locale === 'mr' ? 'mr' : 'en'}
-      style="margin: 0 0 10px; font-weight: 400; letter-spacing: -0.02em; font-size: clamp(1.75rem, 4.2vw, 2.55rem); line-height: 1.2;"
-    >
-      {ui.homeH1}
-    </h1>
-    <p style="margin: 0 auto; max-width: 56ch; color: var(--color-body); font-size: 1rem;">
+    <div class="title-lockup">
+      <SacredDecor variant="emblem" />
+      <h1
+        class={locale === 'hi' || locale === 'mr' ? 'deva-title' : ''}
+        lang={locale === 'hi' ? 'hi' : locale === 'mr' ? 'mr' : 'en'}
+        style="margin: 0 0 10px; font-weight: 400; letter-spacing: -0.02em; font-size: clamp(1.75rem, 4.2vw, 2.55rem); line-height: 1.2;"
+      >
+        {ui.homeH1}
+      </h1>
+    </div>
+    <p style="position: relative; z-index: 1; margin: 0 auto; max-width: 56ch; color: var(--color-body); font-size: 1rem;">
       {ui.homeLead}
     </p>
     <PanchangStrip locale={locale} />
@@ -59,7 +62,10 @@ const jsonLd = [
 
   <section aria-labelledby="main-bhajans-heading">
     <div style="max-width: 720px; margin: 0 auto 12px; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
-      <h2 id="main-bhajans-heading" style="margin: 0; font-weight: 400; font-size: 1.35rem;">{ui.sectionMainTitle}</h2>
+      <h2 id="main-bhajans-heading" class="section-heading-lockup" style="margin: 0; font-weight: 400; font-size: 1.35rem;">
+        <SacredDecor variant="emblem" />
+        <span>{ui.sectionMainTitle}</span>
+      </h2>
       <a href={withBase(`${localizedPath(locale, '/booklet-builder')}?kit=haripath-abhang-pdf,sundar-te-dhyan-abhang-pdf,achyutam-keshavam-bhajan-pdf`)} style="font-size: 0.9rem; color: var(--color-primary-ink); font-weight: 500; text-decoration: none;">
         {ui.customBookletLink}
       </a>
@@ -71,16 +77,19 @@ const jsonLd = [
           const cardTitle = locale === 'mr' ? p.titles.mr : locale === 'hinglish' ? p.titles.hinglish : p.titles.hi;
           return (
             <a href={withBase(localizedPath(locale, `/${p.slug}`))} class="pothi-row">
-              <div>
-                <div
-                  class={locale === 'hinglish' ? '' : 'deva-title'}
-                  lang={locale === 'mr' ? 'mr' : locale === 'hinglish' ? 'hi-Latn' : 'hi'}
-                  style="font-size: 1.3rem; line-height: 1.35;"
-                >
-                  {cardTitle}
-                </div>
-                <div style="font-size: 0.875rem; color: var(--color-muted); margin-top: 2px;">
-                  {p.titles.en}{p.composer ? ` · ${p.composer}` : ''}
+              <div class="pothi-row-main">
+                <SacredDecor variant="emblem" />
+                <div>
+                  <div
+                    class={locale === 'hinglish' ? '' : 'deva-title'}
+                    lang={locale === 'mr' ? 'mr' : locale === 'hinglish' ? 'hi-Latn' : 'hi'}
+                    style="font-size: 1.3rem; line-height: 1.35;"
+                  >
+                    {cardTitle}
+                  </div>
+                  <div style="font-size: 0.875rem; color: var(--color-muted); margin-top: 2px;">
+                    {p.titles.en}{p.composer ? ` · ${p.composer}` : ''}
+                  </div>
                 </div>
               </div>
               <span class="pothi-row-action">{ui.readAndPdfCta} →</span>

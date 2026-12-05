@@ -1,4 +1,5 @@
 import type { CrossSiteKitRef, DevotionalDocument, LanguageCode } from '../types/devotional';
+import { getWatermarkSvg, resolveWatermarkTheme } from './sacred-graphics';
 
 export type PdfLayoutMode = 'single' | 'dual-stacked' | 'dual-columns';
 export type PdfPaperTheme = 'temple-manuscript' | 'minimal-print' | 'large-print';
@@ -30,6 +31,7 @@ export interface PdfBuildOptions {
   includeAvartanGrid?: boolean;
   avartanGridCount?: 21 | 108;
   includeSatsangToc?: boolean;
+  includeWatermark?: boolean;
   siteBrand?: string;
   siteUrl?: string;
 }
@@ -123,11 +125,18 @@ export function buildTypstSource(opts: PdfBuildOptions): string {
     'https://atharvamahamuni.github.io/pdf-print-studio/'
   );
   const safeHref = escapeTypstString(siteUrl);
+  const withWatermark = opts.includeWatermark ?? opts.theme !== 'minimal-print';
+  const hasBorder = opts.theme === 'temple-manuscript';
 
-  const pageBorder =
-    opts.theme === 'temple-manuscript'
-      ? `background: rect(width: 100%, height: 100%, inset: 9mm, stroke: 0.7pt + rgb("#b83a00"), radius: 4pt),`
-      : '';
+  let pageBorder = '';
+  if (withWatermark && hasBorder) {
+    pageBorder =
+      'background: [#place(center + horizon, image("/sacred-watermark.svg", width: 128mm)) #place(center + horizon, box(width: 100%, height: 100%, inset: 9mm)[#rect(width: 100%, height: 100%, stroke: 0.7pt + rgb("#b83a00"), radius: 4pt)])],';
+  } else if (withWatermark) {
+    pageBorder = 'background: place(center + horizon, image("/sacred-watermark.svg", width: 128mm)),';
+  } else if (hasBorder) {
+    pageBorder = 'background: rect(width: 100%, height: 100%, inset: 9mm, stroke: 0.7pt + rgb("#b83a00"), radius: 4pt),';
+  }
 
   const lines: string[] = [
     `#set page(paper: "a4", margin: (x: ${margin}, y: ${margin}), ${pageBorder} footer: context [#set text(size: 8.5pt, fill: rgb("#5a574f"), font: ("Noto Sans", "Noto Sans Devanagari")); #grid(columns: (1fr, auto), align: (left, right), [#link("${safeHref}")[#text(fill: rgb("#b83a00"))[${escapeTypst(opts.footerNote || brand)} · #underline[${escapeTypst(siteUrl)}]]]], [Page #counter(page).display()])])`,
@@ -258,11 +267,23 @@ async function ensureTypstInitialized(basePath: string) {
   return typstReady;
 }
 
+async function prepareWatermarkShadow(
+  $typst: Awaited<ReturnType<typeof ensureTypstInitialized>>,
+  opts: PdfBuildOptions
+): Promise<void> {
+  const withWatermark = opts.includeWatermark ?? opts.theme !== 'minimal-print';
+  if (!withWatermark) return;
+  const theme = resolveWatermarkTheme(opts.docs, opts.siteBrand);
+  const svgBytes = new TextEncoder().encode(getWatermarkSvg(theme));
+  await $typst.mapShadow('/sacred-watermark.svg', svgBytes);
+}
+
 export async function renderTypstSvgPreview(
   opts: PdfBuildOptions,
   basePath = '/'
 ): Promise<string> {
   const $typst = await ensureTypstInitialized(basePath);
+  await prepareWatermarkShadow($typst, opts);
   const mainContent = buildTypstSource(opts);
   return $typst.svg({ mainContent });
 }
@@ -272,6 +293,7 @@ export async function compileTypstPdfBytes(
   basePath = '/'
 ): Promise<Uint8Array> {
   const $typst = await ensureTypstInitialized(basePath);
+  await prepareWatermarkShadow($typst, opts);
   const mainContent = buildTypstSource(opts);
   const bytes = await $typst.pdf({ mainContent });
   if (!bytes) throw new Error('Typst failed to generate PDF bytes.');

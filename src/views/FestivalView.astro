@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import SacredDecor from '../components/SacredDecor.astro';
 import { PRAYERS } from '../data/prayers';
 import { SITE_UI, localizedPath } from '../data/locales';
 import type { FestivalMeta, SiteLocale } from '../types/devotional';
@@ -31,11 +32,15 @@ const descByLocale: Record<SiteLocale, string> = {
     </nav>
 
     <header class="reader-hero-header" style="margin-bottom: 18px;">
-      <h1 style="margin: 0 0 8px; font-weight: 400; font-size: clamp(1.65rem, 3.5vw, 2.25rem);">
-        {displayName} ({festival.name.hi})
-      </h1>
-      <p style="margin: 0 auto 16px; color: var(--color-body); max-width: 58ch;">{festival.summary}</p>
-      <a href={withBase(`${localizedPath(locale, '/booklet-builder')}?kit=${festival.recommendedSlugs.join(',')}`)} class="btn-primary">
+      <SacredDecor variant="mandala" />
+      <div class="title-lockup">
+        <SacredDecor variant="emblem" />
+        <h1 style="margin: 0 0 8px; font-weight: 400; font-size: clamp(1.65rem, 3.5vw, 2.25rem);">
+          {displayName} ({festival.name.hi})
+        </h1>
+      </div>
+      <p style="position: relative; z-index: 1; margin: 0 auto 16px; color: var(--color-body); max-width: 58ch;">{festival.summary}</p>
+      <a href={withBase(`${localizedPath(locale, '/booklet-builder')}?kit=${festival.recommendedSlugs.join(',')}`)} class="btn-primary" style="position: relative; z-index: 1;">
         {ui.bundlePdf} ↓
       </a>
     </header>
@@ -44,10 +49,13 @@ const descByLocale: Record<SiteLocale, string> = {
       {
         docs.map((p, idx) => (
           <a href={withBase(localizedPath(locale, `/${p.slug}`))} class="pothi-row">
-            <div>
-              <div style="font-size: 0.75rem; color: var(--color-muted); font-weight: 600;">TRACK {idx + 1}</div>
-              <div class="deva-title" lang={p.originLanguage === 'mr' ? 'mr' : 'hi'} style="font-size: 1.25rem;">{p.titles.mr}</div>
-              <div style="font-size: 0.875rem; color: var(--color-muted);">{p.titles.en}</div>
+            <div class="pothi-row-main">
+              <SacredDecor variant="emblem" />
+              <div>
+                <div style="font-size: 0.75rem; color: var(--color-muted); font-weight: 600;">TRACK {idx + 1}</div>
+                <div class="deva-title" lang={p.originLanguage === 'mr' ? 'mr' : 'hi'} style="font-size: 1.25rem;">{p.titles.mr}</div>
+                <div style="font-size: 0.875rem; color: var(--color-muted);">{p.titles.en}</div>
+              </div>
             </div>
             <span class="pothi-row-action">{ui.readAndPdfCta} →</span>
           </a>
