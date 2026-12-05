@@ -595,10 +595,10 @@ summary:focus-visible {
   gap: 6px;
 }
 
-/* PDF Customizer Layout */
+/* PDF Customizer & Scrollable Reader Layout */
 .pdf-workspace {
   display: grid;
-  grid-template-columns: 340px minmax(0, 1fr);
+  grid-template-columns: 320px minmax(0, 1fr);
   gap: 20px;
   align-items: start;
 }
@@ -624,23 +624,73 @@ summary:focus-visible {
 .a4-preview-frame {
   background: var(--color-canvas-soft);
   border: 1px solid var(--color-hairline);
-  border-radius: 14px;
-  padding: 14px;
+  border-radius: 16px;
   width: 100%;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  overflow: auto;
+  overflow: hidden;
 }
 
-.a4-preview-frame svg {
+.pdf-viewer-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  background: var(--color-surface-card);
+  border-bottom: 1px solid var(--color-hairline);
+}
+
+.pdf-viewer-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.pdf-page-indicator {
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  padding: 0 6px;
+  color: var(--color-ink);
+  white-space: nowrap;
+}
+
+.pdf-scroll-viewport {
   width: 100%;
-  max-width: 520px;
+  height: clamp(460px, 72vh, 720px);
+  overflow: auto;
+  background: var(--color-surface-strong);
+  padding: 16px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.pdf-svg-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-width: 100%;
+}
+
+.pdf-svg-stage svg {
+  display: block;
+  width: 100%;
   height: auto;
-  aspect-ratio: 210 / 297;
   background: #ffffff;
-  border: 1px solid var(--color-hairline);
+  border: 1px solid var(--color-hairline-strong);
+}
+
+.pdf-viewer-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 14px;
+  background: var(--color-surface-card);
+  border-top: 1px solid var(--color-hairline);
 }
 
 @media (max-width: 860px) {
@@ -669,7 +719,11 @@ summary:focus-visible {
     border-radius: 16px;
     padding: 6px 8px;
   }
-  .a4-preview-frame {
+  .pdf-viewer-toolbar {
+    padding: 8px 10px;
+  }
+  .pdf-scroll-viewport {
+    height: clamp(420px, 66vh, 580px);
     padding: 10px;
   }
 }

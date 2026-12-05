@@ -174,15 +174,56 @@ const defaultPdfLang: LanguageCode =
     </form>
 
     <section class="a4-preview-frame" aria-label="Live A4 PDF preview">
-      <div id="pdf-svg-preview" style="width: 100%; display: flex; flex-direction: column; align-items: center; gap: 12px;">
-        <button type="button" id="pdf-load-preview-btn" class="btn-secondary" hidden={!lazy}>
-          Show Page Preview
+      <div class="pdf-viewer-toolbar no-print" role="toolbar" aria-label="PDF page controls">
+        <div class="pdf-viewer-group">
+          <button type="button" id="pdf-page-prev" class="btn-secondary btn-compact" aria-label="Previous PDF page" disabled>
+            ‹ Prev
+          </button>
+          <span id="pdf-page-indicator" class="pdf-page-indicator" aria-live="polite">
+            Page 1 of 1
+          </span>
+          <button type="button" id="pdf-page-next" class="btn-secondary btn-compact" aria-label="Next PDF page" disabled>
+            Next ›
+          </button>
+        </div>
+
+        <div class="pdf-viewer-group">
+          <button type="button" id="pdf-zoom-dec" class="btn-secondary btn-compact" aria-label="Zoom out preview">
+            −
+          </button>
+          <span id="pdf-zoom-label" class="pdf-page-indicator">100%</span>
+          <button type="button" id="pdf-zoom-inc" class="btn-secondary btn-compact" aria-label="Zoom in preview">
+            +
+          </button>
+          <button type="button" id="pdf-view-mode-btn" class="btn-secondary btn-compact" aria-pressed="false" aria-label="Switch between single page and scrolling all pages">
+            All Pages
+          </button>
+        </div>
+      </div>
+
+      <div id="pdf-scroll-viewport" class="pdf-scroll-viewport" tabindex="0" role="region" aria-label="Scrollable PDF preview pages">
+        <div id="pdf-svg-preview" class="pdf-svg-stage">
+          <button type="button" id="pdf-load-preview-btn" class="btn-secondary" hidden={!lazy}>
+            Show Page Preview
+          </button>
+          {!lazy && (
+            <p style="color: var(--color-muted); font-size: 0.875rem;">
+              Preparing printable page preview…
+            </p>
+          )}
+        </div>
+      </div>
+
+      <div class="pdf-viewer-footer no-print">
+        <button type="button" id="pdf-page-prev-bottom" class="btn-secondary btn-compact" aria-label="Previous PDF page" disabled>
+          ‹ Prev Page
         </button>
-        {!lazy && (
-          <p style="color: var(--color-muted); font-size: 0.875rem;">
-            Preparing printable page preview…
-          </p>
-        )}
+        <span id="pdf-page-indicator-bottom" class="pdf-page-indicator">
+          Page 1 of 1
+        </span>
+        <button type="button" id="pdf-page-next-bottom" class="btn-secondary btn-compact" aria-label="Next PDF page" disabled>
+          Next Page ›
+        </button>
       </div>
     </section>
   </div>
@@ -230,6 +271,171 @@ const defaultPdfLang: LanguageCode =
     const downloadBtn = document.getElementById('pdf-download-btn') as HTMLButtonElement;
     const shareBtn = document.getElementById('pdf-share-btn') as HTMLButtonElement;
     const kitNoteEl = document.getElementById('kit-external-note')!;
+    const scrollViewportEl = document.getElementById('pdf-scroll-viewport') as HTMLElement;
+    const prevBtnTop = document.getElementById('pdf-page-prev') as HTMLButtonElement;
+    const nextBtnTop = document.getElementById('pdf-page-next') as HTMLButtonElement;
+    const prevBtnBottom = document.getElementById('pdf-page-prev-bottom') as HTMLButtonElement;
+    const nextBtnBottom = document.getElementById('pdf-page-next-bottom') as HTMLButtonElement;
+    const indicatorTopEl = document.getElementById('pdf-page-indicator')!;
+    const indicatorBottomEl = document.getElementById('pdf-page-indicator-bottom')!;
+    const zoomDecBtn = document.getElementById('pdf-zoom-dec') as HTMLButtonElement;
+    const zoomIncBtn = document.getElementById('pdf-zoom-inc') as HTMLButtonElement;
+    const zoomLabelEl = document.getElementById('pdf-zoom-label')!;
+    const viewModeBtn = document.getElementById('pdf-view-mode-btn') as HTMLButtonElement;
+
+    interface ParsedPdfPage {
+      el: SVGGElement | null;
+      x: number;
+      y: number;
+      w: number;
+      h: number;
+    }
+
+    const ZOOM_STEPS = [90, 100, 120, 140, 165];
+    let zoomIndex = 1; // 100% default
+    let currentPage = 0;
+    let scrollAllMode = false;
+    let origViewBox = '0 0 596 842';
+    let vbW = 596;
+    let vbH = 842;
+    let parsedPages: ParsedPdfPage[] = [{ el: null, x: 0, y: 0, w: 596, h: 842 }];
+
+    const syncPageIndicators = () => {
+      const total = Math.max(1, parsedPages.length);
+      const label = `Page ${currentPage + 1} of ${total}`;
+      indicatorTopEl.textContent = label;
+      indicatorBottomEl.textContent = label;
+      const atStart = currentPage <= 0;
+      const atEnd = currentPage >= total - 1;
+      prevBtnTop.disabled = atStart;
+      prevBtnBottom.disabled = atStart;
+      nextBtnTop.disabled = atEnd;
+      nextBtnBottom.disabled = atEnd;
+      const zoomPct = ZOOM_STEPS[zoomIndex];
+      zoomLabelEl.textContent = `${zoomPct}%`;
+      zoomDecBtn.disabled = zoomIndex <= 0;
+      zoomIncBtn.disabled = zoomIndex >= ZOOM_STEPS.length - 1;
+      viewModeBtn.setAttribute('aria-pressed', String(scrollAllMode));
+      viewModeBtn.textContent = scrollAllMode ? '1 Page' : 'All Pages';
+    };
+
+    const applyViewerState = () => {
+      const svgEl = previewEl.querySelector('svg') as SVGSVGElement | null;
+      const zoomPct = ZOOM_STEPS[zoomIndex];
+      if (svgEl) {
+        svgEl.removeAttribute('width');
+        svgEl.removeAttribute('height');
+        svgEl.style.width = `${zoomPct}%`;
+        svgEl.style.maxWidth = zoomPct <= 100 ? '620px' : 'none';
+        svgEl.style.height = 'auto';
+
+        if (scrollAllMode) {
+          svgEl.setAttribute('viewBox', origViewBox);
+          svgEl.style.aspectRatio = `${vbW} / ${vbH}`;
+          parsedPages.forEach((p) => {
+            if (p.el) p.el.style.display = '';
+          });
+        } else {
+          const pg = parsedPages[currentPage] || parsedPages[0];
+          svgEl.setAttribute('viewBox', `${pg.x} ${pg.y} ${pg.w} ${pg.h}`);
+          svgEl.style.aspectRatio = `${pg.w} / ${pg.h}`;
+          parsedPages.forEach((p, idx) => {
+            if (p.el) p.el.style.display = idx === currentPage ? '' : 'none';
+          });
+        }
+      }
+      syncPageIndicators();
+    };
+
+    const parseSvgPages = () => {
+      const svgEl = previewEl.querySelector('svg') as SVGSVGElement | null;
+      if (!svgEl) return;
+      origViewBox = svgEl.getAttribute('viewBox') || '0 0 596 842';
+      const vbParts = origViewBox.trim().split(/[\s,]+/).map(Number);
+      vbW = vbParts[2] || 596;
+      vbH = vbParts[3] || 842;
+
+      const pageNodes = Array.from(svgEl.querySelectorAll<SVGGElement>('g.typst-page'));
+      if (pageNodes.length > 0) {
+        parsedPages = pageNodes.map((node, idx) => {
+          const w = parseFloat(node.getAttribute('data-page-width') || String(vbW)) || vbW;
+          const h = parseFloat(node.getAttribute('data-page-height') || '842') || 842;
+          const tr = node.getAttribute('transform') || '';
+          const match = tr.match(/translate\(\s*([-\d.]+)(?:[\s,]+([-\d.]+))?\s*\)/);
+          const x = match ? parseFloat(match[1]) || 0 : 0;
+          const y = match && match[2] !== undefined ? parseFloat(match[2]) || 0 : idx * h;
+          return { el: node, x, y, w, h };
+        });
+      } else {
+        parsedPages = [{ el: null, x: vbParts[0] || 0, y: vbParts[1] || 0, w: vbW, h: vbH }];
+      }
+      if (currentPage >= parsedPages.length) {
+        currentPage = parsedPages.length - 1;
+      }
+      applyViewerState();
+    };
+
+    const goToPage = (targetIdx: number) => {
+      const maxIdx = Math.max(0, parsedPages.length - 1);
+      currentPage = Math.max(0, Math.min(maxIdx, targetIdx));
+      if (scrollAllMode) {
+        const svgEl = previewEl.querySelector('svg') as SVGSVGElement | null;
+        if (svgEl) {
+          const totalH = svgEl.getBoundingClientRect().height;
+          const pg = parsedPages[currentPage];
+          const topTarget = vbH > 0 ? (pg.y / vbH) * totalH : 0;
+          scrollViewportEl.scrollTo({ top: topTarget, behavior: 'smooth' });
+        }
+        syncPageIndicators();
+      } else {
+        applyViewerState();
+        scrollViewportEl.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    };
+
+    prevBtnTop.addEventListener('click', () => goToPage(currentPage - 1));
+    prevBtnBottom.addEventListener('click', () => goToPage(currentPage - 1));
+    nextBtnTop.addEventListener('click', () => goToPage(currentPage + 1));
+    nextBtnBottom.addEventListener('click', () => goToPage(currentPage + 1));
+
+    zoomDecBtn.addEventListener('click', () => {
+      if (zoomIndex > 0) {
+        zoomIndex -= 1;
+        applyViewerState();
+      }
+    });
+    zoomIncBtn.addEventListener('click', () => {
+      if (zoomIndex < ZOOM_STEPS.length - 1) {
+        zoomIndex += 1;
+        applyViewerState();
+      }
+    });
+    viewModeBtn.addEventListener('click', () => {
+      scrollAllMode = !scrollAllMode;
+      applyViewerState();
+      if (scrollAllMode) {
+        goToPage(currentPage);
+      } else {
+        scrollViewportEl.scrollTo({ top: 0 });
+      }
+    });
+
+    scrollViewportEl.addEventListener('scroll', () => {
+      if (!scrollAllMode || parsedPages.length <= 1) return;
+      const svgEl = previewEl.querySelector('svg') as SVGSVGElement | null;
+      if (!svgEl || vbH <= 0) return;
+      const renderedH = svgEl.getBoundingClientRect().height;
+      if (renderedH <= 0) return;
+      const probeY = ((scrollViewportEl.scrollTop + scrollViewportEl.clientHeight * 0.3) / renderedH) * vbH;
+      let detected = 0;
+      for (let i = 0; i < parsedPages.length; i++) {
+        if (probeY >= parsedPages[i].y) detected = i;
+      }
+      if (detected !== currentPage) {
+        currentPage = detected;
+        syncPageIndicators();
+      }
+    });
 
     const params = new URLSearchParams(window.location.search);
     const kitParam = params.get('kit');
@@ -295,7 +501,8 @@ const defaultPdfLang: LanguageCode =
       try {
         const svg = await renderTypstSvgPreview(collectOptions(), basePath);
         previewEl.innerHTML = svg;
-        statusEl.textContent = 'Ready to print or save';
+        parseSvgPages();
+        statusEl.textContent = `Ready · ${parsedPages.length} ${parsedPages.length === 1 ? 'page' : 'pages'}`;
       } catch (err) {
         statusEl.textContent = `Preview error: ${(err as Error).message}`;
       }
