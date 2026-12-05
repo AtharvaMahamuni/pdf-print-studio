@@ -63,7 +63,7 @@ export const SITE_UI = {
     customizePdfHeading: 'Customize & Download Songbook PDF',
     customizePdfSub:
       'Bundling 3+ Bhajans or Abhangs automatically adds a Cover Page & numbered Table of Contents.',
-    homeSeoTitle: 'BhajanPDF.in — Haripath PDF, Sant Abhangs & Bhajan Songbooks',
+    homeSeoTitle: 'BhajanPDF.in: Haripath PDF, Sant Abhangs & Bhajan Songbooks',
     homeSeoDesc:
       'Read and download Haripath PDF, Sundar Te Dhyan Abhang, Achyutam Keshavam, and Vaishnava Jana To in Hindi, Marathi, Hinglish, and English.',
   },
@@ -88,7 +88,7 @@ export const SITE_UI = {
     customizePdfHeading: 'भजन पुस्तिका वेक्टर PDF डाउनलोड करें',
     customizePdfSub:
       '३ या अधिक भजन चुनने पर स्वतः मुखपृष्ठ व अनुक्रमणिका (Table of Contents) जुड़ जाती है।',
-    homeSeoTitle: 'BhajanPDF.in — हरिपाठ PDF, कृष्ण भजन व संत वाणी संग्रह हिंदी में',
+    homeSeoTitle: 'BhajanPDF.in: हरिपाठ PDF, कृष्ण भजन व संत वाणी संग्रह हिंदी में',
     homeSeoDesc:
       'हरिपाठ, अच्युतम केशवम, वैष्णव जन तो और संत तुकाराम अभंग हिंदी व मराठी PDF डाउनलोड करें।',
   },
@@ -113,7 +113,7 @@ export const SITE_UI = {
     customizePdfHeading: 'तुमची भजन पुस्तिका PDF डाउनलोड करा',
     customizePdfSub:
       '३+ अभंग किंवा भजने निवडल्यास मुखपृष्ठ व अनुक्रमणिका (Index) आपोआप तयार होते.',
-    homeSeoTitle: 'BhajanPDF.in — श्री हरिपाठ मराठी PDF, तुकाराम अभंग व भजन पुस्तिका',
+    homeSeoTitle: 'BhajanPDF.in: श्री हरिपाठ मराठी PDF, तुकाराम अभंग व भजन पुस्तिका',
     homeSeoDesc:
       'संत ज्ञानेश्वर हरिपाठ मराठी PDF, सुंदर ते ध्यान अभंग, अच्युतम केशवम व भजन मंडळ पुस्तिका डाउनलोड करा.',
   },
@@ -125,7 +125,7 @@ export const SITE_UI = {
     homeBadge: '4 Languages · Auto Cover + Index · Free PDF',
     homeH1: 'Hindi Bhajans, Haripath Abhang & Satsang PDF Songbook',
     homeLead:
-      'Padhiye Haripath, Sundar Te Dhyan, Achyutam Keshavam aur Vaishnava Jana To Hinglish, Hindi aur Marathi mein — auto-indexed Satsang PDF download karein.',
+      'Padhiye Haripath, Sundar Te Dhyan, Achyutam Keshavam aur Vaishnava Jana To Hinglish, Hindi aur Marathi mein, aur auto-indexed Satsang PDF download karein.',
     sectionMainTitle: 'Prasiddh Bhajans & Abhangs (Lyrics + PDF)',
     customBookletLink: 'Auto-Indexed Satsang PDF Banayein →',
     readAndPdfCta: 'Padhein & PDF',
@@ -138,7 +138,7 @@ export const SITE_UI = {
     customizePdfHeading: 'Custom Satsang Songbook PDF Download Karein',
     customizePdfSub:
       '3 ya zyada bhajans select karne par Cover Page aur Table of Contents automatic jud jata hai.',
-    homeSeoTitle: 'BhajanPDF.in — Achyutam Keshavam PDF, Haripath & Bhajan Lyrics in Hinglish',
+    homeSeoTitle: 'BhajanPDF.in: Achyutam Keshavam PDF, Haripath & Bhajan Lyrics in Hinglish',
     homeSeoDesc:
       'Haripath PDF, Achyutam Keshavam Krishna Damodaram lyrics, Sundar Te Dhyan aur Vaishnava Jana To Hinglish & Hindi PDF download karein.',
   },

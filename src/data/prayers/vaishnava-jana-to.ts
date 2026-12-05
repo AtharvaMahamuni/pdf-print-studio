@@ -20,10 +20,10 @@ export const vaishnavaJanaTo: DevotionalDocument = {
     en: 'Vaishnava Jana To Bhajan PDF',
   },
   seoTitles: {
-    en: 'Vaishnava Jana To Bhajan PDF — Sant Narsinh Mehta Lyrics | BhajanPDF',
-    hi: 'वैष्णव जन तो तेने कहिये भजन PDF (हिंदी अर्थ सहित) | BhajanPDF',
+    en: 'Vaishnava Jana To Bhajan PDF: Narsinh Mehta Lyrics & Meaning | BhajanPDF',
+    hi: 'वैष्णव जन तो तेने कहिये भजन PDF: हिंदी बोल व अर्थ | BhajanPDF',
     mr: 'वैष्णव जन तो भजन मराठी व हिंदी PDF | BhajanPDF',
-    hinglish: 'Vaishnava Jana To Tene Kahiye Lyrics & PDF | BhajanPDF',
+    hinglish: 'Vaishnava Jana To Tene Kahiye Lyrics, Meaning & PDF | BhajanPDF',
   },
   seoDescriptions: {
     en: 'Read and download Vaishnava Jana To Bhajan PDF by Sant Narsinh Mehta in Hindi, Marathi, Hinglish, and English.',
@@ -49,7 +49,7 @@ export const vaishnavaJanaTo: DevotionalDocument = {
       mr: 'मोह माया व्यापे नहि जेने दृढ़ वैराग्य जेना मनमां रे,\nरामनाम सुं ताली लागी सकल तीरथ तेना तनमां रे ॥\nवणलोभी ने कपटरहित छे काम क्रोध निवार्या रे,\nभणे नरसैय्यो तेनुं दरसन करतां कुळ एकोतेर तार्या रे ॥',
       hinglish:
         'Moh maya vyape nahi jene dridh vairagya jena manma re,\nRamnaam su taali lagi sakal tirath tena tanma re.\nVanlobhi ne kapat-rahit chhe kaam krodh nivarya re,\nBhane Narasaiyo tenu darshan karta kul ekoter tarya re.',
-      en: 'Untouched by delusion, anchored in dispassion and the sacred name, free from greed and deceit — Narsinh Mehta says the mere company of such a noble soul uplifts generations.',
+      en: 'Untouched by delusion, anchored in dispassion and the sacred name, free from greed and deceit: Narsinh Mehta says the mere company of such a noble soul uplifts generations.',
     },
   ],
   ritualContext: {
@@ -62,7 +62,29 @@ export const vaishnavaJanaTo: DevotionalDocument = {
         url: 'https://atharvamahamuni.github.io/pdf-generator/gayatri-mantra-pdf/',
       },
     ],
-    scienceAndMindfulnessNote: 'Reflective lyrics cultivate empathy, humility, and emotional regulation.',
+    scienceAndMindfulnessNote: 'Reflective lyrics cultivate empathy, humility, and emotional balance.',
     sourceNote: 'Composed by 15th-century Gujarati poet-saint Narsinh Mehta.',
   },
+  qa: [
+    {
+      question: 'Who wrote Vaishnava Jana To and what language is it in?',
+      answer:
+        'Vaishnava Jana To Tene Kahiye was composed in Gujarati during the 15th century by saint-poet Narsinh Mehta. Its signature line appears in the closing verse ("Bhane Narasaiyo tenu darshan karta").',
+    },
+    {
+      question: 'What is the main meaning of Vaishnava Jana To?',
+      answer:
+        'It defines a true person of God through everyday character rather than outward display: feeling the pain of others, helping without pride, speaking ill of no one, practicing truthfulness, and avoiding greed and deceit.',
+    },
+    {
+      question: 'When is Vaishnava Jana To sung?',
+      answer:
+        'Families, schools, and satsangs sing it during evening prayers, Ekadashi bhajans, and community gatherings focused on peace and humility.',
+    },
+    {
+      question: 'Can I read Vaishnava Jana To in Devanagari, Hinglish, and English PDF?',
+      answer:
+        'Yes. Switch tabs above for Hindi/Devanagari lyrics, Hinglish transliteration, and English meaning, or export an A4 printout below.',
+    },
+  ],
 };

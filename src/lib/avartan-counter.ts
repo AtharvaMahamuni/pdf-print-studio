@@ -65,11 +65,11 @@ export function initAvartanCounter(onBellChime?: () => void): void {
 
     if (phalaBanner) {
       if (state.target === 1) {
-        phalaBanner.textContent = 'Single recitation — read full text including Phalashruti.';
+        phalaBanner.textContent = 'Single recitation: read full text including Phalashruti.';
       } else if (state.current < state.target) {
         phalaBanner.textContent = `Round ${state.current} of ${state.target}: Phalashruti paused until final round (${state.target}).`;
       } else {
-        phalaBanner.textContent = `Final Round (${state.target} of ${state.target}) — Recite Phalashruti now to conclude.`;
+        phalaBanner.textContent = `Final Round (${state.target} of ${state.target}): Recite Phalashruti now to conclude.`;
       }
     }
 

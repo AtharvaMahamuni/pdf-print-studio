@@ -15,15 +15,15 @@ export const haripath: DevotionalDocument = {
   recitationMinutes: 4,
   titles: {
     hi: 'श्री हरिपाठ (अभंग १)',
-    mr: 'श्री हरिपाठ (अभंग १ — देवाचिये द्वारीं)',
-    hinglish: 'Shri Haripath (Abhang 1 — Sant Dnyaneshwar)',
-    en: 'Haripath Abhang PDF — Sant Dnyaneshwar',
+    mr: 'श्री हरिपाठ (अभंग १: देवाचिये द्वारीं)',
+    hinglish: 'Shri Haripath (Abhang 1: Sant Dnyaneshwar)',
+    en: 'Haripath Abhang PDF: Sant Dnyaneshwar',
   },
   seoTitles: {
-    en: 'Haripath Abhang PDF — Marathi, Hindi & Meaning | BhajanPDF',
-    hi: 'श्री हरिपाठ PDF (संत ज्ञानेश्वर अभंग व हिंदी भावार्थ) | BhajanPDF',
-    mr: 'संत ज्ञानेश्वर श्री हरिपाठ मराठी PDF (अभंग १ व अर्थ) | BhajanPDF',
-    hinglish: 'Haripath PDF in Marathi & Hinglish — Devaachiye Dwari | BhajanPDF',
+    en: 'Haripath Abhang PDF: Marathi, Hindi, Meaning & Ekadashi Print | BhajanPDF',
+    hi: 'श्री हरिपाठ PDF: संत ज्ञानेश्वर अभंग व हिंदी भावार्थ | BhajanPDF',
+    mr: 'संत ज्ञानेश्वर श्री हरिपाठ मराठी PDF: अभंग १ व संपूर्ण अर्थ | BhajanPDF',
+    hinglish: 'Haripath PDF in Marathi & Hinglish: Devaachiye Dwari | BhajanPDF',
   },
   seoDescriptions: {
     en: 'Read and download Sant Dnyaneshwar Haripath PDF in Marathi Balbodh, Hindi, Hinglish, and English with Bhavarth and Raga/Taal notes.',
@@ -39,7 +39,7 @@ export const haripath: DevotionalDocument = {
       mr: 'देवाचिये द्वारीं उभा क्षणभरी । तेणें मुक्ति चारी साधियेल्या ॥ १ ॥\nहरि मुखें म्हणा हरि मुखें म्हणा । पुण्याची गणना कोण करीं ॥ २ ॥\nअसोनि संसारीं जिव्हे वेगु करीं । वेदशास्त्र उभारी बाह्या सदा ॥ ३ ॥\nज्ञानदेव म्हणे व्यासाचिया खुणा । द्वारकेचे राणे पांडवांघरीं ॥ ४ ॥',
       hinglish:
         'Devachiye dvari ubha kshanabhari, tene mukti chari sadhiyelya. (1)\nHari mukhe mhana Hari mukhe mhana, punyachi ganana kon kari. (2)\nAsoni sansari jivhe vegu kari, vedashastra ubhari bahya sada. (3)\nDnyanadev mhane Vyasachiya khuna, Dvarakeche rane Pandavanghari. (4)',
-      en: 'Whoever stands even for a brief moment at the threshold of the Divine attains all four forms of spiritual liberation. Chant "Hari" with your tongue—who can measure the merit of that remembrance? Even while living amidst household duties, keep the tongue swift in remembrance, just as the Vedas proclaim and Lord Krishna graced the Pandavas.',
+      en: 'Whoever stands even for a brief moment at the threshold of the Divine attains all four forms of spiritual liberation. Chant "Hari" with your tongue: who can measure the merit of that remembrance? Even while living amidst household duties, keep the tongue swift in remembrance, just as the Vedas proclaim and Lord Krishna graced the Pandavas.',
       bhavarth_hi:
         'संत ज्ञानेश्वर महाराज कहते हैं कि ईश्वर के द्वार पर क्षण भर भी श्रद्धा से खड़े होने पर चारों मुक्तियाँ सहज प्राप्त होती हैं; गृहस्थ जीवन में रहते हुए भी मुख से सदैव हरि-नाम का स्मरण करना चाहिए।',
       bhavarth_mr:
@@ -64,7 +64,29 @@ export const haripath: DevotionalDocument = {
       },
     ],
     scienceAndMindfulnessNote:
-      'Repetitive collective chanting of "Hari mukhe mhana" in Bhajani taal induces calm parasympathetic rhythm and community cohesion.',
+      'Repetitive collective chanting of "Hari mukhe mhana" in Bhajani taal paces breath and strengthens community belonging.',
     sourceNote: 'Sant Dnyaneshwar Maharaj Haripath (Warkari Sampradaya).',
   },
+  qa: [
+    {
+      question: 'Who wrote Haripath and how many Abhangas are in Sampurna Haripath?',
+      answer:
+        'Haripath was composed in Marathi by 13th-century saint Sant Dnyaneshwar Maharaj. The complete Sampurna Haripath comprises 28 Abhangas centered on mindful remembrance of Hari; this page presents the well-known opening Abhang 1 (Devaachiye Dwari).',
+    },
+    {
+      question: 'What does Devaachiye Dwari mean in simple words?',
+      answer:
+        'Abhang 1 teaches that standing sincerely at the Divine threshold even for a moment fulfills the aim of spiritual life, and reminds householders to keep the name "Hari" active on the tongue amidst everyday responsibilities.',
+    },
+    {
+      question: 'When is Haripath recited in Maharashtra and Ekadashi satsangs?',
+      answer:
+        'In the Warkari tradition, Haripath is sung daily during evening bhajans and especially on Ekadashi, Ashadhi Wari, Kartiki Ekadashi, and Thursday satsangs.',
+    },
+    {
+      question: 'Can I bundle Haripath with Sant Tukaram Abhangs into one songbook PDF?',
+      answer:
+        'Yes. Open the Songbook PDF Customizer below to combine Haripath Abhang 1 with Sundar Te Dhyan, Achyutam Keshavam, and Vaishnava Jana To into an automatically indexed A4 PDF booklet.',
+    },
+  ],
 };

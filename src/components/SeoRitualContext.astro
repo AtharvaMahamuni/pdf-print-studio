@@ -1,6 +1,6 @@
 ---
 import type { DevotionalDocument, SiteLocale } from '../types/devotional';
-import { getPrayerBySlug } from '../data/prayers';
+import { PRAYERS, getPrayerBySlug } from '../data/prayers';
 import { localizedPath } from '../data/locales';
 import { withBase } from '../lib/url';
 
@@ -12,13 +12,47 @@ const { doc, locale = 'en' } = Astro.props;
 const nextPrayer = doc.ritualContext.traditionalSequenceNextSlug
   ? getPrayerBySlug(doc.ritualContext.traditionalSequenceNextSlug)
   : undefined;
+
+const relatedPrayers = PRAYERS.filter(
+  (p) =>
+    p.slug !== doc.slug &&
+    !doc.variantSlugs?.includes(p.slug) &&
+    p.slug !== doc.ritualContext.traditionalSequenceNextSlug
+)
+  .sort((a, b) => {
+    const aDeity = a.deitySlugs.some((d) => doc.deitySlugs.includes(d)) ? 1 : 0;
+    const bDeity = b.deitySlugs.some((d) => doc.deitySlugs.includes(d)) ? 1 : 0;
+    return bDeity - aDeity;
+  })
+  .slice(0, 3);
+
+const aboutHeading =
+  locale === 'hi'
+    ? 'इस भजन और संत परंपरा के बारे में'
+    : locale === 'mr'
+      ? 'या अभंग व संप्रदायाविषयी माहिती'
+      : 'About This Bhajan & Tradition';
+
+const faqHeading =
+  locale === 'hi'
+    ? 'अक्सर पूछे जाने वाले प्रश्न (FAQ)'
+    : locale === 'mr'
+      ? 'नेहमी विचारले जाणारे प्रश्न (FAQ)'
+      : 'Frequently Asked Questions';
+
+const relatedHeading =
+  locale === 'hi'
+    ? 'अन्य संबंधित भजन व PDF'
+    : locale === 'mr'
+      ? 'संबंधित अभंग व भजन PDF'
+      : 'Related Bhajans & Abhang PDFs';
 ---
 
 <section class="reader-container" style="margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--color-hairline);">
   <h2 style="margin: 0 0 10px; font-weight: 400; font-size: 1.35rem;">
-    About This Prayer
+    {aboutHeading}
   </h2>
-  <p style="margin: 0 0 16px; color: var(--color-body); font-size: 0.9375rem; line-height: 1.7;">
+  <p style="margin: 0 0 14px; color: var(--color-body); font-size: 0.9375rem; line-height: 1.7;">
     {doc.ritualContext.whenToRecite}
   </p>
 
@@ -30,20 +64,51 @@ const nextPrayer = doc.ritualContext.traditionalSequenceNextSlug
     )
   }
 
-  <p style="margin: 0 0 14px; font-size: 0.9375rem; color: var(--color-body); line-height: 1.65;">
-    <strong>Calm &amp; Focus:</strong> {doc.ritualContext.scienceAndMindfulnessNote}
+  <p style="margin: 0 0 12px; font-size: 0.9375rem; color: var(--color-body); line-height: 1.65;">
+    <strong>Practice &amp; Focus:</strong> {doc.ritualContext.scienceAndMindfulnessNote}
   </p>
 
   {
+    doc.ritualContext.sourceNote && (
+      <p style="margin: 0 0 14px; font-size: 0.875rem; color: var(--color-muted); line-height: 1.6;">
+        <strong>Textual Source:</strong> {doc.ritualContext.sourceNote}
+      </p>
+    )
+  }
+
+  {
     doc.qa && doc.qa.length > 0 && (
-      <div style="margin-top: 18px;">
-        <h3 style="margin: 0 0 10px; font-weight: 600; font-size: 1rem;">Common Questions</h3>
+      <div aria-labelledby="faq-heading" style="margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--color-hairline-soft);">
+        <h2 id="faq-heading" style="margin: 0 0 12px; font-weight: 400; font-size: 1.3rem;">
+          {faqHeading}
+        </h2>
         {doc.qa.map((item) => (
-          <details style="border-bottom: 1px solid var(--color-hairline-soft); padding: 10px 0;">
-            <summary style="font-weight: 500; cursor: pointer; font-size: 0.9375rem; min-height: 36px; display: flex; align-items: center;">{item.question}</summary>
-            <p style="margin: 8px 0 4px; font-size: 0.9375rem; color: var(--color-body); line-height: 1.65;">{item.answer}</p>
-          </details>
+          <article style="border-bottom: 1px solid var(--color-hairline-soft); padding: 12px 0;">
+            <h3 style="margin: 0 0 6px; font-weight: 600; font-size: 1rem; color: var(--color-ink); line-height: 1.45;">
+              {item.question}
+            </h3>
+            <p style="margin: 0; font-size: 0.9375rem; color: var(--color-body); line-height: 1.68;">
+              {item.answer}
+            </p>
+          </article>
         ))}
+      </div>
+    )
+  }
+
+  {
+    relatedPrayers.length > 0 && (
+      <div class="no-print" style="margin-top: 22px;">
+        <h3 style="margin: 0 0 10px; font-weight: 600; font-size: 0.9375rem; color: var(--color-muted);">
+          {relatedHeading}
+        </h3>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+          {relatedPrayers.map((item) => (
+            <a href={withBase(localizedPath(locale, `/${item.slug}`))} class="topic-pill">
+              {item.titles[locale]}
+            </a>
+          ))}
+        </div>
       </div>
     )
   }
@@ -53,7 +118,7 @@ const nextPrayer = doc.ritualContext.traditionalSequenceNextSlug
       <div class="today-pill no-print" style="margin-top: 22px;">
         <div>
           <div style="font-size: 0.75rem; color: var(--color-muted); font-weight: 600;">NEXT IN SEQUENCE</div>
-          <div style="font-weight: 500; margin-top: 2px;">{nextPrayer.titles.en}</div>
+          <div style="font-weight: 500; margin-top: 2px;">{nextPrayer.titles[locale] || nextPrayer.titles.en}</div>
         </div>
         <a href={withBase(localizedPath(locale, `/${nextPrayer.slug}`))} class="btn-secondary">
           Continue →

@@ -20,10 +20,10 @@ export const achyutamKeshavam: DevotionalDocument = {
     en: 'Achyutam Keshavam Bhajan PDF',
   },
   seoTitles: {
-    en: 'Achyutam Keshavam Bhajan PDF — Krishna Lyrics & Print | BhajanPDF',
-    hi: 'अच्युतम केशवम कृष्ण दामोदरम् भजन PDF (हिंदी बोल व अर्थ) | BhajanPDF',
+    en: 'Achyutam Keshavam Bhajan PDF: Krishna Lyrics, Meaning & Print | BhajanPDF',
+    hi: 'अच्युतम केशवम कृष्ण दामोदरम् भजन PDF: हिंदी बोल व अर्थ | BhajanPDF',
     mr: 'अच्युतम केशवम कृष्ण दामोदरम् मराठी व हिंदी PDF | BhajanPDF',
-    hinglish: 'Achyutam Keshavam Krishna Damodaram Lyrics & PDF | BhajanPDF',
+    hinglish: 'Achyutam Keshavam Krishna Damodaram Lyrics, Meaning & PDF | BhajanPDF',
   },
   seoDescriptions: {
     en: 'Read and download Achyutam Keshavam Krishna Damodaram Bhajan PDF in Hindi, Marathi, Hinglish, and English.',
@@ -65,4 +65,26 @@ export const achyutamKeshavam: DevotionalDocument = {
     ],
     scienceAndMindfulnessNote: 'Call-and-response refrain structure creates effortless emotional warmth during group singing.',
   },
+  qa: [
+    {
+      question: 'What are the eight names praised in Achyutam Keshavam Krishna Damodaram?',
+      answer:
+        'The opening chorus praises eight names of Lord Vishnu in His Krishna and Rama forms: Achyuta (the Imperishable), Keshava, Krishna, Damodara, Rama, Narayana, and Janaki Vallabha (beloved of Sita).',
+    },
+    {
+      question: 'Why does the bhajan name Meera, Shabari, Yashoda, and the Gopis?',
+      answer:
+        'Each verse answers common doubts about devotion through concrete examples: call earnestly like Meerabai, offer simple food with love like Shabari, nurture like Mother Yashoda, and sing joyfully like the Gopis.',
+    },
+    {
+      question: 'When is Achyutam Keshavam Bhajan commonly sung?',
+      answer:
+        'Families and satsang groups sing it during evening prayers, Krishna Janmashtami, Rama Navami, Ekadashi bhajans, and calm family sing-alongs.',
+    },
+    {
+      question: 'Can I download Achyutam Keshavam lyrics in Hinglish and Hindi PDF?',
+      answer:
+        'Yes. Choose Hinglish, Hindi, Marathi, or English meaning above, or bundle 3+ bhajans below to generate a printable A4 Bhajan Mandal songbook with an automatic Table of Contents.',
+    },
+  ],
 };

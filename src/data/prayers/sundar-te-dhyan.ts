@@ -17,12 +17,12 @@ export const sundarTeDhyan: DevotionalDocument = {
     hi: 'सुंदर तें ध्यान उभे विटेवरी',
     mr: 'सुंदर तें ध्यान उभे विटेवरी',
     hinglish: 'Sundar Te Dhyan Ubhe Vitevari',
-    en: 'Sundar Te Dhyan Abhang PDF — Sant Tukaram',
+    en: 'Sundar Te Dhyan Abhang PDF: Sant Tukaram',
   },
   seoTitles: {
-    en: 'Sundar Te Dhyan Abhang PDF — Sant Tukaram Lyrics & Print | BhajanPDF',
+    en: 'Sundar Te Dhyan Abhang PDF: Sant Tukaram Lyrics, Meaning & Print | BhajanPDF',
     hi: 'सुंदर तें ध्यान उभे विटेवरी अभंग PDF (हिंदी व मराठी) | BhajanPDF',
-    mr: 'सुंदर ते ध्यान उभे विटेवरी — संत तुकाराम अभंग मराठी PDF | BhajanPDF',
+    mr: 'सुंदर ते ध्यान उभे विटेवरी: संत तुकाराम अभंग मराठी PDF | BhajanPDF',
     hinglish: 'Sundar Te Dhyan Ubhe Vitevari Lyrics & PDF | BhajanPDF',
   },
   seoDescriptions: {
@@ -39,7 +39,7 @@ export const sundarTeDhyan: DevotionalDocument = {
       mr: 'सुंदर तें ध्यान उभे विटेवरी । कर कटावरी ठेवूनियां ॥ १ ॥\nतुळसी हार गळां कासे पीतांबर । आवडे निरंतर तें चि रूप ॥ २ ॥\nमकरकुंडलें तळपती श्रवणीं । कंठी कौस्तुभमणि विराजित ॥ ३ ॥\nतुका म्हणे माझें हें चि सर्व सुख । पाहीन श्रीमुख आवडीनें ॥ ४ ॥',
       hinglish:
         'Sundar te dhyan ubhe vitevari, kara katavari thevuniya. (1)\nTulasi haar gala kase pitambar, avade nirantar te chi roop. (2)\nMakarkundale talapati shravani, kanthi kaustubh-mani virajit. (3)\nTuka mhane majhe he chi sarva sukh, pahin shrimukh avadine. (4)',
-      en: 'How radiant is that meditative form standing upon the brick with hands resting at His waist! Wearing a Tulasi garland and golden yellow silk, adorned with fish-shaped earrings and the Kaustubha gem — Tukaram says, "This alone is all my joy: gazing lovingly upon Your serene face."',
+      en: 'How radiant is that meditative form standing upon the brick with hands resting at His waist! Wearing a Tulasi garland and golden yellow silk, adorned with fish-shaped earrings and the Kaustubha gem, Tukaram says: "This alone is all my joy, gazing lovingly upon Your serene face."',
       bhavarth_mr:
         'विटेवर समचरण उभे राहिलेले, गळ्यात तुळशीची माळ व कंबरेला पितांबर धारण केलेले श्री पांडुरंगाचे लोभस रूप पाहण्यातच सर्व सुख सामावले आहे, असे संत तुकाराम म्हणतात.',
     },
@@ -55,7 +55,29 @@ export const sundarTeDhyan: DevotionalDocument = {
         url: 'https://atharvamahamuni.github.io/pdf-booklet-maker/sukhkarta-dukhharta-ganpati-aarti-pdf/',
       },
     ],
-    scienceAndMindfulnessNote: 'Visualizing a steady, calm posture ("ubhe vitevari") anchors meditative imagery alongside devotional singing.',
+    scienceAndMindfulnessNote: 'Visualizing a steady, calm posture ("ubhe vitevari") anchors meditative focus alongside devotional singing.',
     sourceNote: 'Sant Tukaram Maharaj Gatha.',
   },
+  qa: [
+    {
+      question: 'Who wrote Sundar Te Dhyan Ubhe Vitevari and what is its meaning?',
+      answer:
+        'Composed by 17th-century saint Sant Tukaram Maharaj, this abhang contemplates Lord Vitthal standing upright on a brick at Pandharpur with hands on His hips, wearing a tulsi garland, yellow silk (pitambar), and Kaustubha gem. Tukaram calls gazing on His serene face his complete joy.',
+    },
+    {
+      question: 'Why does Lord Vitthal stand on a brick (Ubhe Vitevari)?',
+      answer:
+        'Pandharpur tradition recounts that devotee Pundalik was serving his elderly parents when Lord Krishna arrived; Pundalik offered a brick to stand upon while finishing his duty, and pleased by his devotion, Lord Vitthal remained standing there.',
+    },
+    {
+      question: 'When is Sundar Te Dhyan sung?',
+      answer:
+        'It is traditionally sung at the start of Vitthal bhajans, evening satsangs, Ashadhi and Kartiki Ekadashi gatherings, and during Pandharpur Wari.',
+    },
+    {
+      question: 'Can I download Sundar Te Dhyan PDF in Marathi Balbodh and Hinglish?',
+      answer:
+        'Yes. Switch script tabs above for Marathi Balbodh, Hindi, Hinglish, or English translation, adjust font size if needed, and export an A4 PDF below.',
+    },
+  ],
 };
