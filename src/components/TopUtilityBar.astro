@@ -20,6 +20,7 @@ const { locale = 'en', baseRoutePath = '/' } = Astro.props;
 <header class="top-utility-bar no-print">
   <div class="container top-bar-inner">
     <a href={withBase(localizedPath(locale, '/'))} class="brand-link">
+      <SacredDecor variant="brand-bg" />
       <SacredDecor variant="diya" />
       <span>{SITE_CONFIG.brandName}</span>
     </a>

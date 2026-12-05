@@ -227,6 +227,7 @@ summary:focus-visible {
   background-color: var(--color-canvas);
   border-bottom: 1px solid var(--color-hairline);
   padding-top: env(safe-area-inset-top);
+  overflow: clip;
 }
 
 .top-bar-inner {
@@ -240,6 +241,7 @@ summary:focus-visible {
 }
 
 .brand-link {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -248,6 +250,31 @@ summary:focus-visible {
   letter-spacing: -0.02em;
   text-decoration: none;
   min-height: 44px;
+  padding: 0 6px 0 2px;
+  overflow: visible;
+}
+
+.brand-backdrop {
+  position: absolute;
+  left: 52%;
+  top: 50%;
+  width: 68px;
+  height: 68px;
+  margin-left: -34px;
+  margin-top: -34px;
+  color: var(--color-gold);
+  opacity: 0.16;
+  pointer-events: none;
+  z-index: 0;
+}
+
+[data-theme='sandhya'] .brand-backdrop {
+  opacity: 0.24;
+}
+
+.brand-link > span {
+  position: relative;
+  z-index: 1;
 }
 
 .utility-controls {

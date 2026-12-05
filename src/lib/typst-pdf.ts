@@ -32,6 +32,7 @@ export interface PdfBuildOptions {
   avartanGridCount?: 21 | 108;
   includeSatsangToc?: boolean;
   includeWatermark?: boolean;
+  fontSizePt?: number;
   siteBrand?: string;
   siteUrl?: string;
 }
@@ -110,11 +111,14 @@ function getTitleForLang(doc: PdfRenderDoc, lang: LanguageCode): string {
 }
 
 export function buildTypstSource(opts: PdfBuildOptions): string {
-  const isLarge = opts.theme === 'large-print';
+  const isLarge = opts.theme === 'large-print' || (opts.fontSizePt ?? 11) >= 13.5;
   const isMinimal = opts.theme === 'minimal-print';
   const useSans = isMinimal;
-  const baseSize = isLarge ? '14pt' : '10.8pt';
-  const margin = isLarge ? '16mm' : '18mm';
+  const pt = opts.fontSizePt ?? (opts.theme === 'large-print' ? 14 : 11);
+  const baseSize = `${pt}pt`;
+  const margin = pt <= 10 ? '12mm' : pt >= 13.5 ? '15mm' : '14mm';
+  const leading = pt <= 10 ? '0.68em' : pt >= 13.5 ? '0.78em' : '0.72em';
+  const segBottomInset = pt <= 10 ? '4pt' : pt >= 13.5 ? '7pt' : '5pt';
   const secondaryLang = opts.secondaryLang && opts.secondaryLang !== opts.primaryLang
     ? opts.secondaryLang
     : 'en';
@@ -131,17 +135,17 @@ export function buildTypstSource(opts: PdfBuildOptions): string {
   let pageBorder = '';
   if (withWatermark && hasBorder) {
     pageBorder =
-      'background: [#place(center + horizon, image("/sacred-watermark.svg", width: 128mm)) #place(center + horizon, box(width: 100%, height: 100%, inset: 9mm)[#rect(width: 100%, height: 100%, stroke: 0.7pt + rgb("#b83a00"), radius: 4pt)])],';
+      'background: [#place(bottom + right, dx: -10mm, dy: -13mm, image("/sacred-watermark.svg", width: 66mm)) #place(center + horizon, box(width: 100%, height: 100%, inset: 8mm)[#rect(width: 100%, height: 100%, stroke: 0.7pt + rgb("#b83a00"), radius: 4pt)])],';
   } else if (withWatermark) {
-    pageBorder = 'background: place(center + horizon, image("/sacred-watermark.svg", width: 128mm)),';
+    pageBorder = 'background: place(bottom + right, dx: -10mm, dy: -13mm, image("/sacred-watermark.svg", width: 66mm)),';
   } else if (hasBorder) {
-    pageBorder = 'background: rect(width: 100%, height: 100%, inset: 9mm, stroke: 0.7pt + rgb("#b83a00"), radius: 4pt),';
+    pageBorder = 'background: rect(width: 100%, height: 100%, inset: 8mm, stroke: 0.7pt + rgb("#b83a00"), radius: 4pt),';
   }
 
   const lines: string[] = [
     `#set page(paper: "a4", margin: (x: ${margin}, y: ${margin}), ${pageBorder} footer: context [#set text(size: 8.5pt, fill: rgb("#5a574f"), font: ("Noto Sans", "Noto Sans Devanagari")); #grid(columns: (1fr, auto), align: (left, right), [#link("${safeHref}")[#text(fill: rgb("#b83a00"))[${escapeTypst(opts.footerNote || brand)} · #underline[${escapeTypst(siteUrl)}]]]], [Page #counter(page).display()])])`,
     `#set text(size: ${baseSize}, fill: rgb("#1f1e18"), font: ${langFontExpr(opts.primaryLang, useSans)})`,
-    `#set par(leading: 0.92em, justify: false)`,
+    `#set par(leading: ${leading}, justify: false)`,
   ];
 
   if (opts.customHeader?.trim()) {
@@ -193,15 +197,15 @@ export function buildTypstSource(opts: PdfBuildOptions): string {
 
       if (opts.layout === 'dual-columns') {
         lines.push(
-          `#block(breakable: false, inset: (bottom: 8pt))[#grid(columns: (1fr, 1fr), column-gutter: 12pt, [#set text(font: ${langFontExpr(opts.primaryLang, useSans)}); ${escapeTypst(pText).replace(/\n/g, ' \\\n')}], [#set text(size: ${isLarge ? '11.5pt' : '9.5pt'}, fill: rgb("#3c3a35"), font: ${langFontExpr(secondaryLang, useSans)}); ${escapeTypst(sText).replace(/\n/g, ' \\\n')}])]`
+          `#block(breakable: false, inset: (bottom: ${segBottomInset}))[#grid(columns: (1fr, 1fr), column-gutter: 12pt, [#set text(font: ${langFontExpr(opts.primaryLang, useSans)}); ${escapeTypst(pText).replace(/\n/g, ' \\\n')}], [#set text(size: ${isLarge ? '11.5pt' : `${Math.max(8.5, pt - 1.2)}pt`}, fill: rgb("#3c3a35"), font: ${langFontExpr(secondaryLang, useSans)}); ${escapeTypst(sText).replace(/\n/g, ' \\\n')}])]`
         );
       } else if (opts.layout === 'dual-stacked') {
         lines.push(
-          `#block(breakable: false, inset: (bottom: 8pt))[#text(font: ${langFontExpr(opts.primaryLang, useSans)})[${escapeTypst(pText).replace(/\n/g, ' \\\n')}] #v(4pt) #text(size: ${isLarge ? '11.5pt' : '9.5pt'}, fill: rgb("#52504a"), font: ${langFontExpr(secondaryLang, useSans)})[${escapeTypst(sText).replace(/\n/g, ' \\\n')}]]`
+          `#block(breakable: false, inset: (bottom: ${segBottomInset}))[#text(font: ${langFontExpr(opts.primaryLang, useSans)})[${escapeTypst(pText).replace(/\n/g, ' \\\n')}] #v(3pt) #text(size: ${isLarge ? '11.5pt' : `${Math.max(8.5, pt - 1.2)}pt`}, fill: rgb("#52504a"), font: ${langFontExpr(secondaryLang, useSans)})[${escapeTypst(sText).replace(/\n/g, ' \\\n')}]]`
         );
       } else {
         lines.push(
-          `#block(breakable: false, inset: (bottom: 8pt))[#text(font: ${langFontExpr(opts.primaryLang, useSans)})[${escapeTypst(pText).replace(/\n/g, ' \\\n')}]]`
+          `#block(breakable: false, inset: (bottom: ${segBottomInset}))[#text(font: ${langFontExpr(opts.primaryLang, useSans)})[${escapeTypst(pText).replace(/\n/g, ' \\\n')}]]`
         );
       }
       lines.push(`#line(length: 100%, stroke: 0.4pt + rgb("#efeee8"))`);
