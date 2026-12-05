@@ -5,20 +5,21 @@ import { PRAYERS } from '../data/prayers';
 import { SITE_CONFIG } from '../data/site';
 import { SITE_UI, localizedPath } from '../data/locales';
 import type { SiteLocale } from '../types/devotional';
-import { withBase } from '../lib/url';
+import { resolveCanonicalUrl, withBase } from '../lib/url';
 
 interface Props {
   locale: SiteLocale;
 }
 const { locale } = Astro.props;
 const ui = SITE_UI[locale];
+const canonicalUrl = resolveCanonicalUrl(Astro.site, SITE_CONFIG.canonicalOrigin, localizedPath(locale, '/booklet-builder'));
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebApplication',
   name: `${SITE_CONFIG.brandName} Satsang Songbook Generator`,
   applicationCategory: 'UtilitiesApplication',
   operatingSystem: 'Any',
-  url: `${SITE_CONFIG.canonicalOrigin}${localizedPath(locale, '/booklet-builder')}`,
+  url: canonicalUrl,
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
 };
 ---

@@ -5,3 +5,20 @@ export function withBase(path: string): string {
   const cleanPath = path.startsWith('/') ? path : `/${path}`;
   return `${normalizedBase}${cleanPath}`;
 }
+
+export function resolveSitePrefix(site: URL | undefined, fallbackOrigin: string): string {
+  const siteOrigin = (site?.toString() || fallbackOrigin).replace(/\/$/, '');
+  const baseUrl =
+    import.meta.env.BASE_URL === '/' ? '' : import.meta.env.BASE_URL.replace(/\/$/, '');
+  return `${siteOrigin}${baseUrl}`;
+}
+
+export function resolveCanonicalUrl(
+  site: URL | undefined,
+  fallbackOrigin: string,
+  routePath: string
+): string {
+  const prefix = resolveSitePrefix(site, fallbackOrigin);
+  const cleanPath = routePath.startsWith('/') ? routePath : `/${routePath}`;
+  return `${prefix}${cleanPath}`;
+}

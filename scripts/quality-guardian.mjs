@@ -43,7 +43,7 @@ for (const file of htmlFiles) {
   }
 
   if (!canonicalMatch) failures.push(`${rel}: missing canonical link`);
-  if (h1Count < 1) failures.push(`${rel}: missing <h1>`);
+  if (h1Count !== 1) failures.push(`${rel}: expected exactly 1 <h1>, found ${h1Count}`);
 }
 
 if (failures.length) {

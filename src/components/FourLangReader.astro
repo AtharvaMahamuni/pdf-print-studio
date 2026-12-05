@@ -28,20 +28,17 @@ const defaultLang: LanguageCode =
 
   <header class="reader-hero-header">
     {doc.composer && <span class="mono-badge" style="margin-bottom: 10px;">{doc.composer}</span>}
-    <h1 class="deva-title" data-title-lang="hi" lang="hi" hidden={defaultLang !== 'hi'} style="margin: 0 0 6px; font-size: clamp(1.8rem, 4vw, 2.55rem);">
-      {doc.titles.hi}
+    <h1 class="deva-title" style="margin: 0 0 6px; font-size: clamp(1.75rem, 3.8vw, 2.45rem); line-height: 1.25;">
+      <span data-title-lang="hi" lang="hi" hidden={defaultLang !== 'hi'}>{doc.titles.hi}</span>
+      <span data-title-lang="mr" lang="mr" hidden={defaultLang !== 'mr'}>{doc.titles.mr}</span>
+      <span data-title-lang="hinglish" lang="hi-Latn" hidden={defaultLang !== 'hinglish'} style="font-family: var(--font-sans); font-weight: 400; letter-spacing: -0.02em;">{doc.titles.hinglish}</span>
+      <span data-title-lang="en" lang="en" hidden={defaultLang !== 'en'} style="font-family: var(--font-sans); font-weight: 400; letter-spacing: -0.02em;">{doc.titles.en}</span>
     </h1>
-    <h1 class="deva-title" data-title-lang="mr" lang="mr" hidden={defaultLang !== 'mr'} style="margin: 0 0 6px; font-size: clamp(1.8rem, 4vw, 2.55rem);">
-      {doc.titles.mr}
-    </h1>
-    <h1 data-title-lang="hinglish" hidden={defaultLang !== 'hinglish'} style="margin: 0 0 6px; font-weight: 400; letter-spacing: -0.02em; font-size: clamp(1.65rem, 3.5vw, 2.3rem);">
-      {doc.titles.hinglish}
-    </h1>
-    <h1 data-title-lang="en" hidden={defaultLang !== 'en'} style="margin: 0 0 6px; font-weight: 400; letter-spacing: -0.02em; font-size: clamp(1.65rem, 3.5vw, 2.3rem);">
-      {doc.titles.en}
-    </h1>
-    <p style="margin: 0; font-size: 0.9375rem; color: var(--color-muted);">
+    <p style="margin: 0 0 8px; font-size: 0.9375rem; color: var(--color-muted);">
       {doc.titles.en}{doc.ragaTaal ? ` · ${doc.ragaTaal}` : ''} · {doc.recitationMinutes} min read
+    </p>
+    <p style="margin: 0 auto; max-width: 58ch; font-size: 0.9375rem; color: var(--color-body); line-height: 1.6;">
+      {doc.ritualContext.whenToRecite}
     </p>
   </header>
 

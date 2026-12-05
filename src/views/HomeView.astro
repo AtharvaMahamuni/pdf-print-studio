@@ -8,19 +8,34 @@ import { FESTIVALS } from '../data/festivals';
 import { SITE_CONFIG } from '../data/site';
 import { SITE_UI, localizedPath } from '../data/locales';
 import type { SiteLocale } from '../types/devotional';
-import { withBase } from '../lib/url';
+import { resolveCanonicalUrl, withBase } from '../lib/url';
 
 interface Props {
   locale: SiteLocale;
 }
 const { locale } = Astro.props;
 const ui = SITE_UI[locale];
+const homeUrl = resolveCanonicalUrl(Astro.site, SITE_CONFIG.canonicalOrigin, localizedPath(locale, '/'));
+const homeFaqs = [
+  {
+    q: 'How does the auto-indexed Satsang Songbook PDF work?',
+    a: 'When you bundle three or more Bhajans or Abhangs in the Songbook Builder, BhajanPDF automatically prepends a Cover Page and numbered Table of Contents for easy mandal printing.',
+  },
+  {
+    q: 'Does BhajanPDF cover both Marathi Balbodh Abhangs and Hindi Krishna Bhajans?',
+    a: 'Yes. Read Sant Dnyaneshwar Haripath (Abhang 1) and Sant Tukaram Sundar Te Dhyan alongside Achyutam Keshavam and Vaishnava Jana To across Hindi, Marathi, Hinglish, and English.',
+  },
+  {
+    q: 'Can families print large-font bhajan sheets without ads or logins?',
+    a: 'Yes. All PDF generation runs 100% inside your browser, with adjustable PDF font scaling and zero watermarks or tracking scripts.',
+  },
+];
 const jsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     name: SITE_CONFIG.brandName,
-    url: `${SITE_CONFIG.canonicalOrigin}${localizedPath(locale, '/')}`,
+    url: homeUrl,
     description: ui.homeSeoDesc,
   },
   {
@@ -124,5 +139,17 @@ const jsonLd = [
         AartiPDF: Daily Aartis →
       </a>
     </div>
+  </section>
+
+  <section aria-labelledby="home-faq-heading" style="max-width: 720px; margin: 28px auto 0; padding-top: 22px; border-top: 1px solid var(--color-hairline-soft);">
+    <h2 id="home-faq-heading" style="margin: 0 0 10px; font-weight: 400; font-size: 1.25rem;">
+      Common Questions
+    </h2>
+    {homeFaqs.map((item) => (
+      <article style="border-bottom: 1px solid var(--color-hairline-soft); padding: 10px 0;">
+        <h3 style="margin: 0 0 4px; font-weight: 600; font-size: 0.96875rem; color: var(--color-ink);">{item.q}</h3>
+        <p style="margin: 0; font-size: 0.9rem; color: var(--color-body); line-height: 1.6;">{item.a}</p>
+      </article>
+    ))}
   </section>
 </BaseLayout>

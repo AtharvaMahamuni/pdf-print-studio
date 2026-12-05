@@ -1,9 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { PRAYERS } from '../data/prayers';
+import { SITE_CONFIG } from '../data/site';
 import { SITE_UI, localizedPath } from '../data/locales';
 import type { FestivalMeta, SiteLocale } from '../types/devotional';
-import { withBase } from '../lib/url';
+import { resolveCanonicalUrl, withBase } from '../lib/url';
 
 interface Props {
   festival: FestivalMeta;
@@ -15,6 +16,9 @@ const ui = SITE_UI[locale];
 const docs = festival.recommendedSlugs
   .map((s) => PRAYERS.find((p) => p.slug === s))
   .filter((d): d is NonNullable<typeof d> => Boolean(d));
+const baseRoutePath = `/festival/${festival.slug}`;
+const homeUrl = resolveCanonicalUrl(Astro.site, SITE_CONFIG.canonicalOrigin, localizedPath(locale, '/'));
+const canonicalUrl = resolveCanonicalUrl(Astro.site, SITE_CONFIG.canonicalOrigin, localizedPath(locale, baseRoutePath));
 const displayName = locale === 'mr' ? festival.name.mr : locale === 'hi' ? festival.name.hi : festival.name.en;
 const descByLocale: Record<SiteLocale, string> = {
   en: `${festival.name.en}: ${festival.summary}`,
@@ -22,9 +26,35 @@ const descByLocale: Record<SiteLocale, string> = {
   mr: `${festival.name.mr} संपूर्ण अभंग क्रम अनुक्रमणिकेसह मराठी बाळबोध PDF पुस्तिका डाउनलोड करा.`,
   hinglish: `${festival.name.en} (${festival.name.hi}) satsang bhajan mandal songbook aur free PDF download karein.`,
 };
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: `${displayName} Songbook PDF`,
+    description: descByLocale[locale],
+    url: canonicalUrl,
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: docs.map((p, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        name: p.titles.en,
+        url: resolveCanonicalUrl(Astro.site, SITE_CONFIG.canonicalOrigin, localizedPath(locale, `/${p.slug}`)),
+      })),
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: SITE_CONFIG.brandName, item: homeUrl },
+      { '@type': 'ListItem', position: 2, name: displayName, item: canonicalUrl },
+    ],
+  },
+];
 ---
 
-<BaseLayout title={`${displayName} PDF (${locale.toUpperCase()}) | BhajanPDF`} description={descByLocale[locale]} baseRoutePath={`/festival/${festival.slug}`} locale={locale} activeNav="festivals">
+<BaseLayout title={`${displayName} PDF (${locale.toUpperCase()}) | ${SITE_CONFIG.brandName}`} description={descByLocale[locale]} baseRoutePath={baseRoutePath} locale={locale} jsonLd={jsonLd} activeNav="festivals">
   <div class="reader-container">
     <nav class="back-bar no-print" aria-label="Breadcrumb">
       <a href={withBase(localizedPath(locale, '/'))} class="back-pill">← {ui.navMain}</a>
@@ -34,7 +64,12 @@ const descByLocale: Record<SiteLocale, string> = {
       <h1 style="margin: 0 0 8px; font-weight: 400; font-size: clamp(1.65rem, 3.5vw, 2.25rem);">
         {displayName} ({festival.name.hi})
       </h1>
-      <p style="margin: 0 auto 16px; color: var(--color-body); max-width: 58ch;">{festival.summary}</p>
+      <p style="margin: 0 auto 10px; color: var(--color-body); max-width: 58ch;">{festival.summary}</p>
+      {festival.guideNote && (
+        <p style="margin: 0 auto 16px; color: var(--color-muted); max-width: 58ch; font-size: 0.9375rem;">
+          {festival.guideNote}
+        </p>
+      )}
       <a href={withBase(`${localizedPath(locale, '/booklet-builder')}?kit=${festival.recommendedSlugs.join(',')}`)} class="btn-primary">
         {ui.bundlePdf} ↓
       </a>
@@ -54,5 +89,19 @@ const descByLocale: Record<SiteLocale, string> = {
         ))
       }
     </div>
+
+    {festival.qa && festival.qa.length > 0 && (
+      <section aria-labelledby="festival-faq-heading" style="margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--color-hairline);">
+        <h2 id="festival-faq-heading" style="margin: 0 0 12px; font-weight: 400; font-size: 1.3rem;">
+          Frequently Asked Questions
+        </h2>
+        {festival.qa.map((item) => (
+          <article style="border-bottom: 1px solid var(--color-hairline-soft); padding: 12px 0;">
+            <h3 style="margin: 0 0 6px; font-weight: 600; font-size: 1rem; color: var(--color-ink);">{item.question}</h3>
+            <p style="margin: 0; font-size: 0.9375rem; color: var(--color-body); line-height: 1.65;">{item.answer}</p>
+          </article>
+        ))}
+      </section>
+    )}
   </div>
 </BaseLayout>

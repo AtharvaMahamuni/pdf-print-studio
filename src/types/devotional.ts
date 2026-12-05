@@ -87,6 +87,11 @@ export interface DevotionalDocument {
   meta?: Record<string, string | number | boolean>;
 }
 
+export interface QaItem {
+  question: string;
+  answer: string;
+}
+
 export interface DeityMeta {
   slug: string;
   name: {
@@ -97,6 +102,8 @@ export interface DeityMeta {
   };
   summary: string;
   recommendedDay: string;
+  guideNote?: string;
+  qa?: QaItem[];
 }
 
 export interface FestivalMeta {
@@ -109,6 +116,8 @@ export interface FestivalMeta {
   };
   summary: string;
   recommendedSlugs: string[];
+  guideNote?: string;
+  qa?: QaItem[];
 }
 
 export interface CrossSiteKitRef {

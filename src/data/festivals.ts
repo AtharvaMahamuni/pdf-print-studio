@@ -7,6 +7,15 @@ export const FESTIVALS: FestivalMeta[] = [
     summary:
       'Print an auto-indexed Bhajan Mandal booklet combining Haripath, Sundar Te Dhyan, Achyutam Keshavam, and Vaishnava Jana To.',
     recommendedSlugs: ['haripath-abhang-pdf', 'sundar-te-dhyan-abhang-pdf', 'achyutam-keshavam-bhajan-pdf', 'vaishnava-jana-to-bhajan-pdf'],
+    guideNote:
+      'Whether observing Ashadhi, Kartiki, Nirjala, or Dev Uthani Ekadashi, bundling these four hymns produces a complete satsang PDF booklet with Cover Page and Index.',
+    qa: [
+      {
+        question: 'Which bhajans and abhangs are best for Ekadashi satsang?',
+        answer:
+          'Ekadashi gatherings traditionally sing Haripath Abhang 1 (Devaachiye Dwari), Sundar Te Dhyan Ubhe Vitevari, Achyutam Keshavam, and Vaishnava Jana To.',
+      },
+    ],
   },
   {
     slug: 'janmashtami',
@@ -14,5 +23,14 @@ export const FESTIVALS: FestivalMeta[] = [
     summary:
       'Group singing collection featuring Achyutam Keshavam, Sundar Te Dhyan, and Haripath.',
     recommendedSlugs: ['achyutam-keshavam-bhajan-pdf', 'sundar-te-dhyan-abhang-pdf', 'haripath-abhang-pdf'],
+    guideNote:
+      'Celebrate midnight Janmashtami bhajan sandhya with clear chorus sheets in Hindi, Marathi, Hinglish, and English.',
+    qa: [
+      {
+        question: 'Can I generate one Krishna Janmashtami PDF songbook for guests?',
+        answer:
+          'Yes. Click Bundle Songbook PDF above to combine Achyutam Keshavam, Sundar Te Dhyan, and Haripath into an automatically indexed A4 booklet.',
+      },
+    ],
   },
 ];

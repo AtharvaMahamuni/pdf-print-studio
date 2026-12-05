@@ -10,6 +10,7 @@ import { PRAYERS } from '../data/prayers';
 import { SITE_CONFIG } from '../data/site';
 import { LOCALE_HTML_LANG, SITE_UI, localizedPath } from '../data/locales';
 import type { DevotionalDocument, SiteLocale } from '../types/devotional';
+import { resolveCanonicalUrl } from '../lib/url';
 
 interface Props {
   doc: DevotionalDocument;
@@ -19,7 +20,8 @@ interface Props {
 const { doc, locale } = Astro.props;
 const ui = SITE_UI[locale];
 const baseRoutePath = `/${doc.slug}`;
-const canonicalUrl = `${SITE_CONFIG.canonicalOrigin}${localizedPath(locale, baseRoutePath)}`;
+const homeUrl = resolveCanonicalUrl(Astro.site, SITE_CONFIG.canonicalOrigin, localizedPath(locale, '/'));
+const canonicalUrl = resolveCanonicalUrl(Astro.site, SITE_CONFIG.canonicalOrigin, localizedPath(locale, baseRoutePath));
 const pageTitle = doc.seoTitles?.[locale] || `${doc.titles.hinglish} | ${SITE_CONFIG.brandName}`;
 
 const jsonLd = [
@@ -27,6 +29,7 @@ const jsonLd = [
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: pageTitle,
+    description: doc.seoDescriptions[locale],
     inLanguage: LOCALE_HTML_LANG[locale],
     author: { '@type': 'Person', name: SITE_CONFIG.authorName, alternateName: SITE_CONFIG.authorHandle },
     mainEntityOfPage: canonicalUrl,
@@ -39,6 +42,14 @@ const jsonLd = [
     operatingSystem: 'Any',
     url: canonicalUrl,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: SITE_CONFIG.brandName, item: homeUrl },
+      { '@type': 'ListItem', position: 2, name: doc.titles.en, item: canonicalUrl },
+    ],
   },
 ];
 ---
