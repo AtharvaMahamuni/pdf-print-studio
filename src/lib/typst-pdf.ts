@@ -126,7 +126,7 @@ export function buildTypstSource(opts: PdfBuildOptions): string {
   const brand = opts.siteBrand || 'BhajanPDF.in';
   const siteUrl = resolveSafeUrl(
     opts.siteUrl,
-    'https://atharvamahamuni.github.io/pdf-print-studio/'
+    'https://bhajanpdf.in/'
   );
   const safeHref = escapeTypstString(siteUrl);
   const withWatermark = opts.includeWatermark ?? opts.theme !== 'minimal-print';

@@ -1,23 +1,41 @@
 ---
 import PrayerView from '../../views/PrayerView.astro';
+import RedirectPage from '../../components/RedirectPage.astro';
 import { PRAYERS } from '../../data/prayers';
+import { SITE_SLUG_REDIRECTS, type SlugRedirect } from '../../data/redirects';
 import type { DevotionalDocument, SiteLocale } from '../../types/devotional';
 
 export function getStaticPaths() {
   const locales: SiteLocale[] = ['hi', 'mr', 'hinglish'];
-  return locales.flatMap((locale) =>
-    PRAYERS.map((doc) => ({
+  const canonicalSlugs = new Set(PRAYERS.map((p) => p.slug));
+  const redirects = SITE_SLUG_REDIRECTS.filter((r) => !canonicalSlugs.has(r.fromSlug));
+
+  return locales.flatMap((locale) => [
+    ...PRAYERS.map((doc) => ({
       params: { locale, slug: doc.slug },
-      props: { doc, locale },
-    }))
-  );
+      props: { kind: 'prayer' as const, doc, locale },
+    })),
+    ...redirects.map((redirect) => ({
+      params: { locale, slug: redirect.fromSlug },
+      props: { kind: 'redirect' as const, redirect, locale },
+    })),
+  ]);
 }
 
-interface Props {
-  doc: DevotionalDocument;
-  locale: SiteLocale;
-}
-const { doc, locale } = Astro.props;
+type Props =
+  | { kind: 'prayer'; doc: DevotionalDocument; locale: SiteLocale }
+  | { kind: 'redirect'; redirect: SlugRedirect; locale: SiteLocale };
+
+const props = Astro.props;
 ---
 
-<PrayerView doc={doc} locale={locale} />
+{props.kind === 'prayer' ? (
+  <PrayerView doc={props.doc} locale={props.locale} />
+) : (
+  <RedirectPage
+    fromPath={`/${props.locale}/${props.redirect.fromSlug}`}
+    toBasePath={props.redirect.toPath}
+    label={props.redirect.label}
+    locale={props.locale}
+  />
+)}

@@ -54,13 +54,13 @@ export const haripath: DevotionalDocument = {
         domain: 'aartipdf',
         slug: 'sukhkarta-dukhharta-ganpati-aarti-pdf',
         label: 'Pair with Sukhkarta Dukhharta on AartiPDF',
-        url: 'https://atharvamahamuni.github.io/pdf-booklet-maker/sukhkarta-dukhharta-ganpati-aarti-pdf/',
+        url: 'https://aartipdf.in/',
       },
       {
         domain: 'mantrapdf',
         slug: 'gayatri-mantra-pdf',
         label: 'Pair with Gayatri Mantra on MantraPDF',
-        url: 'https://atharvamahamuni.github.io/pdf-generator/gayatri-mantra-pdf/',
+        url: 'https://mantrapdf.in/',
       },
     ],
     scienceAndMindfulnessNote:

@@ -1,19 +1,37 @@
 ---
 import PrayerView from '../views/PrayerView.astro';
+import RedirectPage from '../components/RedirectPage.astro';
 import { PRAYERS } from '../data/prayers';
+import { SITE_SLUG_REDIRECTS, type SlugRedirect } from '../data/redirects';
 import type { DevotionalDocument } from '../types/devotional';
 
 export function getStaticPaths() {
-  return PRAYERS.map((doc) => ({
+  const prayerPaths = PRAYERS.map((doc) => ({
     params: { slug: doc.slug },
-    props: { doc },
+    props: { kind: 'prayer' as const, doc },
   }));
+  const canonicalSlugs = new Set(PRAYERS.map((p) => p.slug));
+  const redirectPaths = SITE_SLUG_REDIRECTS.filter((r) => !canonicalSlugs.has(r.fromSlug)).map((redirect) => ({
+    params: { slug: redirect.fromSlug },
+    props: { kind: 'redirect' as const, redirect },
+  }));
+  return [...prayerPaths, ...redirectPaths];
 }
 
-interface Props {
-  doc: DevotionalDocument;
-}
-const { doc } = Astro.props;
+type Props =
+  | { kind: 'prayer'; doc: DevotionalDocument }
+  | { kind: 'redirect'; redirect: SlugRedirect };
+
+const props = Astro.props;
 ---
 
-<PrayerView doc={doc} locale="en" />
+{props.kind === 'prayer' ? (
+  <PrayerView doc={props.doc} locale="en" />
+) : (
+  <RedirectPage
+    fromPath={`/${props.redirect.fromSlug}`}
+    toBasePath={props.redirect.toPath}
+    label={props.redirect.label}
+    locale="en"
+  />
+)}

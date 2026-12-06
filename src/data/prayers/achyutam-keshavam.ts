@@ -60,7 +60,7 @@ export const achyutamKeshavam: DevotionalDocument = {
         domain: 'aartipdf',
         slug: 'sukhkarta-dukhharta-ganpati-aarti-pdf',
         label: 'Close Satsang with Aarti on AartiPDF',
-        url: 'https://atharvamahamuni.github.io/pdf-booklet-maker/sukhkarta-dukhharta-ganpati-aarti-pdf/',
+        url: 'https://aartipdf.in/',
       },
     ],
     scienceAndMindfulnessNote: 'Call-and-response refrain structure creates effortless emotional warmth during group singing.',

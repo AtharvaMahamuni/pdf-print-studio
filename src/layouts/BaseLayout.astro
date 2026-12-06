@@ -19,6 +19,8 @@ interface Props {
   locale?: SiteLocale;
   jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
   activeNav?: string;
+  noIndex?: boolean;
+  noAlternates?: boolean;
 }
 
 const {
@@ -28,6 +30,8 @@ const {
   locale = 'en',
   jsonLd,
   activeNav,
+  noIndex = false,
+  noAlternates = false,
 } = Astro.props;
 
 const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || SITE_CONFIG.canonicalOrigin;
@@ -46,17 +50,27 @@ const htmlLang = LOCALE_HTML_LANG[locale];
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonicalHref} />
+    {noIndex && <meta name="robots" content="noindex, nofollow" />}
+    {!noAlternates && <link rel="canonical" href={canonicalHref} />}
     {
-      SITE_LOCALES.map((loc) => (
+      !noAlternates &&
+        SITE_LOCALES.map((loc) => (
+          <link
+            rel="alternate"
+            hreflang={LOCALE_HREFLANG[loc]}
+            href={`${siteOrigin}${baseUrl}${localizedPath(loc, baseRoutePath)}`}
+          />
+        ))
+    }
+    {
+      !noAlternates && (
         <link
           rel="alternate"
-          hreflang={LOCALE_HREFLANG[loc]}
-          href={`${siteOrigin}${baseUrl}${localizedPath(loc, baseRoutePath)}`}
+          hreflang="x-default"
+          href={`${siteOrigin}${baseUrl}${localizedPath('en', baseRoutePath)}`}
         />
-      ))
+      )
     }
-    <link rel="alternate" hreflang="x-default" href={`${siteOrigin}${baseUrl}${localizedPath('en', baseRoutePath)}`} />
     <link rel="icon" type="image/svg+xml" href={faviconHref} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content={htmlLang} />

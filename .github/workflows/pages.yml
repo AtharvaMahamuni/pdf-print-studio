@@ -29,21 +29,18 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npm test
-      - name: Build static site for GitHub Pages
+      - name: Build static site for Custom Domain (bhajanpdf.in)
         env:
-          ASTRO_SITE: https://atharvamahamuni.github.io
-          ASTRO_BASE: /pdf-print-studio
+          ASTRO_SITE: https://bhajanpdf.in
         run: npm run build
       - name: SEO & Quality Guardian check
-        env:
-          ASTRO_BASE: /pdf-print-studio
         run: npm run audit:seo
       - name: Run Playwright E2E tests at root preview
         run: |
           npm run build
           npx playwright install --with-deps chromium
           npm run test:e2e
-          ASTRO_SITE=https://atharvamahamuni.github.io ASTRO_BASE=/pdf-print-studio npm run build
+          ASTRO_SITE=https://bhajanpdf.in npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

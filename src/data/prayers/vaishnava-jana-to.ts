@@ -59,7 +59,7 @@ export const vaishnavaJanaTo: DevotionalDocument = {
         domain: 'mantrapdf',
         slug: 'gayatri-mantra-pdf',
         label: 'Pair with Gayatri Mantra on MantraPDF',
-        url: 'https://atharvamahamuni.github.io/pdf-generator/gayatri-mantra-pdf/',
+        url: 'https://mantrapdf.in/',
       },
     ],
     scienceAndMindfulnessNote: 'Reflective lyrics cultivate empathy, humility, and emotional balance.',

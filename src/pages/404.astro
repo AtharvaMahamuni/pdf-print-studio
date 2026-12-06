@@ -1,19 +1,122 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { PRAYERS } from '../data/prayers';
+import { SITE_CONFIG } from '../data/site';
+import { CLIENT_LEGACY_REDIRECTS, CROSS_SITE_HINT_SLUGS } from '../data/redirects';
 import { withBase } from '../lib/url';
+
+const legacyPrefixes = ['/pdf-print-studio', '/pdf-generator', '/pdf-booklet-maker'];
 ---
 
 <BaseLayout
-  title="Page Not Found | MantraPDF.in"
-  description="The requested mantra or PDF page was not found."
-  baseRoutePath="/404"
+  title="Bhajan or Abhang Not Found (404) | BhajanPDF.in"
+  description="This BhajanPDF.in URL could not be found. Browse Sampurna Haripath, Sant Tukaram Abhangs, Bhajans, and Satsang Songbook PDFs."
+  baseRoutePath="/"
+  noIndex={true}
+  noAlternates={true}
 >
   <section class="reader-container card" style="text-align: center; padding: 36px 24px;">
-    <div class="mono-badge" style="margin-bottom: 10px;">404</div>
-    <h1 style="margin: 0 0 8px; font-weight: 400;">Page Not Found</h1>
-    <p style="margin: 0 0 16px; color: var(--color-body);">
-      Return to the MantraPDF home library to browse Vedic mantras, stotras, and PDF generators.
+    <div class="mono-badge" style="margin-bottom: 10px;">404 · BhajanPDF.in</div>
+    <h1 style="margin: 0 0 8px; font-weight: 400;">Bhajan or Abhang Not Found</h1>
+    <p style="margin: 0 auto 20px; max-width: 540px; color: var(--color-body);">
+      This page may have moved when BhajanPDF.in moved to its dedicated domain. Choose an Abhang or Bhajan below, or compile an indexed Satsang Songbook.
     </p>
-    <a href={withBase('/')} class="btn-primary">Back to Mantras</a>
+
+    <div
+      id="cross-site-hint"
+      hidden
+      style="margin: 0 auto 20px; max-width: 520px; padding: 14px 16px; border: 1px solid var(--color-hairline); border-radius: var(--radius-md); background: var(--color-surface);"
+    >
+      <p style="margin: 0 0 8px; font-size: 0.9375rem; color: var(--color-ink);">
+        This prayer belongs to one of our companion devotional libraries:
+      </p>
+      <a id="cross-site-hint-link" href="https://mantrapdf.in" class="btn-primary">Open Companion Prayer</a>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 24px;">
+      <a href={withBase('/')} class="btn-primary">Back to BhajanPDF Home</a>
+      <a href={withBase('/booklet-builder')} class="topic-pill">Satsang Songbook Builder</a>
+      <a href={withBase('/guides')} class="topic-pill">Satsang &amp; Haripath Guides</a>
+    </div>
+
+    <div style="border-top: 1px solid var(--color-hairline-soft); padding-top: 18px; text-align: left;">
+      <p style="margin: 0 0 10px; font-size: 0.8125rem; color: var(--color-muted); text-transform: uppercase; letter-spacing: 0.05em;">
+        Haripath, Abhangs &amp; Bhajans on BhajanPDF.in
+      </p>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px;">
+        {
+          PRAYERS.map((p) => (
+            <a href={withBase(`/${p.slug}`)} class="topic-pill">
+              {p.titles.en}
+            </a>
+          ))
+        }
+      </div>
+      <p style="margin: 0 0 8px; font-size: 0.8125rem; color: var(--color-muted);">
+        Looking for Vedic Mantras or Daily Aartis instead?
+      </p>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+        {
+          Object.values(SITE_CONFIG.siblings).map((sib) => (
+            <a href={sib.url} class="topic-pill" rel="noopener">
+              {sib.name}: {sib.tagline} →
+            </a>
+          ))
+        }
+      </div>
+    </div>
   </section>
+
+  <script is:inline define:vars={{ legacyPrefixes, clientRedirects: CLIENT_LEGACY_REDIRECTS, crossSiteHints: CROSS_SITE_HINT_SLUGS }}>
+    (() => {
+      try {
+        let p = window.location.pathname || '/';
+        for (const prefix of legacyPrefixes) {
+          if (p === prefix || p === prefix + '/') {
+            window.location.replace('/' + window.location.search + window.location.hash);
+            return;
+          }
+          if (p.startsWith(prefix + '/')) {
+            const stripped = p.slice(prefix.length) || '/';
+            window.location.replace(stripped + window.location.search + window.location.hash);
+            return;
+          }
+        }
+        if (p.endsWith('/index.html')) p = p.slice(0, -'/index.html'.length) || '/';
+        else if (p.endsWith('.html')) p = p.slice(0, -'.html'.length) || '/';
+        if (p.length > 1 && p.endsWith('/')) p = p.slice(0, -1);
+
+        if (p === '/en') {
+          window.location.replace('/' + window.location.search + window.location.hash);
+          return;
+        }
+        if (p.startsWith('/en/')) {
+          window.location.replace(p.slice(3) + window.location.search + window.location.hash);
+          return;
+        }
+
+        const localeMatch = p.match(/^\/(hi|mr|hinglish)(\/.*)$/);
+        const localePrefix = localeMatch ? '/' + localeMatch[1] : '';
+        const tail = localeMatch ? localeMatch[2] : p;
+
+        if (clientRedirects[tail]) {
+          const dest = clientRedirects[tail] === '/' ? (localePrefix || '/') : localePrefix + clientRedirects[tail];
+          if (dest !== window.location.pathname) {
+            window.location.replace(dest + window.location.search + window.location.hash);
+            return;
+          }
+        }
+
+        const slug = tail.replace(/^\/+/, '');
+        if (crossSiteHints[slug]) {
+          const box = document.getElementById('cross-site-hint');
+          const link = document.getElementById('cross-site-hint-link');
+          if (box && link) {
+            link.setAttribute('href', crossSiteHints[slug]);
+            box.hidden = false;
+          }
+        }
+      } catch {}
+    })();
+  </script>
 </BaseLayout>

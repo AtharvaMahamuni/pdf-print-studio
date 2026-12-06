@@ -52,7 +52,7 @@ export const sundarTeDhyan: DevotionalDocument = {
         domain: 'aartipdf',
         slug: 'sukhkarta-dukhharta-ganpati-aarti-pdf',
         label: 'Pair with Sukhkarta Dukhharta on AartiPDF',
-        url: 'https://atharvamahamuni.github.io/pdf-booklet-maker/sukhkarta-dukhharta-ganpati-aarti-pdf/',
+        url: 'https://aartipdf.in/',
       },
     ],
     scienceAndMindfulnessNote: 'Visualizing a steady, calm posture ("ubhe vitevari") anchors meditative focus alongside devotional singing.',

@@ -27,6 +27,6 @@ describe('BhajanPDF content & Satsang TOC integrity', () => {
     });
     expect(typ).toContain('#outline(');
     expect(typ).toContain('Puja Booklet Contents');
-    expect(typ).toContain('#link("https://atharvamahamuni.github.io/pdf-print-studio/")');
+    expect(typ).toContain('#link("https://bhajanpdf.in/")');
   });
 });

@@ -28,9 +28,9 @@ const {
 const baseUrl = import.meta.env.BASE_URL || '/';
 const cleanBase = baseUrl === '/' ? '' : baseUrl.replace(/\/$/, '');
 const defaultPublicOrigin: Record<string, string> = {
-  mantrapdf: 'https://atharvamahamuni.github.io/pdf-generator',
-  aartipdf: 'https://atharvamahamuni.github.io/pdf-booklet-maker',
-  bhajanpdf: 'https://atharvamahamuni.github.io/pdf-print-studio',
+  mantrapdf: 'https://mantrapdf.in',
+  aartipdf: 'https://aartipdf.in',
+  bhajanpdf: 'https://bhajanpdf.in',
 };
 const publicBaseUrl = Astro.site
   ? `${Astro.site.toString().replace(/\/$/, '')}${cleanBase}`
@@ -262,7 +262,7 @@ const defaultPdfLang: LanguageCode =
   const root = document.getElementById('pdf-customizer-root');
   if (root) {
     const basePath = root.dataset.baseUrl || '/';
-    const publicBaseUrl = root.dataset.publicBaseUrl || 'https://atharvamahamuni.github.io/pdf-print-studio';
+    const publicBaseUrl = root.dataset.publicBaseUrl || 'https://bhajanpdf.in';
     const siteBrand = root.dataset.siteBrand || 'BhajanPDF.in';
     const isLazy = root.dataset.lazy === 'true';
     const isLocalHost =
