@@ -823,3 +823,60 @@ summary:focus-visible {
     padding: 10px;
   }
 }
+
+.table-scroll {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 16px 0;
+  border: 1px solid var(--color-hairline);
+  border-radius: 12px;
+  background: var(--color-surface-card);
+}
+
+.devotional-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  text-align: left;
+}
+
+.devotional-table caption {
+  padding: 10px 14px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  color: var(--color-ink);
+  background: var(--color-canvas-soft);
+  border-bottom: 1px solid var(--color-hairline);
+}
+
+.devotional-table th,
+.devotional-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--color-hairline-soft);
+  vertical-align: top;
+  line-height: 1.5;
+}
+
+.devotional-table th {
+  font-weight: 600;
+  color: var(--color-ink);
+  background: var(--color-canvas-soft);
+}
+
+.devotional-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.answer-callout {
+  background: var(--color-canvas-soft);
+  border: 1px solid var(--color-hairline);
+  border-left: 3px solid var(--color-primary);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin: 14px 0 20px;
+  font-size: 0.96875rem;
+  color: var(--color-ink);
+  line-height: 1.65;
+}

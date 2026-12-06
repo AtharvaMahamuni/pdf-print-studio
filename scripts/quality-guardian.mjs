@@ -1,8 +1,9 @@
-import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const dist = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../dist');
+const basePrefix = (process.env.ASTRO_BASE || '').replace(/\/$/, '');
 const failures = [];
 const seenTitles = new Map();
 const seenDescs = new Map();
@@ -44,6 +45,16 @@ for (const file of htmlFiles) {
 
   if (!canonicalMatch) failures.push(`${rel}: missing canonical link`);
   if (h1Count !== 1) failures.push(`${rel}: expected exactly 1 <h1>, found ${h1Count}`);
+
+  for (const m of html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)) {
+    let p = new URL(m[2]).pathname;
+    if (basePrefix && p.startsWith(basePrefix)) p = p.slice(basePrefix.length);
+    const clean = p.replace(/^\/|\/$/g, '');
+    const targetFile = clean ? path.join(dist, clean, 'index.html') : path.join(dist, 'index.html');
+    if (!existsSync(targetFile)) {
+      failures.push(`${rel}: broken hreflang=${m[1]} target ${m[2]}`);
+    }
+  }
 }
 
 if (failures.length) {

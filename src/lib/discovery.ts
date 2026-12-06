@@ -1,6 +1,7 @@
 import { PRAYERS } from '../data/prayers';
 import { DEITIES } from '../data/deities';
 import { FESTIVALS } from '../data/festivals';
+import { GUIDES } from '../data/guides';
 import { SITE_CONFIG } from '../data/site';
 import { SITE_LOCALES, localizedPath } from '../data/locales';
 import { resolveSitePrefix } from './url';
@@ -83,6 +84,9 @@ export function buildLlmsTxt(site: URL | undefined): Response {
   const festivalLines = FESTIVALS.map(
     (f) => `- [${f.name.en}](${prefix}${localizedPath('en', `/festival/${f.slug}`)})`
   );
+  const guideLines = GUIDES.map(
+    (g) => `- [${g.titles.en}](${prefix}${localizedPath('en', `/guides/${g.slug}`)}) (${g.readingMinutes} min guide)`
+  );
   const localeLines = SITE_LOCALES.map(
     (loc) => `- ${loc}: ${prefix}${localizedPath(loc, '/')}`
   );
@@ -96,6 +100,10 @@ export function buildLlmsTxt(site: URL | undefined): Response {
       '## Canonical Pages & Vector PDFs',
       ...prayerLines,
       `- [Custom Booklet PDF Builder](${prefix}/booklet-builder): Combine texts into a printable A4 vector PDF`,
+      '',
+      '## Puja & Reading Guides',
+      `- [All Guides](${prefix}/guides)`,
+      ...guideLines,
       '',
       '## Multilingual Editions',
       ...localeLines,
@@ -172,6 +180,17 @@ export function buildFaqAiTxt(site: URL | undefined): Response {
     lines.push(`## ${f.name.en}`);
     lines.push(`Source: ${prefix}${localizedPath('en', `/festival/${f.slug}`)}`);
     for (const item of f.qa) {
+      lines.push(`Q: ${item.question}`);
+      lines.push(`A: ${item.answer}`);
+      lines.push('');
+    }
+  }
+
+  for (const g of GUIDES) {
+    lines.push(`## ${g.titles.en}`);
+    lines.push(`Source: ${prefix}${localizedPath('en', `/guides/${g.slug}`)}`);
+    lines.push(`Summary: ${g.answerSummary}`);
+    for (const item of g.qa) {
       lines.push(`Q: ${item.question}`);
       lines.push(`A: ${item.answer}`);
       lines.push('');

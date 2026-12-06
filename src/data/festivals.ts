@@ -9,6 +9,16 @@ export const FESTIVALS: FestivalMeta[] = [
     recommendedSlugs: ['haripath-abhang-pdf', 'sundar-te-dhyan-abhang-pdf', 'achyutam-keshavam-bhajan-pdf', 'vaishnava-jana-to-bhajan-pdf'],
     guideNote:
       'Whether observing Ashadhi, Kartiki, Nirjala, or Dev Uthani Ekadashi, bundling these four hymns produces a complete satsang PDF booklet with Cover Page and Index.',
+    quickTable: {
+      caption: 'Ekadashi Satsang Songbook Order',
+      headers: ['Track', 'Bhajan / Abhang', 'Sant / Tradition', 'Raga & Taal'],
+      rows: [
+        ['1', 'Haripath (Abhang 1)', 'Sant Dnyaneshwar Maharaj', 'Bhairavi · Bhajani Theka'],
+        ['2', 'Sundar Te Dhyan', 'Sant Tukaram Maharaj', 'Yaman / Bhimpalasi · Ektaal'],
+        ['3', 'Achyutam Keshavam', 'Traditional Krishna Bhajan', 'Shivaranjani · Keherwa'],
+        ['4', 'Vaishnava Jana To', 'Sant Narsinh Mehta', 'Khamaj · Dadra'],
+      ],
+    },
     qa: [
       {
         question: 'Which bhajans and abhangs are best for Ekadashi satsang?',

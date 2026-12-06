@@ -5,6 +5,7 @@ import { SITE_CONFIG } from '../data/site';
 import { SITE_UI, localizedPath } from '../data/locales';
 import type { FestivalMeta, SiteLocale } from '../types/devotional';
 import { resolveCanonicalUrl, withBase } from '../lib/url';
+import { faqHeadingForLocale, resolveQa } from '../lib/seo';
 
 interface Props {
   festival: FestivalMeta;
@@ -16,6 +17,8 @@ const ui = SITE_UI[locale];
 const docs = festival.recommendedSlugs
   .map((s) => PRAYERS.find((p) => p.slug === s))
   .filter((d): d is NonNullable<typeof d> => Boolean(d));
+const faqs = resolveQa(festival, locale);
+const faqHeading = faqHeadingForLocale(locale);
 const baseRoutePath = `/festival/${festival.slug}`;
 const homeUrl = resolveCanonicalUrl(Astro.site, SITE_CONFIG.canonicalOrigin, localizedPath(locale, '/'));
 const canonicalUrl = resolveCanonicalUrl(Astro.site, SITE_CONFIG.canonicalOrigin, localizedPath(locale, baseRoutePath));
@@ -90,12 +93,32 @@ const jsonLd = [
       }
     </div>
 
-    {festival.qa && festival.qa.length > 0 && (
+    {festival.quickTable && (
+      <div class="table-scroll" style="margin-top: 22px;">
+        <table class="devotional-table">
+          {festival.quickTable.caption && <caption>{festival.quickTable.caption}</caption>}
+          <thead>
+            <tr>
+              {festival.quickTable.headers.map((h) => <th>{h}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {festival.quickTable.rows.map((row) => (
+              <tr>
+                {row.map((cell) => <td>{cell}</td>)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    )}
+
+    {faqs.length > 0 && (
       <section aria-labelledby="festival-faq-heading" style="margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--color-hairline);">
         <h2 id="festival-faq-heading" style="margin: 0 0 12px; font-weight: 400; font-size: 1.3rem;">
-          Frequently Asked Questions
+          {faqHeading}
         </h2>
-        {festival.qa.map((item) => (
+        {faqs.map((item) => (
           <article style="border-bottom: 1px solid var(--color-hairline-soft); padding: 12px 0;">
             <h3 style="margin: 0 0 6px; font-weight: 600; font-size: 1rem; color: var(--color-ink);">{item.question}</h3>
             <p style="margin: 0; font-size: 0.9375rem; color: var(--color-body); line-height: 1.65;">{item.answer}</p>

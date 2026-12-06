@@ -87,4 +87,27 @@ export const achyutamKeshavam: DevotionalDocument = {
         'Yes. Choose Hinglish, Hindi, Marathi, or English meaning above, or bundle 3+ bhajans below to generate a printable A4 Bhajan Mandal songbook with an automatic Table of Contents.',
     },
   ],
+  qaByLocale: {
+    hi: [
+      {
+        question: 'अच्युतम केशवम भजन में भगवान के किन नामों का स्मरण है?',
+        answer:
+          'मुख्य ध्रुवपद में अच्युत, केशव, कृष्ण, दामोदर, राम, नारायण और जानकी वल्लभ: भगवान विष्णु के इन आठ पावन नामों का स्तवन है।',
+      },
+    ],
+    mr: [
+      {
+        question: 'अच्युतम केशवम भजनात मीरा आणि शबरीचा उल्लेख का आहे?',
+        answer:
+          'निर्मळ भाव व भक्तीने हाक मारल्यास देव नक्की येतात हे मीराबाई व शबरीच्या उदाहरणावरून या भजनात सांगितले आहे.',
+      },
+    ],
+    hinglish: [
+      {
+        question: 'Achyutam Keshavam Bhajan mein kaunse naam aur bhaav hain?',
+        answer:
+          'Is bhajan mein Shri Krishna aur Shri Ram ke naam ke saath Meera, Shabari, Maa Yashoda aur Gopiyon jaisi nishchhal bhakti ki yaad dilayi gayi hai.',
+      },
+    ],
+  },
 };

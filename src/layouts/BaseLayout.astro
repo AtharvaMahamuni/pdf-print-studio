@@ -94,8 +94,9 @@ const htmlLang = LOCALE_HTML_LANG[locale];
       <span style="display: flex; gap: 16px; flex-wrap: wrap;">
         <a href={`${baseUrl}${localizedPath(locale, '/')}`}>All Prayers</a>
         <a href={`${baseUrl}${localizedPath(locale, '/booklet-builder')}`}>Make Booklet PDF</a>
-        <a href={`${baseUrl}/about`}>About</a>
-        <a href={`${baseUrl}/privacy`}>Privacy</a>
+        <a href={`${baseUrl}${localizedPath(locale, '/guides')}`}>Guides</a>
+        <a href={`${baseUrl}${localizedPath(locale, '/about')}`}>About</a>
+        <a href={`${baseUrl}${localizedPath(locale, '/privacy')}`}>Privacy</a>
       </span>
     </footer>
     <script>

@@ -87,4 +87,27 @@ export const vaishnavaJanaTo: DevotionalDocument = {
         'Yes. Switch tabs above for Hindi/Devanagari lyrics, Hinglish transliteration, and English meaning, or export an A4 printout below.',
     },
   ],
+  qaByLocale: {
+    hi: [
+      {
+        question: 'वैष्णव जन तो तेने कहिये किसने लिखा और इसका मुख्य संदेश क्या है?',
+        answer:
+          '१५वीं सदी के गुजराती संत कवि नरसी मेहता द्वारा रचित यह भजन बताता है कि सच्चा भक्त वही है जो दूसरों की पीड़ा समझे, अहंकार न रखे और सत्य का पालन करे।',
+      },
+    ],
+    mr: [
+      {
+        question: 'वैष्णव जन तो हे भजन कोणाचे आहे आणि त्याचा अर्थ काय?',
+        answer:
+          'हे प्रसिद्ध भजन संत नरसी मेहता यांचे असून दुसऱ्याचे दुःख जाणून निरपेक्ष मदत करणाराच खरा वैष्णव असतो असा संदेश देते.',
+      },
+    ],
+    hinglish: [
+      {
+        question: 'Vaishnava Jana To kisne likha hai aur iska arth kya hai?',
+        answer:
+          'Yeh bhajan 15th century Gujarati saint Narsinh Mehta ne likha hai, jo paropkar, sachai aur ahankar-rahit seva ka sandesh deta hai.',
+      },
+    ],
+  },
 };

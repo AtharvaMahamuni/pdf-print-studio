@@ -80,4 +80,27 @@ export const sundarTeDhyan: DevotionalDocument = {
         'Yes. Switch script tabs above for Marathi Balbodh, Hindi, Hinglish, or English translation, adjust font size if needed, and export an A4 PDF below.',
     },
   ],
+  qaByLocale: {
+    hi: [
+      {
+        question: 'सुंदर ते ध्यान उभे विटेवरी अभंग किसने लिखा और इसका अर्थ क्या है?',
+        answer:
+          'संत तुकाराम महाराज द्वारा रचित इस अभंग में कमर पर हाथ रखकर ईंट पर खड़े श्री पांडुरंग (विठ्ठल) के शांत, तुलसी-माला व पीतांबर से सजे स्वरूप का वर्णन है।',
+      },
+    ],
+    mr: [
+      {
+        question: 'सुंदर ते ध्यान हा अभंग कोणी लिहिला व भगवान विठ्ठल विटेवर का उभे आहेत?',
+        answer:
+          'हा अभंग संत तुकाराम महाराजांचा आहे. भक्त पुंडलिक आपल्या आईवडिलांची सेवा करत असताना पांडुरंगासाठी वीट दिली, आणि त्या भक्तीने प्रसन्न होऊन विठुराया विटेवर उभे राहिले.',
+      },
+    ],
+    hinglish: [
+      {
+        question: 'Sundar Te Dhyan Abhang kisne likha aur kab gaaya jata hai?',
+        answer:
+          'Yeh abhang Sant Tukaram Maharaj ne likha hai aur Ashadhi/Kartiki Ekadashi tatha shaam ke Vitthal bhajanon ke shuruat mein gaaya jata hai.',
+      },
+    ],
+  },
 };

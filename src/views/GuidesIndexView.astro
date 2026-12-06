@@ -1,0 +1,105 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { GUIDES } from '../data/guides';
+import { SITE_CONFIG } from '../data/site';
+import { SITE_UI, localizedPath } from '../data/locales';
+import type { SiteLocale } from '../types/devotional';
+import { resolveCanonicalUrl, withBase } from '../lib/url';
+
+interface Props {
+  locale: SiteLocale;
+}
+
+const { locale } = Astro.props;
+const ui = SITE_UI[locale];
+const baseRoutePath = '/guides';
+const homeUrl = resolveCanonicalUrl(Astro.site, SITE_CONFIG.canonicalOrigin, localizedPath(locale, '/'));
+const canonicalUrl = resolveCanonicalUrl(Astro.site, SITE_CONFIG.canonicalOrigin, localizedPath(locale, baseRoutePath));
+
+const copyByLocale: Record<SiteLocale, { title: string; seoTitle: string; desc: string; lead: string }> = {
+  en: {
+    title: 'Haripath, Warkari Abhang & Ekadashi Satsang Guides',
+    seoTitle: `Haripath & Ekadashi Satsang Guides | ${SITE_CONFIG.brandName}`,
+    desc: "Step-by-step guides to Sant Dnyaneshwar's 28-Abhang Haripath, Ekadashi bhajan satsang sequences, and building an auto-indexed mandal PDF songbook.",
+    lead: 'Helpful background on Sant Vani abhangs, Raga/Taal traditions, and Ekadashi songbook preparation.',
+  },
+  hi: {
+    title: 'हरिपाठ, संत अभंग व एकादशी सत्संग मार्गदर्शन',
+    seoTitle: `हरिपाठ व एकादशी भजन मार्गदर्शन (हिंदी) | ${SITE_CONFIG.brandName}`,
+    desc: 'संत ज्ञानेश्वर रचित २८ अभंगों के संपूर्ण हरिपाठ और एकादशी भजन संध्या का सरल क्रम व PDF पुस्तिका मार्गदर्शन।',
+    lead: 'संत वाणी, राग-ताल और भजन मंडळ पुस्तिका निर्माण के लिए सरल जानकारी।',
+  },
+  mr: {
+    title: 'हरिपाठ, वारकरी अभंग व एकादशी भजन मार्गदर्शन',
+    seoTitle: `हरिपाठ व एकादशी भजन मार्गदर्शन (मराठी) | ${SITE_CONFIG.brandName}`,
+    desc: 'संत ज्ञानेश्वर महाराजांचा २८ अभंगांचा हरिपाठ, आषाढी व कार्तिकी एकादशी भजन क्रम आणि अनुक्रमणिका PDF पुस्तिका माहिती.',
+    lead: 'वारकरी संप्रदाय व घरगुती भजन मंडळासाठी अचूक अभंग मार्गदर्शन.',
+  },
+  hinglish: {
+    title: 'Haripath 28 Abhangas & Ekadashi Bhajan Guides',
+    seoTitle: `Haripath & Ekadashi Bhajan Satsang Guides | ${SITE_CONFIG.brandName}`,
+    desc: 'Sampurna Haripath ke 28 abhangas ka parichay, Devaachiye Dwari arth aur Ekadashi bhajan satsang sequence free PDF ke saath.',
+    lead: 'Asaan satsang aur abhang guides auto-indexed Songbook PDF links ke saath.',
+  },
+};
+const c = copyByLocale[locale];
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: c.title,
+    description: c.desc,
+    url: canonicalUrl,
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: GUIDES.map((g, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        name: g.titles[locale],
+        url: resolveCanonicalUrl(Astro.site, SITE_CONFIG.canonicalOrigin, localizedPath(locale, `/guides/${g.slug}`)),
+      })),
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: SITE_CONFIG.brandName, item: homeUrl },
+      { '@type': 'ListItem', position: 2, name: c.title, item: canonicalUrl },
+    ],
+  },
+];
+---
+
+<BaseLayout title={c.seoTitle} description={c.desc} baseRoutePath={baseRoutePath} locale={locale} jsonLd={jsonLd}>
+  <div class="reader-container">
+    <nav class="back-bar no-print" aria-label="Breadcrumb">
+      <a href={withBase(localizedPath(locale, '/'))} class="back-pill">← {ui.navMain}</a>
+    </nav>
+
+    <header class="reader-hero-header" style="margin-bottom: 18px;">
+      <h1 style="margin: 0 0 8px; font-weight: 400; font-size: clamp(1.65rem, 3.5vw, 2.25rem);">
+        {c.title}
+      </h1>
+      <p style="margin: 0 auto; color: var(--color-body); max-width: 58ch;">{c.lead}</p>
+    </header>
+
+    <div class="pothi-list">
+      {
+        GUIDES.map((g) => (
+          <a href={withBase(localizedPath(locale, `/guides/${g.slug}`))} class="pothi-row">
+            <div>
+              <div style="font-size: 1.0625rem; font-weight: 500; color: var(--color-ink);">
+                {g.titles[locale]}
+              </div>
+              <div style="font-size: 0.875rem; color: var(--color-muted); margin-top: 3px;">
+                {g.readingMinutes} min guide · Updated {g.updatedAt}
+              </div>
+            </div>
+            <span class="pothi-row-action">Read →</span>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</BaseLayout>

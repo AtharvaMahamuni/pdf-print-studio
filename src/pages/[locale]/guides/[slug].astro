@@ -1,0 +1,23 @@
+---
+import GuideDetailView from '../../../views/GuideDetailView.astro';
+import { GUIDES } from '../../../data/guides';
+import type { GuideArticle, SiteLocale } from '../../../types/devotional';
+
+export function getStaticPaths() {
+  const locales: SiteLocale[] = ['hi', 'mr', 'hinglish'];
+  return locales.flatMap((locale) =>
+    GUIDES.map((guide) => ({
+      params: { locale, slug: guide.slug },
+      props: { guide, locale },
+    }))
+  );
+}
+
+interface Props {
+  guide: GuideArticle;
+  locale: SiteLocale;
+}
+const { guide, locale } = Astro.props;
+---
+
+<GuideDetailView guide={guide} locale={locale} />

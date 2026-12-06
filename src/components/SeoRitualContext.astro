@@ -1,8 +1,10 @@
 ---
 import type { DevotionalDocument, SiteLocale } from '../types/devotional';
 import { PRAYERS, getPrayerBySlug } from '../data/prayers';
+import { getGuidesForPrayer } from '../data/guides';
 import { localizedPath } from '../data/locales';
 import { withBase } from '../lib/url';
+import { EDITORIAL_UPDATED_DATE, faqHeadingForLocale, resolveQa } from '../lib/seo';
 
 interface Props {
   doc: DevotionalDocument;
@@ -12,6 +14,8 @@ const { doc, locale = 'en' } = Astro.props;
 const nextPrayer = doc.ritualContext.traditionalSequenceNextSlug
   ? getPrayerBySlug(doc.ritualContext.traditionalSequenceNextSlug)
   : undefined;
+const faqs = resolveQa(doc, locale);
+const relatedGuides = getGuidesForPrayer(doc.slug).slice(0, 2);
 
 const relatedPrayers = PRAYERS.filter(
   (p) =>
@@ -33,12 +37,7 @@ const aboutHeading =
       ? 'या अभंग व संप्रदायाविषयी माहिती'
       : 'About This Bhajan & Tradition';
 
-const faqHeading =
-  locale === 'hi'
-    ? 'अक्सर पूछे जाने वाले प्रश्न (FAQ)'
-    : locale === 'mr'
-      ? 'नेहमी विचारले जाणारे प्रश्न (FAQ)'
-      : 'Frequently Asked Questions';
+const faqHeading = faqHeadingForLocale(locale);
 
 const relatedHeading =
   locale === 'hi'
@@ -71,18 +70,19 @@ const relatedHeading =
   {
     doc.ritualContext.sourceNote && (
       <p style="margin: 0 0 14px; font-size: 0.875rem; color: var(--color-muted); line-height: 1.6;">
-        <strong>Textual Source:</strong> {doc.ritualContext.sourceNote}
+        <strong>Textual Source:</strong> {doc.ritualContext.sourceNote} ·{' '}
+        <a href={withBase('/about')}>Editorial Standards</a> · Updated {EDITORIAL_UPDATED_DATE}
       </p>
     )
   }
 
   {
-    doc.qa && doc.qa.length > 0 && (
+    faqs.length > 0 && (
       <div aria-labelledby="faq-heading" style="margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--color-hairline-soft);">
         <h2 id="faq-heading" style="margin: 0 0 12px; font-weight: 400; font-size: 1.3rem;">
           {faqHeading}
         </h2>
-        {doc.qa.map((item) => (
+        {faqs.map((item) => (
           <article style="border-bottom: 1px solid var(--color-hairline-soft); padding: 12px 0;">
             <h3 style="margin: 0 0 6px; font-weight: 600; font-size: 1rem; color: var(--color-ink); line-height: 1.45;">
               {item.question}
@@ -92,6 +92,23 @@ const relatedHeading =
             </p>
           </article>
         ))}
+      </div>
+    )
+  }
+
+  {
+    relatedGuides.length > 0 && (
+      <div class="no-print" style="margin-top: 20px;">
+        <h3 style="margin: 0 0 10px; font-weight: 600; font-size: 0.9375rem; color: var(--color-muted);">
+          Step-by-Step Guides
+        </h3>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+          {relatedGuides.map((g) => (
+            <a href={withBase(localizedPath(locale, `/guides/${g.slug}`))} class="topic-pill">
+              {g.titles[locale]}
+            </a>
+          ))}
+        </div>
       </div>
     )
   }

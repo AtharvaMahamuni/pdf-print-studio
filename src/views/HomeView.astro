@@ -9,6 +9,7 @@ import { SITE_CONFIG } from '../data/site';
 import { SITE_UI, localizedPath } from '../data/locales';
 import type { SiteLocale } from '../types/devotional';
 import { resolveCanonicalUrl, withBase } from '../lib/url';
+import { faqHeadingForLocale } from '../lib/seo';
 
 interface Props {
   locale: SiteLocale;
@@ -16,20 +17,54 @@ interface Props {
 const { locale } = Astro.props;
 const ui = SITE_UI[locale];
 const homeUrl = resolveCanonicalUrl(Astro.site, SITE_CONFIG.canonicalOrigin, localizedPath(locale, '/'));
-const homeFaqs = [
-  {
-    q: 'How does the auto-indexed Satsang Songbook PDF work?',
-    a: 'When you bundle three or more Bhajans or Abhangs in the Songbook Builder, BhajanPDF automatically prepends a Cover Page and numbered Table of Contents for easy mandal printing.',
-  },
-  {
-    q: 'Does BhajanPDF cover both Marathi Balbodh Abhangs and Hindi Krishna Bhajans?',
-    a: 'Yes. Read Sant Dnyaneshwar Haripath (Abhang 1) and Sant Tukaram Sundar Te Dhyan alongside Achyutam Keshavam and Vaishnava Jana To across Hindi, Marathi, Hinglish, and English.',
-  },
-  {
-    q: 'Can families print large-font bhajan sheets without ads or logins?',
-    a: 'Yes. All PDF generation runs 100% inside your browser, with adjustable PDF font scaling and zero watermarks or tracking scripts.',
-  },
-];
+const homeFaqsByLocale = {
+  en: [
+    {
+      q: 'How does the auto-indexed Satsang Songbook PDF work?',
+      a: 'When you bundle three or more Bhajans or Abhangs in the Songbook Builder, BhajanPDF automatically prepends a Cover Page and numbered Table of Contents for easy mandal printing.',
+    },
+    {
+      q: 'Does BhajanPDF cover both Marathi Balbodh Abhangs and Hindi Krishna Bhajans?',
+      a: 'Yes. Read Sant Dnyaneshwar Haripath (Abhang 1) and Sant Tukaram Sundar Te Dhyan alongside Achyutam Keshavam and Vaishnava Jana To across Hindi, Marathi, Hinglish, and English.',
+    },
+    {
+      q: 'Can families print large-font bhajan sheets without ads or logins?',
+      a: 'Yes. All PDF generation runs 100% inside your browser, with adjustable PDF font scaling and zero watermarks or tracking scripts.',
+    },
+  ],
+  hi: [
+    {
+      q: 'सत्संग भजन पुस्तिका PDF में अनुक्रमणिका (Index) कैसे जुड़ती है?',
+      a: 'जब आप पुस्तिका निर्माता में ३ या अधिक भजन/अभंग चुनते हैं, तो BhajanPDF स्वतः मुख्य पृष्ठ और पृष्ठ-क्रमांक सहित अनुक्रमणिका जोड़ देता है।',
+    },
+    {
+      q: 'क्या यहाँ हरिपाठ और कृष्ण भजन बड़े अक्षरों में पढ़ व प्रिंट कर सकते हैं?',
+      a: 'हाँ। ऊपर A+ से स्क्रीन फ़ॉन्ट बड़ा करें और PDF बनाते समय फ़ॉन्ट स्केल बढ़ाकर साफ़ A4 प्रिंट निकालें।',
+    },
+  ],
+  mr: [
+    {
+      q: 'भजन मंडळासाठी अनुक्रमणिकेसह PDF पुस्तिका कशी बनवावी?',
+      a: 'PDF पुस्तिका निर्मात्यात ३ किंवा अधिक अभंग व भजने निवडल्यास मुखपृष्ठ व पान क्रमांकांसह अनुक्रमणिका आपोआप तयार होते.',
+    },
+    {
+      q: 'यामध्ये कोणते वारकरी अभंग व भजने उपलब्ध आहेत?',
+      a: 'संत ज्ञानेश्वरांचा हरिपाठ (अभंग १), संत तुकारामांचा सुंदर ते ध्यान अभंग, अच्युतम केशवम आणि वैष्णव जन तो मराठी बाळबोध व हिंग्लिशमध्ये आहेत.',
+    },
+  ],
+  hinglish: [
+    {
+      q: 'Satsang Songbook PDF mein automatic Table of Contents kaise aata hai?',
+      a: 'Songbook Builder mein 3 ya zyada bhajan/abhang select karne par Cover Page aur page-number Index automatic jud jata hai.',
+    },
+    {
+      q: 'Kya bhajans Hinglish aur bade Hindi/Marathi font mein print kar sakte hain?',
+      a: 'Haan. Har bhajan 4 bhashaon mein hai aur PDF font slider se buzurgon ke liye bada aur saaf print nikal sakte hain.',
+    },
+  ],
+};
+const homeFaqs = homeFaqsByLocale[locale];
+const faqHeading = faqHeadingForLocale(locale);
 const jsonLd = [
   {
     '@context': 'https://schema.org',
@@ -142,9 +177,14 @@ const jsonLd = [
   </section>
 
   <section aria-labelledby="home-faq-heading" style="max-width: 720px; margin: 28px auto 0; padding-top: 22px; border-top: 1px solid var(--color-hairline-soft);">
-    <h2 id="home-faq-heading" style="margin: 0 0 10px; font-weight: 400; font-size: 1.25rem;">
-      Common Questions
-    </h2>
+    <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px;">
+      <h2 id="home-faq-heading" style="margin: 0; font-weight: 400; font-size: 1.25rem;">
+        {faqHeading}
+      </h2>
+      <a href={withBase(localizedPath(locale, '/guides'))} style="font-size: 0.875rem; color: var(--color-primary-ink); font-weight: 500; text-decoration: none;">
+        Satsang &amp; Haripath Guides →
+      </a>
+    </div>
     {homeFaqs.map((item) => (
       <article style="border-bottom: 1px solid var(--color-hairline-soft); padding: 10px 0;">
         <h3 style="margin: 0 0 4px; font-weight: 600; font-size: 0.96875rem; color: var(--color-ink);">{item.q}</h3>

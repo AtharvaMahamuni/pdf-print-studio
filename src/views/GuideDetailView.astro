@@ -1,0 +1,158 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getPrayerBySlug } from '../data/prayers';
+import { GUIDES } from '../data/guides';
+import { SITE_CONFIG } from '../data/site';
+import { LOCALE_HTML_LANG, SITE_UI, localizedPath } from '../data/locales';
+import type { GuideArticle, SiteLocale } from '../types/devotional';
+import { resolveCanonicalUrl, withBase } from '../lib/url';
+import { faqHeadingForLocale, resolveQa } from '../lib/seo';
+
+interface Props {
+  guide: GuideArticle;
+  locale: SiteLocale;
+}
+
+const { guide, locale } = Astro.props;
+const ui = SITE_UI[locale];
+const baseRoutePath = `/guides/${guide.slug}`;
+const homeUrl = resolveCanonicalUrl(Astro.site, SITE_CONFIG.canonicalOrigin, localizedPath(locale, '/'));
+const guidesUrl = resolveCanonicalUrl(Astro.site, SITE_CONFIG.canonicalOrigin, localizedPath(locale, '/guides'));
+const canonicalUrl = resolveCanonicalUrl(Astro.site, SITE_CONFIG.canonicalOrigin, localizedPath(locale, baseRoutePath));
+const relatedPrayers = guide.relatedPrayerSlugs
+  .map((s) => getPrayerBySlug(s))
+  .filter((d): d is NonNullable<typeof d> => Boolean(d));
+const otherGuides = GUIDES.filter((g) => g.slug !== guide.slug).slice(0, 3);
+const faqs = resolveQa(guide, locale);
+const faqHeading = faqHeadingForLocale(locale);
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: guide.seoTitles[locale],
+    description: guide.seoDescriptions[locale],
+    inLanguage: LOCALE_HTML_LANG[locale],
+    datePublished: guide.publishedAt,
+    dateModified: guide.updatedAt,
+    author: { '@type': 'Person', name: SITE_CONFIG.authorName, alternateName: SITE_CONFIG.authorHandle },
+    mainEntityOfPage: canonicalUrl,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: SITE_CONFIG.brandName, item: homeUrl },
+      { '@type': 'ListItem', position: 2, name: 'Guides', item: guidesUrl },
+      { '@type': 'ListItem', position: 3, name: guide.titles[locale], item: canonicalUrl },
+    ],
+  },
+];
+---
+
+<BaseLayout title={guide.seoTitles[locale]} description={guide.seoDescriptions[locale]} baseRoutePath={baseRoutePath} locale={locale} jsonLd={jsonLd}>
+  <article class="reader-container">
+    <nav class="back-bar no-print" aria-label="Breadcrumb">
+      <a href={withBase(localizedPath(locale, '/guides'))} class="back-pill">← All Guides</a>
+      <a href={withBase(localizedPath(locale, '/'))} class="back-pill">{ui.navMain}</a>
+    </nav>
+
+    <header style="margin-bottom: 18px;">
+      <h1 style="margin: 0 0 8px; font-weight: 400; font-size: clamp(1.6rem, 3.6vw, 2.25rem); line-height: 1.25;">
+        {guide.titles[locale]}
+      </h1>
+      <p style="margin: 0; font-size: 0.875rem; color: var(--color-muted);">
+        {guide.readingMinutes} min read · {SITE_CONFIG.authorName} · Updated {guide.updatedAt}
+      </p>
+    </header>
+
+    <div class="answer-callout">
+      <strong>Quick Answer:</strong> {guide.answerSummary}
+    </div>
+
+    {guide.table && (
+      <div class="table-scroll">
+        <table class="devotional-table">
+          {guide.table.caption && <caption>{guide.table.caption}</caption>}
+          <thead>
+            <tr>
+              {guide.table.headers.map((h) => <th>{h}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {guide.table.rows.map((row) => (
+              <tr>
+                {row.map((cell) => <td>{cell}</td>)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    )}
+
+    {guide.sections.map((sec) => (
+      <section style="margin-top: 24px;">
+        <h2 style="margin: 0 0 10px; font-weight: 500; font-size: 1.3rem;">{sec.heading}</h2>
+        {sec.paragraphs.map((para) => (
+          <p style="margin: 0 0 12px; color: var(--color-body); font-size: 0.96875rem; line-height: 1.72;">
+            {para}
+          </p>
+        ))}
+        {sec.steps && (
+          <ol style="margin: 8px 0 14px; padding-left: 20px; color: var(--color-body); font-size: 0.96875rem; line-height: 1.7;">
+            {sec.steps.map((step) => <li style="margin-bottom: 6px;">{step}</li>)}
+          </ol>
+        )}
+        {sec.bullets && (
+          <ul style="margin: 8px 0 14px; padding-left: 20px; color: var(--color-body); font-size: 0.96875rem; line-height: 1.7;">
+            {sec.bullets.map((b) => <li style="margin-bottom: 6px;">{b}</li>)}
+          </ul>
+        )}
+      </section>
+    ))}
+
+    {relatedPrayers.length > 0 && (
+      <section class="no-print" style="margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--color-hairline);">
+        <h2 style="margin: 0 0 10px; font-weight: 400; font-size: 1.25rem;">Read Full Text &amp; Download Songbook PDF</h2>
+        <div class="pothi-list" style="max-width: none;">
+          {relatedPrayers.map((p) => (
+            <a href={withBase(localizedPath(locale, `/${p.slug}`))} class="pothi-row">
+              <div>
+                <div class="deva-title" lang={p.originLanguage === 'mr' ? 'mr' : 'hi'} style="font-size: 1.2rem;">{p.titles.mr}</div>
+                <div style="font-size: 0.875rem; color: var(--color-muted);">{p.titles.en} · {p.recitationMinutes} min</div>
+              </div>
+              <span class="pothi-row-action">{ui.readAndPdfCta} →</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {faqs.length > 0 && (
+      <section aria-labelledby="guide-faq-heading" style="margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--color-hairline-soft);">
+        <h2 id="guide-faq-heading" style="margin: 0 0 12px; font-weight: 400; font-size: 1.3rem;">{faqHeading}</h2>
+        {faqs.map((item) => (
+          <article style="border-bottom: 1px solid var(--color-hairline-soft); padding: 12px 0;">
+            <h3 style="margin: 0 0 6px; font-weight: 600; font-size: 1rem; color: var(--color-ink);">{item.question}</h3>
+            <p style="margin: 0; font-size: 0.9375rem; color: var(--color-body); line-height: 1.68;">{item.answer}</p>
+          </article>
+        ))}
+      </section>
+    )}
+
+    <p style="margin-top: 20px; font-size: 0.875rem; color: var(--color-muted);">
+      <strong>Source:</strong> {guide.sourceNote} · <a href={withBase('/about')}>Editorial Standards</a>
+    </p>
+
+    {otherGuides.length > 0 && (
+      <div class="no-print" style="margin-top: 18px;">
+        <h3 style="margin: 0 0 8px; font-weight: 600; font-size: 0.9375rem; color: var(--color-muted);">More Guides</h3>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+          {otherGuides.map((g) => (
+            <a href={withBase(localizedPath(locale, `/guides/${g.slug}`))} class="topic-pill">{g.titles[locale]}</a>
+          ))}
+        </div>
+      </div>
+    )}
+  </article>
+</BaseLayout>

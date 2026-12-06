@@ -80,16 +80,44 @@ export interface DevotionalDocument {
     scienceAndMindfulnessNote: string;
     sourceNote?: string;
   };
-  qa?: Array<{
-    question: string;
-    answer: string;
-  }>;
+  qa?: QaItem[];
+  qaByLocale?: Partial<Record<SiteLocale, QaItem[]>>;
   meta?: Record<string, string | number | boolean>;
 }
 
 export interface QaItem {
   question: string;
   answer: string;
+}
+
+export interface ComparisonTable {
+  caption?: string;
+  headers: string[];
+  rows: string[][];
+}
+
+export interface GuideSection {
+  heading: string;
+  paragraphs: string[];
+  bullets?: string[];
+  steps?: string[];
+}
+
+export interface GuideArticle {
+  slug: string;
+  titles: Record<SiteLocale, string>;
+  seoTitles: Record<SiteLocale, string>;
+  seoDescriptions: Record<SiteLocale, string>;
+  answerSummary: string;
+  readingMinutes: number;
+  publishedAt: string;
+  updatedAt: string;
+  relatedPrayerSlugs: string[];
+  sourceNote: string;
+  table?: ComparisonTable;
+  sections: GuideSection[];
+  qa: QaItem[];
+  qaByLocale?: Partial<Record<SiteLocale, QaItem[]>>;
 }
 
 export interface DeityMeta {
@@ -104,6 +132,7 @@ export interface DeityMeta {
   recommendedDay: string;
   guideNote?: string;
   qa?: QaItem[];
+  qaByLocale?: Partial<Record<SiteLocale, QaItem[]>>;
 }
 
 export interface FestivalMeta {
@@ -117,7 +146,9 @@ export interface FestivalMeta {
   summary: string;
   recommendedSlugs: string[];
   guideNote?: string;
+  quickTable?: ComparisonTable;
   qa?: QaItem[];
+  qaByLocale?: Partial<Record<SiteLocale, QaItem[]>>;
 }
 
 export interface CrossSiteKitRef {

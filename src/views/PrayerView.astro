@@ -11,6 +11,7 @@ import { SITE_CONFIG } from '../data/site';
 import { LOCALE_HTML_LANG, SITE_UI, localizedPath } from '../data/locales';
 import type { DevotionalDocument, SiteLocale } from '../types/devotional';
 import { resolveCanonicalUrl } from '../lib/url';
+import { EDITORIAL_PUBLISHED_DATE, EDITORIAL_UPDATED_DATE } from '../lib/seo';
 
 interface Props {
   doc: DevotionalDocument;
@@ -31,6 +32,8 @@ const jsonLd = [
     headline: pageTitle,
     description: doc.seoDescriptions[locale],
     inLanguage: LOCALE_HTML_LANG[locale],
+    datePublished: EDITORIAL_PUBLISHED_DATE,
+    dateModified: EDITORIAL_UPDATED_DATE,
     author: { '@type': 'Person', name: SITE_CONFIG.authorName, alternateName: SITE_CONFIG.authorHandle },
     mainEntityOfPage: canonicalUrl,
   },

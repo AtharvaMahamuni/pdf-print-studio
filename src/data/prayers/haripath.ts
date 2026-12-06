@@ -89,4 +89,37 @@ export const haripath: DevotionalDocument = {
         'Yes. Open the Songbook PDF Customizer below to combine Haripath Abhang 1 with Sundar Te Dhyan, Achyutam Keshavam, and Vaishnava Jana To into an automatically indexed A4 PDF booklet.',
     },
   ],
+  qaByLocale: {
+    hi: [
+      {
+        question: 'हरिपाठ किसने लिखा और संपूर्ण हरिपाठ में कितने अभंग हैं?',
+        answer:
+          'श्री हरिपाठ की रचना १३वीं शताब्दी के संत ज्ञानेश्वर महाराज ने की थी। संपूर्ण हरिपाठ में २८ मराठी अभंग हैं, और यहाँ प्रथम अभंग "देवाचिये द्वारीं" अर्थ सहित उपलब्ध है।',
+      },
+      {
+        question: 'हरिपाठ का पाठ कब करना चाहिए?',
+        answer:
+          'वारकरी परंपरा में प्रतिदिन संध्या समय और विशेष रूप से आषाढ़ी, कार्तिकी व हर एकादशी पर हरिपाठ गाया जाता है।',
+      },
+    ],
+    mr: [
+      {
+        question: 'संपूर्ण हरिपाठात किती अभंग आहेत आणि तो कोणी रचला?',
+        answer:
+          'संत ज्ञानेश्वर महाराजांनी रचलेल्या संपूर्ण हरिपाठात २८ अभंग आहेत. येथे पहिला प्रमुख अभंग "देवाचिये द्वारीं" मराठी व भावारथासह दिला आहे.',
+      },
+      {
+        question: 'देवाचिये द्वारीं या पहिल्या अभंगाचा मुख्य संदेश काय?',
+        answer:
+          'संसारात राहूनही वाचेने अखंड हरिनाम घेतल्यास चारी मुक्ती सहज साधतात, हा संत ज्ञानेश्वर महाराजांचा या अभंगातील उपदेश आहे.',
+      },
+    ],
+    hinglish: [
+      {
+        question: 'Haripath kisne likha aur ismein kitne Abhang hain?',
+        answer:
+          'Haripath Sant Dnyaneshwar Maharaj ne likha hai aur Sampurna Haripath mein 28 Abhang hain. Yeh sheet pehla abhang "Devaachiye Dwari" meaning ke saath deti hai.',
+      },
+    ],
+  },
 };

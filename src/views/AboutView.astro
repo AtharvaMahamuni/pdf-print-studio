@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '../data/site';
+import type { SiteLocale } from '../types/devotional';
+
+interface Props {
+  locale?: SiteLocale;
+}
+const { locale = 'en' } = Astro.props;
+
+const metaByLocale: Record<SiteLocale, { title: string; desc: string; h1: string; lead: string; subTitle: string; subBody: string }> = {
+  en: {
+    title: `About ${SITE_CONFIG.brandName}: Sources & Editorial Standards`,
+    desc: `Editorial standards, Devanagari typography craft, and client-side vector PDF architecture behind ${SITE_CONFIG.brandName}.`,
+    h1: `About ${SITE_CONFIG.brandName}`,
+    lead: `${SITE_CONFIG.brandName} provides distraction-free, ad-free devotional texts across Hindi, Marathi, Hinglish, and English, paired with 100% client-side vector PDF generation.`,
+    subTitle: 'Devanagari & PDF Craft',
+    subBody: 'Every Sanskrit and Marathi Balbodh text uses OpenType shaping both on screen (Tiro Devanagari & Noto Sans Devanagari) and inside generated A4 PDFs (Typst WASM), ensuring zero broken matras or split conjuncts.',
+  },
+  hi: {
+    title: `${SITE_CONFIG.brandName} के बारे में (हिंदी): स्रोत व संपादकीय मानक`,
+    desc: `${SITE_CONFIG.brandName} की शुद्ध देवनागरी टाइपोग्राफी, प्रामाणिक स्रोत व क्लाइंट-साइड वेक्टर PDF निर्माण मानक।`,
+    h1: `${SITE_CONFIG.brandName} के बारे में`,
+    lead: `${SITE_CONFIG.brandName} हिंदी, मराठी, हिंग्लिश और अंग्रेजी में बिना किसी विज्ञापन के प्रामाणिक पाठ व तुरंत A4 वेक्टर PDF सुविधा प्रदान करता है।`,
+    subTitle: 'देवनागरी व PDF गुणवत्ता',
+    subBody: 'प्रत्येक संस्कृत और मराठी पाठ में स्पष्ट देवनागरी फ़ॉन्ट और Typst WASM वेक्टर PDF का उपयोग किया जाता है ताकि कोई मात्रा या संयुक्ताक्षर न टूटे।',
+  },
+  mr: {
+    title: `${SITE_CONFIG.brandName} विषयी (मराठी): स्रोत आणि संपादकीय मानके`,
+    desc: `${SITE_CONFIG.brandName} ची शुद्ध मराठी बाळबोध टाइपोग्राफी, संदर्भ आणि क्लायंट-साइड वेक्टर PDF तंत्रज्ञान.`,
+    h1: `${SITE_CONFIG.brandName} विषयी`,
+    lead: `${SITE_CONFIG.brandName} मराठी, हिंदी, हिंग्लिश आणि इंग्रजीतून जाहिरातींशिवाय शुद्ध पठण व तात्काळ A4 वेक्टर PDF देते.`,
+    subTitle: 'मराठी बाळबोध व PDF अचूकता',
+    subBody: 'प्रत्येक स्तोत्र व अभंगात अचूक बाळबोध देवनागरी व Typst WASM वेक्टर PDF वापरल्याने अक्षरे किंवा जोडाक्षरे तुटत नाहीत.',
+  },
+  hinglish: {
+    title: `About ${SITE_CONFIG.brandName} (Hinglish): Sources & Standards`,
+    desc: `${SITE_CONFIG.brandName} ki Devanagari typography, authentic Vedic & Sant sources aur browser-based vector PDF technology.`,
+    h1: `About ${SITE_CONFIG.brandName}`,
+    lead: `${SITE_CONFIG.brandName} Hindi, Marathi, Hinglish aur English mein bina kisi ad ke saaf devotional text aur instant A4 vector PDF deta hai.`,
+    subTitle: 'Devanagari & PDF Craft',
+    subBody: 'Har Sanskrit aur Marathi text screen aur PDF dono mein OpenType shaping (Tiro Devanagari & Typst WASM) use karta hai taki matrayein saaf dikhein.',
+  },
+};
+const m = metaByLocale[locale];
+---
+
+<BaseLayout title={m.title} description={m.desc} baseRoutePath="/about" locale={locale}>
+  <article class="reader-container">
+    <h1 style="font-weight: 400; font-size: clamp(1.6rem, 3vw, 2.2rem); margin: 0 0 12px;">
+      {m.h1}
+    </h1>
+    <p style="color: var(--color-body);">
+      {m.lead}
+    </p>
+    <div class="card" style="margin-top: 16px;">
+      <h2 style="margin: 0 0 8px; font-weight: 600; font-size: 1.0625rem;">{m.subTitle}</h2>
+      <p style="margin: 0; color: var(--color-body); font-size: 0.9375rem;">
+        {m.subBody}
+      </p>
+    </div>
+    <p style="margin-top: 16px; font-size: 0.875rem; color: var(--color-muted);">
+      Maintained by {SITE_CONFIG.authorName} ({SITE_CONFIG.authorHandle}).
+    </p>
+  </article>
+</BaseLayout>
