@@ -1,0 +1,43 @@
+import { describe, expect, it } from 'vitest';
+import {
+  buildSitemapIndexXml,
+  buildSitemapUrlsetXml,
+  chunkItems,
+  getSitemapShards,
+} from '../../src/lib/sitemaps';
+import { SITE_CONFIG } from '../../src/data/site';
+
+describe('Hierarchical scalable sitemaps', () => {
+  it('generates root sitemapindex and sectioned child shards with hreflang alternates', () => {
+    const shards = getSitemapShards(SITE_CONFIG.canonicalOrigin);
+    const ids = shards.map((s) => s.shardId);
+    expect(ids).toContain('core-1');
+    expect(ids).toContain('prayers-en-1');
+    expect(ids).toContain('prayers-hi-1');
+    expect(ids).toContain('prayers-mr-1');
+    expect(ids).toContain('prayers-hinglish-1');
+    expect(ids).toContain('guides-1');
+    expect(ids).toContain('taxonomies-1');
+
+    const indexXml = buildSitemapIndexXml(shards);
+    expect(indexXml).toContain('<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">');
+    expect(indexXml).toContain(`${SITE_CONFIG.canonicalOrigin}/sitemaps/prayers-en-1.xml`);
+
+    const urlsetXml = buildSitemapUrlsetXml(shards[0]);
+    expect(urlsetXml).toContain('xmlns:xhtml="http://www.w3.org/1999/xhtml"');
+    expect(urlsetXml).toContain('hreflang="hi-Latn"');
+    expect(urlsetXml).toContain('hreflang="x-default"');
+    expect(urlsetXml).not.toContain('/404');
+  });
+
+  it('automatically shards collections when content scales past chunk size', () => {
+    const scaled = getSitemapShards(SITE_CONFIG.canonicalOrigin, 2);
+    const coreShards = scaled.filter((s) => s.section === 'core');
+    expect(coreShards.length).toBeGreaterThan(2);
+    expect(coreShards[0].shardId).toBe('core-1');
+    expect(coreShards[1].shardId).toBe('core-2');
+
+    const parts = chunkItems(Array.from({ length: 25000 }, (_, i) => i), 10000);
+    expect(parts.map((c) => c.length)).toEqual([10000, 10000, 5000]);
+  });
+});

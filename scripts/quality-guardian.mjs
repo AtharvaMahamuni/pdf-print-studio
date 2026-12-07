@@ -7,6 +7,7 @@ const basePrefix = (process.env.ASTRO_BASE || '').replace(/\/$/, '');
 const failures = [];
 const seenTitles = new Map();
 const seenDescs = new Map();
+const indexablePaths = new Set();
 
 function walk(dir) {
   const found = [];
@@ -23,6 +24,14 @@ for (const file of htmlFiles) {
   const rel = path.relative(dist, file);
   const html = readFileSync(file, 'utf8');
   if (rel === '404.html') continue;
+  const isNoIndex = /<meta\s+name="robots"\s+content="[^"]*noindex/i.test(html);
+  if (!isNoIndex) {
+    const cleanRoute =
+      rel === 'index.html'
+        ? '/'
+        : `/${rel.replace(/\/index\.html$/, '').replace(/\.html$/, '')}`;
+    indexablePaths.add(cleanRoute);
+  }
 
   const titleMatch = html.match(/<title>([^<]+)<\/title>/);
   const descMatch = html.match(/<meta name="description" content="([^"]+)"/);
@@ -57,8 +66,62 @@ for (const file of htmlFiles) {
   }
 }
 
+const rootSitemapFile = path.join(dist, 'sitemap.xml');
+if (!existsSync(rootSitemapFile)) {
+  failures.push('sitemap.xml: missing root sitemap index');
+} else {
+  const indexXml = readFileSync(rootSitemapFile, 'utf8');
+  if (!indexXml.includes('<sitemapindex')) {
+    failures.push('sitemap.xml: expected hierarchical <sitemapindex>');
+  }
+  const shardLocs = [...indexXml.matchAll(/<sitemap>\s*<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  if (shardLocs.length === 0) failures.push('sitemap.xml: contains no child sitemaps');
+
+  const coveredPaths = new Set();
+  for (const shardUrl of shardLocs) {
+    let p = new URL(shardUrl).pathname;
+    if (basePrefix && p.startsWith(basePrefix)) p = p.slice(basePrefix.length);
+    const shardFile = path.join(dist, p.replace(/^\/+/, ''));
+    if (!existsSync(shardFile)) {
+      failures.push(`sitemap.xml: missing child sitemap file ${shardUrl}`);
+      continue;
+    }
+    const shardXml = readFileSync(shardFile, 'utf8');
+    if (!shardXml.includes('<urlset')) {
+      failures.push(`${p}: expected <urlset>`);
+      continue;
+    }
+    const urlLocs = [...shardXml.matchAll(/<url>\s*<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+    if (urlLocs.length === 0) failures.push(`${p}: empty child sitemap`);
+    if (urlLocs.length > 50000) failures.push(`${p}: exceeds 50,000 URL limit (${urlLocs.length})`);
+    for (const loc of urlLocs) {
+      let up = new URL(loc).pathname;
+      if (basePrefix && up.startsWith(basePrefix)) up = up.slice(basePrefix.length);
+      const norm = up === '' ? '/' : up;
+      if (!indexablePaths.has(norm)) {
+        failures.push(`${p}: includes non-indexable or missing route ${loc}`);
+      } else {
+        coveredPaths.add(norm);
+      }
+    }
+    for (const alt of shardXml.matchAll(/<xhtml:link[^>]+href="([^"]+)"/g)) {
+      let ap = new URL(alt[1]).pathname;
+      if (basePrefix && ap.startsWith(basePrefix)) ap = ap.slice(basePrefix.length);
+      const norm = ap === '' ? '/' : ap;
+      if (!indexablePaths.has(norm)) {
+        failures.push(`${p}: broken xhtml:link alternate ${alt[1]}`);
+      }
+    }
+  }
+  for (const expectedRoute of indexablePaths) {
+    if (!coveredPaths.has(expectedRoute)) {
+      failures.push(`sitemap hierarchy: missing indexable route ${expectedRoute}`);
+    }
+  }
+}
+
 if (failures.length) {
   for (const f of failures) console.error('SEO Failure:', f);
   process.exit(1);
 }
-console.log(`✓ Quality Guardian verified ${htmlFiles.length} HTML routes.`);
+console.log(`✓ Quality Guardian verified ${htmlFiles.length} HTML routes and hierarchical sitemaps (${indexablePaths.size} indexable URLs).`);

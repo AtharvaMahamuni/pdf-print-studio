@@ -5,6 +5,7 @@ import { GUIDES } from '../data/guides';
 import { SITE_CONFIG } from '../data/site';
 import { SITE_LOCALES, localizedPath } from '../data/locales';
 import { resolveSitePrefix } from './url';
+import { getSitemapShards } from './sitemaps';
 
 function textResponse(body: string, contentType = 'text/plain; charset=utf-8'): Response {
   return new Response(body, { headers: { 'Content-Type': contentType } });
@@ -260,6 +261,13 @@ export function buildAiJson(site: URL | undefined): Response {
       llmsFull: `${prefix}/llms-full.txt`,
       faqAi: `${prefix}/faq-ai.txt`,
       sitemap: `${prefix}/sitemap.xml`,
+      sitemapShards: getSitemapShards(prefix).map((s) => ({
+        id: s.shardId,
+        section: s.section,
+        url: s.loc,
+        count: s.entries.length,
+        lastmod: s.lastmod,
+      })),
       identity: `${prefix}/identity.json`,
     },
     author: {
