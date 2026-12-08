@@ -42,7 +42,10 @@ const faviconHref = `${baseUrl}/favicon.svg?v=2`;
 const schemas = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
 const htmlLang = LOCALE_HTML_LANG[locale];
 const gtmTagId = SITE_CONFIG.gtmTagId;
-const gtmInitScript = `window.dataLayer = window.dataLayer || [];\nfunction gtag(){dataLayer.push(arguments);}\ngtag('js', new Date());`;
+const analyticsTagUrl = `https://www.googletagmanager.com/gtm.js?id=${gtmTagId}`;
+const gtmInitScript = gtmTagId
+  ? `(function(){var d=window,u=${JSON.stringify(analyticsTagUrl)},loaded=false;d.dataLayer=d.dataLayer||[];function gtag(){d.dataLayer.push(arguments);}d.gtag=d.gtag||gtag;gtag('js',new Date());function load(){if(loaded)return;loaded=true;['pointerdown','keydown','touchstart','scroll'].forEach(function(e){d.removeEventListener(e,load,true);});var s=document.createElement('script');s.async=true;s.src=u;document.head.appendChild(s);}['pointerdown','keydown','touchstart','scroll'].forEach(function(e){d.addEventListener(e,load,{once:true,passive:true,capture:true});});d.addEventListener('load',function(){var schedule=d.requestIdleCallback||function(cb){return setTimeout(cb,1);};setTimeout(function(){schedule(load);},5500);},{once:true});d.addEventListener('pagehide',load,{once:true});})();`
+  : '';
 ---
 
 <!doctype html>
@@ -75,16 +78,7 @@ const gtmInitScript = `window.dataLayer = window.dataLayer || [];\nfunction gtag
     }
     <link rel="icon" type="image/svg+xml" href={faviconHref} />
     {
-      gtmTagId && (
-        <>
-          <script
-            is:inline
-            async
-            src={`https://www.googletagmanager.com/gtm.js?id=${gtmTagId}`}
-          />
-          <script is:inline set:html={gtmInitScript} />
-        </>
-      )
+      gtmTagId && <script is:inline set:html={gtmInitScript} />
     }
     <meta property="og:type" content="website" />
     <meta property="og:locale" content={htmlLang} />
