@@ -7,6 +7,7 @@ export const SITE_CONFIG = {
     'Read classic Hindu Bhajans and Sant Abhangs in Hindi, Marathi, Hinglish, and English with Raga/Taal notes, Bhavarth, and an auto-indexed Satsang PDF songbook generator.',
   authorName: 'Atharva Mahamuni',
   authorHandle: '@athmatwt',
+  gtmTagId: 'GTM-M268DTZK',
   siblings: {
     mantrapdf: {
       name: 'MantraPDF.in',

@@ -11,27 +11,27 @@ const { locale = 'en' } = Astro.props;
 const metaByLocale: Record<SiteLocale, { title: string; desc: string; h1: string; lead: string }> = {
   en: {
     title: `Privacy Policy | ${SITE_CONFIG.brandName}`,
-    desc: 'Zero third-party trackers. All PDF generation, Avartan counting, and reading preferences stay locally in your browser.',
+    desc: 'All PDF generation, custom headers, and reading preferences run locally in your browser. Aggregate traffic is measured with Google Tag Manager (GTM-M268DTZK) with zero ad networks.',
     h1: 'Privacy Policy',
-    lead: `${SITE_CONFIG.brandName} is a static website. It runs zero third-party ad networks, zero behavioral trackers, and zero analytics cookies.`,
+    lead: `${SITE_CONFIG.brandName} is an ad-free static website. Your Haripath/Bhajan PDFs and reading settings stay locally in your browser, and aggregate site traffic is measured via Google Tag Manager (GTM-M268DTZK).`,
   },
   hi: {
     title: `गोपनीयता नीति (Privacy) | ${SITE_CONFIG.brandName}`,
-    desc: 'कोई थर्ड-पार्टी ट्रैकर नहीं। सभी PDF निर्माण और पाठ प्राथमिकताएँ आपके ब्राउज़र में ही सुरक्षित रहती हैं।',
+    desc: 'सभी PDF निर्माण और पाठ प्राथमिकताएँ आपके ब्राउज़र में ही चलती हैं। कुल ट्रैफ़िक मापन के लिए विज्ञापन-रहित Google Tag Manager (GTM-M268DTZK) उपयोग होता है।',
     h1: 'गोपनीयता नीति',
-    lead: `${SITE_CONFIG.brandName} एक स्टैटिक वेबसाइट है। इसमें कोई विज्ञापन नेटवर्क, ट्रैकर या कुकीज़ नहीं चलतीं।`,
+    lead: `${SITE_CONFIG.brandName} एक विज्ञापन-रहित स्टैटिक वेबसाइट है। आपके PDF और पाठ सेटिंग्स ब्राउज़र में ही रहती हैं, और ट्रैफ़िक विश्लेषण के लिए Google Tag Manager (GTM-M268DTZK) उपयोग होता है।`,
   },
   mr: {
     title: `गोपनीयता धोरण (Privacy) | ${SITE_CONFIG.brandName}`,
-    desc: 'कोणतेही थर्ड-पार्टी ट्रॅकर्स नाहीत. सर्व PDF निर्मिती व वाचन सेटिंग्ज तुमच्या ब्राउझरमध्येच राहतात.',
+    desc: 'सर्व PDF निर्मिती व वाचन सेटिंग्ज तुमच्या ब्राउझरमध्येच राहतात. एकूण ट्रॅफिक मोजण्यासाठी जाहिरातींशिवाय Google Tag Manager (GTM-M268DTZK) वापरले जाते.',
     h1: 'गोपनीयता धोरण',
-    lead: `${SITE_CONFIG.brandName} ही स्टॅटिक वेबसाइट आहे. येथे जाहिराती, ट्रॅकर्स किंवा अ‍ॅनालिटिक्स कुकीज वापरल्या जात नाहीत.`,
+    lead: `${SITE_CONFIG.brandName} ही जाहिरात-मुक्त स्टॅटिक वेबसाइट आहे. सर्व PDF व वाचन सेटिंग्ज ब्राउझरमध्येच राहतात, तर वेबसाइट ट्रॅफिक मोजण्यासाठी Google Tag Manager (GTM-M268DTZK) वापरले जाते.`,
   },
   hinglish: {
     title: `Privacy Policy (Hinglish) | ${SITE_CONFIG.brandName}`,
-    desc: 'Zero trackers aur zero ads. Saari PDF generation aur reading settings sirf aapke browser mein rehti hain.',
+    desc: 'Zero ads. Saari PDF generation aur reading settings browser mein rehti hain, aur aggregate traffic ke liye Google Tag Manager (GTM-M268DTZK) use hota hai.',
     h1: 'Privacy Policy',
-    lead: `${SITE_CONFIG.brandName} ek static site hai jismein koi ad network, tracker ya analytics cookie nahi chalti.`,
+    lead: `${SITE_CONFIG.brandName} ek ad-free static site hai. Aapke PDFs aur reading preferences browser mein hi rehte hain, aur aggregate traffic measure karne ke liye Google Tag Manager (GTM-M268DTZK) use hota hai.`,
   },
 };
 const m = metaByLocale[locale];
@@ -47,7 +47,8 @@ const m = metaByLocale[locale];
     </p>
     <ul style="color: var(--color-body); line-height: 1.7;">
       <li><strong>Client-Side PDF Generation:</strong> Custom event headers, language choices, and PDF files are compiled strictly inside your browser.</li>
-      <li><strong>Local Preferences:</strong> Language tab, Sandhya mode, font scale, and Avartan count progress are saved only in browser <code>localStorage</code>.</li>
+      <li><strong>Local Preferences:</strong> Language tab, Sandhya mode, font scale, and songbook order are saved only in browser <code>localStorage</code>.</li>
+      <li><strong>Traffic Measurement:</strong> Aggregate usage measurement via Google Tag Manager (<code>GTM-M268DTZK</code>) with zero ad networks.</li>
       <li><strong>Static Hosting:</strong> Served as static HTML/assets via GitHub Pages.</li>
     </ul>
   </article>

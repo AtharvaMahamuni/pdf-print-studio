@@ -41,6 +41,8 @@ const canonicalHref = `${siteOrigin}${baseUrl}${canonicalRel}`;
 const faviconHref = `${baseUrl}/favicon.svg?v=2`;
 const schemas = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
 const htmlLang = LOCALE_HTML_LANG[locale];
+const gtmTagId = SITE_CONFIG.gtmTagId;
+const gtmInitScript = `window.dataLayer = window.dataLayer || [];\nfunction gtag(){dataLayer.push(arguments);}\ngtag('js', new Date());`;
 ---
 
 <!doctype html>
@@ -72,6 +74,18 @@ const htmlLang = LOCALE_HTML_LANG[locale];
       )
     }
     <link rel="icon" type="image/svg+xml" href={faviconHref} />
+    {
+      gtmTagId && (
+        <>
+          <script
+            is:inline
+            async
+            src={`https://www.googletagmanager.com/gtm.js?id=${gtmTagId}`}
+          />
+          <script is:inline set:html={gtmInitScript} />
+        </>
+      )
+    }
     <meta property="og:type" content="website" />
     <meta property="og:locale" content={htmlLang} />
     <meta property="og:title" content={title} />
