@@ -258,6 +258,7 @@ const defaultPdfLang: LanguageCode =
     type PdfRenderDoc,
   } from '../lib/typst-pdf';
   import type { LanguageCode } from '../types/devotional';
+  import { buildPdfAnalyticsPayload, trackAnalyticsEvent } from '../lib/analytics';
 
   const root = document.getElementById('pdf-customizer-root');
   if (root) {
@@ -603,11 +604,12 @@ const defaultPdfLang: LanguageCode =
       downloadBtn.disabled = true;
       const oldLabel = downloadBtn.textContent;
       downloadBtn.textContent = 'Preparing PDF…';
+      const opts = collectOptions();
+      const analyticsPayload = buildPdfAnalyticsPayload(opts, siteBrand, window.location.pathname);
+      trackAnalyticsEvent('pdf_download_click', { ...analyticsPayload });
       try {
-        const opts = collectOptions();
         const bytes = await compileTypstPdfBytes(opts, basePath);
-        const slugPart = opts.docs.length > 1 ? 'puja-booklet' : opts.docs[0].slug;
-        const filename = `${slugPart}-${opts.primaryLang}.pdf`;
+        const filename = analyticsPayload.file_name;
         const blob = new Blob([bytes.buffer as ArrayBuffer], { type: 'application/pdf' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
@@ -615,9 +617,15 @@ const defaultPdfLang: LanguageCode =
         a.download = filename;
         a.click();
         window.setTimeout(() => URL.revokeObjectURL(url), 4000);
+        trackAnalyticsEvent('pdf_download', { ...analyticsPayload });
         statusEl.textContent = `Saved ${filename}`;
       } catch (err) {
-        statusEl.textContent = `Download error: ${(err as Error).message}`;
+        const errorMessage = (err as Error).message;
+        trackAnalyticsEvent('pdf_download_error', {
+          ...analyticsPayload,
+          error_message: errorMessage,
+        });
+        statusEl.textContent = `Download error: ${errorMessage}`;
       } finally {
         downloadBtn.disabled = false;
         downloadBtn.textContent = oldLabel || 'Download Printable PDF';
