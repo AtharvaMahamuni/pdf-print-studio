@@ -3,6 +3,7 @@ export type WatermarkTheme =
   | 'shiva-damaru'
   | 'devi-minimal'
   | 'surya-minimal'
+  | 'hanuman-minimal'
   | 'bhajan-minimal';
 
 export interface WatermarkDocRef {
@@ -18,19 +19,22 @@ export function resolveWatermarkTheme(
   const combined = docs.map((d) => `${d.slug} ${d.titleEn || ''}`).join(' ').toLowerCase();
 
   if (docs.length <= 1) {
+    if (/hanuman|maruti|bajrang|sankat-mochan/.test(combined)) {
+      return 'hanuman-minimal';
+    }
     if (/ganpati|ganesh|sankatnashan|sukhkarta/.test(combined)) {
       return 'ganesh-face';
     }
     if (/shiva|shiv|mahamrityunjaya|lavthavti/.test(combined)) {
       return 'shiva-damaru';
     }
-    if (/suktam|lakshmi|devi|durga/.test(combined)) {
+    if (/suktam|laxmi|lakshmi|mahalakshmi|devi|durga|ambe/.test(combined)) {
       return 'devi-minimal';
     }
     if (/gayatri|pushpanjali/.test(combined)) {
       return 'surya-minimal';
     }
-    if (/haripath|sundar|achyutam|vaishnava|bhajan|abhang/.test(combined)) {
+    if (/kunj|bihari|krishna|govind|jagdish|haripath|sundar|achyutam|vaishnava|bhajan|abhang/.test(combined)) {
       return 'bhajan-minimal';
     }
   }
@@ -117,6 +121,20 @@ export function getWatermarkSvg(theme: WatermarkTheme): string {
       <line x1="200" y1="144" x2="186" y2="160" />
       <line x1="78" y1="180" x2="98" y2="188" />
       <line x1="214" y1="176" x2="202" y2="184" />
+    </svg>`;
+  }
+
+  if (theme === 'hanuman-minimal') {
+    // Minimal Hanuman Gada (mace) tilted cleanly alongside rising dawn arc
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none" stroke="${stroke}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M126 60 A44 44 0 0 1 206 86" stroke-width="1.4" stroke-dasharray="4 4" />
+      <g transform="rotate(-24 144 136)">
+        <line x1="144" y1="54" x2="144" y2="140" stroke-width="2.2" />
+        <line x1="136" y1="58" x2="152" y2="58" stroke-width="1.8" />
+        <circle cx="144" cy="172" r="32" />
+        <path d="M120 156 Q144 166 168 156 M116 178 Q144 188 172 178" stroke-width="1.4" />
+        <path d="M144 140 L144 204" stroke-width="1.4" />
+      </g>
     </svg>`;
   }
 

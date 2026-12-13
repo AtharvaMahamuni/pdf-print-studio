@@ -31,15 +31,15 @@ export const FESTIVALS: FestivalMeta[] = [
     slug: 'janmashtami',
     name: { hi: 'कृष्ण जन्माष्टमी', mr: 'श्रीकृष्ण जन्माष्टमी', en: 'Krishna Janmashtami Bhajans' },
     summary:
-      'Group singing collection featuring Achyutam Keshavam, Sundar Te Dhyan, and Haripath.',
-    recommendedSlugs: ['achyutam-keshavam-bhajan-pdf', 'sundar-te-dhyan-abhang-pdf', 'haripath-abhang-pdf'],
+      'Group singing collection featuring Achyutam Keshavam, Shri Krishna Govind Hare Murari, Sundar Te Dhyan, and Haripath.',
+    recommendedSlugs: ['achyutam-keshavam-bhajan-pdf', 'shri-krishna-govind-hare-murari-pdf', 'sundar-te-dhyan-abhang-pdf', 'haripath-abhang-pdf'],
     guideNote:
-      'Celebrate midnight Janmashtami bhajan sandhya with clear chorus sheets in Hindi, Marathi, Hinglish, and English.',
+      'Celebrate midnight Janmashtami bhajan sandhya with clear chorus sheets in Hindi, Marathi, Hinglish, and English, then close with Aarti Kunj Bihari Ki on AartiPDF.in.',
     qa: [
       {
         question: 'Can I generate one Krishna Janmashtami PDF songbook for guests?',
         answer:
-          'Yes. Click Bundle Songbook PDF above to combine Achyutam Keshavam, Sundar Te Dhyan, and Haripath into an automatically indexed A4 booklet.',
+          'Yes. Click Bundle Songbook PDF above to combine Achyutam Keshavam, Shri Krishna Govind Hare Murari, Sundar Te Dhyan, and Haripath into an automatically indexed A4 booklet.',
       },
     ],
   },

@@ -58,9 +58,15 @@ export const achyutamKeshavam: DevotionalDocument = {
     pujaKitPairings: [
       {
         domain: 'aartipdf',
-        slug: 'sukhkarta-dukhharta-ganpati-aarti-pdf',
-        label: 'Close Satsang with Aarti on AartiPDF',
-        url: 'https://aartipdf.in/',
+        slug: 'aarti-kunj-bihari-ki-pdf',
+        label: 'Close with Aarti Kunj Bihari Ki on AartiPDF',
+        url: 'https://aartipdf.in/aarti-kunj-bihari-ki-pdf',
+      },
+      {
+        domain: 'aartipdf',
+        slug: 'om-jai-jagdish-hare-pdf',
+        label: 'Pair with Om Jai Jagdish Hare on AartiPDF',
+        url: 'https://aartipdf.in/om-jai-jagdish-hare-pdf',
       },
     ],
     scienceAndMindfulnessNote: 'Call-and-response refrain structure creates effortless emotional warmth during group singing.',

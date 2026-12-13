@@ -55,6 +55,42 @@ export const CROSS_SITE_KIT_REFS: CrossSiteKitRef[] = [
       },
     ],
   },
+  {
+    slug: 'aarti-kunj-bihari-ki-pdf',
+    domain: 'aartipdf',
+    titleEn: 'Aarti Kunj Bihari Ki (Shri Giridhar Krishna Murari Ki)',
+    titleHi: 'आरती कुंजबिहारी की (श्री गिरिधर कृष्ण मुरारी की)',
+    titleMr: 'आरती कुंजबिहारी की (श्री गिरिधर कृष्ण मुरारी की)',
+    originLanguage: 'hi',
+    segments: [
+      {
+        id: 'kb-bkit',
+        label: 'Aarti Refrain',
+        hi: 'आरती कुंजबिहारी की, श्री गिरिधर कृष्ण मुरारी की।\nगले में बैजंती माला, बजावै मुरली मधुर बाला॥',
+        mr: 'आरती कुंजबिहारी की, श्री गिरिधर कृष्ण मुरारी की।\nगले में बैजंती माला, बजावै मुरली मधुर बाला॥',
+        hinglish: 'Aarti Kunj Bihari ki, Shri Giridhar Krishna Murari ki.\nGale mein baijanti mala, bajavai murali madhur bala.',
+        en: 'We perform the Aarti of Shri Kunj Bihari, the lifter of Govardhan and beloved Krishna Murari.',
+      },
+    ],
+  },
+  {
+    slug: 'om-jai-jagdish-hare-pdf',
+    domain: 'aartipdf',
+    titleEn: 'Om Jai Jagdish Hare Aarti',
+    titleHi: 'ॐ जय जगदीश हरे आरती',
+    titleMr: 'ॐ जय जगदीश हरे आरती',
+    originLanguage: 'hi',
+    segments: [
+      {
+        id: 'oj-bkit',
+        label: 'Aarti Refrain',
+        hi: 'ॐ जय जगदीश हरे, स्वामी जय जगदीश हरे।\nभक्त जनों के संकट, क्षण में दूर करे॥',
+        mr: 'ॐ जय जगदीश हरे, स्वामी जय जगदीश हरे।\nभक्त जनों के संकट, क्षण में दूर करे॥',
+        hinglish: 'Om jai Jagdish hare, Swami jai Jagdish hare.\nBhakt janon ke sankat, kshan mein door kare.',
+        en: 'Hail Lord of the Universe, who removes the troubles of devotees in an instant.',
+      },
+    ],
+  },
 ];
 
 export function getCrossSiteKitRef(slug: string): CrossSiteKitRef | undefined {
