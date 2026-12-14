@@ -37,6 +37,7 @@ const publicBaseUrl = Astro.site
   : defaultPublicOrigin[SITE_CONFIG.domainKey];
 const defaultPdfLang: LanguageCode =
   locale === 'en' ? 'hi' : LOCALE_READER_DEFAULT[locale];
+const initialDocSlugs = initialDocs.map((d) => d.slug).join(',');
 ---
 
 <section
@@ -47,6 +48,8 @@ const defaultPdfLang: LanguageCode =
   data-is-builder={String(isBookletBuilder)}
   data-lazy={String(lazy)}
   data-default-lang={defaultPdfLang}
+  data-default-avartan-grid={String(defaultAvartanGrid)}
+  data-initial-slugs={initialDocSlugs}
 >
   <header style="margin-bottom: 18px; text-align: center;">
     <h2 style="margin: 0 0 6px; font-weight: 400; letter-spacing: -0.02em; font-size: clamp(1.45rem, 3vw, 1.95rem);">
@@ -605,7 +608,21 @@ const defaultPdfLang: LanguageCode =
       const oldLabel = downloadBtn.textContent;
       downloadBtn.textContent = 'Preparing PDF…';
       const opts = collectOptions();
-      const analyticsPayload = buildPdfAnalyticsPayload(opts, siteBrand, window.location.pathname);
+      const analyticsDefaults = {
+        primaryLang: root.dataset.defaultLang || 'hi',
+        layout: 'single',
+        theme: 'temple-manuscript',
+        fontSizePt: 11,
+        includeWatermark: true,
+        includeAvartanGrid: root.dataset.defaultAvartanGrid === 'true',
+        initialSlugs: (root.dataset.initialSlugs || '').split(',').filter(Boolean),
+      };
+      const analyticsPayload = buildPdfAnalyticsPayload(
+        opts,
+        siteBrand,
+        window.location.pathname,
+        analyticsDefaults
+      );
       trackAnalyticsEvent('pdf_download_click', { ...analyticsPayload });
       try {
         const bytes = await compileTypstPdfBytes(opts, basePath);
