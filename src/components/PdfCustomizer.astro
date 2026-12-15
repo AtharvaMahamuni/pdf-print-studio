@@ -29,7 +29,7 @@ const baseUrl = import.meta.env.BASE_URL || '/';
 const cleanBase = baseUrl === '/' ? '' : baseUrl.replace(/\/$/, '');
 const defaultPublicOrigin: Record<string, string> = {
   mantrapdf: 'https://mantrapdf.in',
-  aartipdf: 'https://aartipdf.in',
+  aartipdf: 'https://bhajanpdf.in',
   bhajanpdf: 'https://bhajanpdf.in',
 };
 const publicBaseUrl = Astro.site
@@ -98,6 +98,23 @@ const initialDocSlugs = initialDocs.map((d) => d.slug).join(',');
         <button type="button" id="pdf-download-btn" class="btn-primary" style="width: 100%; min-height: 50px; font-size: 1rem;">
           Download Printable PDF
         </button>
+        <div id="pdf-progress-wrap" class="pdf-progress-wrap" hidden>
+          <div
+            id="pdf-progress-track"
+            class="pdf-progress-track"
+            role="progressbar"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+            aria-labelledby="pdf-progress-label"
+          >
+            <div id="pdf-progress-fill" class="pdf-progress-fill" style="width: 0%;"></div>
+          </div>
+          <div class="pdf-progress-meta">
+            <span id="pdf-progress-label">Preparing PDF…</span>
+            <span id="pdf-progress-pct">0%</span>
+          </div>
+        </div>
         <button type="button" id="pdf-share-btn" class="btn-secondary" style="width: 100%;">
           Share via WhatsApp
         </button>
@@ -251,24 +268,37 @@ const initialDocSlugs = initialDocs.map((d) => d.slug).join(',');
   import { PRAYERS } from '../data/prayers';
   import { getCrossSiteKitRef } from '../data/kit-cross-refs';
   import {
-    compileTypstPdfBytes,
     docToPdfRenderDoc,
     kitRefToPdfRenderDoc,
-    renderTypstSvgPreview,
     type PdfBuildOptions,
     type PdfLayoutMode,
     type PdfPaperTheme,
+    type PdfProgressUpdate,
     type PdfRenderDoc,
   } from '../lib/typst-pdf';
+  import {
+    compileTypstPdfClient,
+    renderTypstSvgClient,
+    warmTypstWorker,
+  } from '../lib/typst-client';
   import type { LanguageCode } from '../types/devotional';
   import { buildPdfAnalyticsPayload, trackAnalyticsEvent } from '../lib/analytics';
 
   const root = document.getElementById('pdf-customizer-root');
   if (root) {
     const basePath = root.dataset.baseUrl || '/';
+    const normalizedBase = basePath.endsWith('/') ? basePath : `${basePath}/`;
     const publicBaseUrl = root.dataset.publicBaseUrl || 'https://bhajanpdf.in';
     const siteBrand = root.dataset.siteBrand || 'BhajanPDF.in';
+    const isBuilder = root.dataset.isBuilder === 'true';
     const isLazy = root.dataset.lazy === 'true';
+    const defaultAvartanGrid = root.dataset.defaultAvartanGrid === 'true';
+    const initialSlugsSorted = (root.dataset.initialSlugs || '')
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean)
+      .sort()
+      .join(',');
     const isLocalHost =
       window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
     const siteUrl = isLocalHost
@@ -303,6 +333,11 @@ const initialDocSlugs = initialDocs.map((d) => d.slug).join(',');
     const previewEl = document.getElementById('pdf-svg-preview')!;
     const loadPreviewBtn = document.getElementById('pdf-load-preview-btn');
     const downloadBtn = document.getElementById('pdf-download-btn') as HTMLButtonElement;
+    const progressWrapEl = document.getElementById('pdf-progress-wrap') as HTMLElement;
+    const progressTrackEl = document.getElementById('pdf-progress-track') as HTMLElement;
+    const progressFillEl = document.getElementById('pdf-progress-fill') as HTMLElement;
+    const progressLabelEl = document.getElementById('pdf-progress-label') as HTMLElement;
+    const progressPctEl = document.getElementById('pdf-progress-pct') as HTMLElement;
     const shareBtn = document.getElementById('pdf-share-btn') as HTMLButtonElement;
     const kitNoteEl = document.getElementById('kit-external-note')!;
     const scrollViewportEl = document.getElementById('pdf-scroll-viewport') as HTMLElement;
@@ -556,26 +591,105 @@ const initialDocSlugs = initialDocs.map((d) => d.slug).join(',');
       };
     };
 
+    const resolveStaticKey = (opts: PdfBuildOptions): string | null => {
+      if (kitParam) return null;
+      if (opts.layout !== 'single') return null;
+      if (opts.theme !== 'temple-manuscript') return null;
+      if ((opts.fontSizePt ?? 11) !== 11) return null;
+      if ((opts.includeWatermark ?? true) !== true) return null;
+      if (opts.customHeader?.trim()) return null;
+      if (Boolean(opts.includeAvartanGrid) !== defaultAvartanGrid) return null;
+
+      const currentSlugsSorted = opts.docs.map((d) => d.slug).sort().join(',');
+      if (isBuilder) {
+        return currentSlugsSorted === initialSlugsSorted ? `default-booklet-${opts.primaryLang}` : null;
+      }
+      if (opts.docs.length === 1 && currentSlugsSorted === initialSlugsSorted) {
+        return `${opts.docs[0].slug}-${opts.primaryLang}`;
+      }
+      return null;
+    };
+
+    const setProgressUi = (update: PdfProgressUpdate | null) => {
+      if (!progressWrapEl) return;
+      if (!update) {
+        progressWrapEl.hidden = true;
+        return;
+      }
+      const pct = Math.max(0, Math.min(100, Math.round(update.percent)));
+      progressWrapEl.hidden = false;
+      progressTrackEl?.setAttribute('aria-valuenow', String(pct));
+      if (progressFillEl) progressFillEl.style.width = `${pct}%`;
+      if (progressLabelEl) {
+        progressLabelEl.textContent = update.detail ? `${update.stage} · ${update.detail}` : update.stage;
+      }
+      if (progressPctEl) progressPctEl.textContent = `${pct}%`;
+    };
+
+    const triggerBlobDownload = (bytes: Uint8Array, filename: string) => {
+      const blob = new Blob([bytes.buffer as ArrayBuffer], { type: 'application/pdf' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.click();
+      window.setTimeout(() => URL.revokeObjectURL(url), 4000);
+    };
+
     let initialized = !isLazy;
     let renderTimer: number | undefined;
+    let previewSeq = 0;
+
     const refreshPreview = async () => {
       initialized = true;
+      const mySeq = ++previewSeq;
+      const opts = collectOptions();
       secondaryWrap.hidden = layoutEl.value === 'single';
       statusEl.textContent = 'Updating page preview…';
       try {
-        const svg = await renderTypstSvgPreview(collectOptions(), basePath);
+        const staticKey = resolveStaticKey(opts);
+        let svg: string | null = null;
+        if (staticKey) {
+          try {
+            const res = await fetch(`${normalizedBase}pdfs/${staticKey}.svg`);
+            if (res.ok) svg = await res.text();
+          } catch {
+            svg = null;
+          }
+        }
+        if (!svg) {
+          svg = await renderTypstSvgClient(opts, basePath, (u) => {
+            if (mySeq !== previewSeq) return;
+            statusEl.textContent = u.detail
+              ? `${u.stage} (${u.percent}% · ${u.detail})`
+              : `${u.stage} (${u.percent}%)`;
+          });
+        }
+        if (mySeq !== previewSeq) return;
         previewEl.innerHTML = svg;
         parseSvgPages();
         statusEl.textContent = `Ready · ${parsedPages.length} ${parsedPages.length === 1 ? 'page' : 'pages'}`;
       } catch (err) {
+        if (mySeq !== previewSeq) return;
         statusEl.textContent = `Preview error: ${(err as Error).message}`;
       }
     };
 
     const scheduleRefresh = () => {
+      warmTypstWorker(basePath, true);
       window.clearTimeout(renderTimer);
       renderTimer = window.setTimeout(() => void refreshPreview(), 220);
     };
+
+    const warmOnIntent = () => warmTypstWorker(basePath, true);
+    [pdfFontDecBtn, pdfFontIncBtn, largePrintEl, watermarkEl, advDetailsEl, primaryLangEl].forEach((el) => {
+      el?.addEventListener('pointerenter', warmOnIntent, { once: true, passive: true });
+      el?.addEventListener('focus', warmOnIntent, { once: true, passive: true });
+    });
+
+    if (kitParam) {
+      warmOnIntent();
+    }
 
     root.querySelectorAll('select, input').forEach((el) => {
       if (el !== largePrintEl) {
@@ -624,24 +738,44 @@ const initialDocSlugs = initialDocs.map((d) => d.slug).join(',');
         analyticsDefaults
       );
       trackAnalyticsEvent('pdf_download_click', { ...analyticsPayload });
+      setProgressUi({ percent: 12, stage: 'Preparing PDF…' });
+
       try {
-        const bytes = await compileTypstPdfBytes(opts, basePath);
+        let bytes: Uint8Array | null = null;
+        const staticKey = resolveStaticKey(opts);
+        if (staticKey) {
+          setProgressUi({ percent: 48, stage: 'Fetching ready-made PDF…' });
+          try {
+            const res = await fetch(`${normalizedBase}pdfs/${staticKey}.pdf`);
+            if (res.ok) {
+              bytes = new Uint8Array(await res.arrayBuffer());
+              setProgressUi({ percent: 100, stage: 'PDF ready' });
+            }
+          } catch {
+            bytes = null;
+          }
+        }
+        if (!bytes) {
+          bytes = await compileTypstPdfClient(opts, basePath, (u) => {
+            setProgressUi(u);
+            statusEl.textContent = u.detail
+              ? `${u.stage} (${u.percent}% · ${u.detail})`
+              : `${u.stage} (${u.percent}%)`;
+          });
+        }
         const filename = analyticsPayload.file_name;
-        const blob = new Blob([bytes.buffer as ArrayBuffer], { type: 'application/pdf' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = filename;
-        a.click();
-        window.setTimeout(() => URL.revokeObjectURL(url), 4000);
+        triggerBlobDownload(bytes, filename);
         trackAnalyticsEvent('pdf_download', { ...analyticsPayload });
+        setProgressUi({ percent: 100, stage: `Saved ${filename}` });
         statusEl.textContent = `Saved ${filename}`;
+        window.setTimeout(() => setProgressUi(null), 1800);
       } catch (err) {
         const errorMessage = (err as Error).message;
         trackAnalyticsEvent('pdf_download_error', {
           ...analyticsPayload,
           error_message: errorMessage,
         });
+        setProgressUi(null);
         statusEl.textContent = `Download error: ${errorMessage}`;
       } finally {
         downloadBtn.disabled = false;

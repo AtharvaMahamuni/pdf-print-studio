@@ -1,5 +1,6 @@
 import type { CrossSiteKitRef, DevotionalDocument, LanguageCode } from '../types/devotional';
 import { getWatermarkSvg, resolveWatermarkTheme } from './sacred-graphics';
+import { compileWithProgress, renderSvgWithProgress, type TypstLoadProgress } from './typst-assets-cache';
 
 export type PdfLayoutMode = 'single' | 'dual-stacked' | 'dual-columns';
 export type PdfPaperTheme = 'temple-manuscript' | 'minimal-print' | 'large-print';
@@ -37,6 +38,8 @@ export interface PdfBuildOptions {
   siteUrl?: string;
 }
 
+export type PdfProgressUpdate = TypstLoadProgress;
+
 function escapeTypstString(str: string): string {
   return str.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
 }
@@ -46,6 +49,19 @@ function resolveSafeUrl(candidate: string | undefined, fallback: string): string
     return candidate.trim();
   }
   return fallback;
+}
+
+export function resolveHomeOrigin(siteUrl: string, fallbackOrigin: string): string {
+  try {
+    const parsed = new URL(siteUrl);
+    return `${parsed.origin}/`;
+  } catch {
+    return fallbackOrigin;
+  }
+}
+
+export function resolveDisplayUrl(url: string): string {
+  return url.replace(/^https?:\/\//i, '').replace(/\/$/, '');
 }
 
 export function escapeTypst(value: string): string {
@@ -104,10 +120,49 @@ function langFontExpr(lang: LanguageCode, useSans: boolean): string {
   return '("Noto Sans", "Noto Serif Devanagari")';
 }
 
+function cleanPrintableTitle(title: string): string {
+  return title
+    .replace(/\bPDF\s*:\s*/gi, ': ')
+    .replace(/\s*\bPDF\b\s*/gi, ' ')
+    .replace(/\s+:/g, ':')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+}
+
 function getTitleForLang(doc: PdfRenderDoc, lang: LanguageCode): string {
   if (lang === 'mr') return doc.titleMr;
   if (lang === 'hi') return doc.titleHi;
-  return doc.titleEn;
+  return cleanPrintableTitle(doc.titleEn);
+}
+
+function formatComposerAttribution(composer: string, lang: LanguageCode): string {
+  if (lang === 'hi' || lang === 'mr') return `रचना: ${composer}`;
+  if (lang === 'hinglish') return `Rachana: ${composer}`;
+  return `Tradition / Composer: ${composer}`;
+}
+
+export function serializePdfOptionsCacheKey(opts: PdfBuildOptions): string {
+  return JSON.stringify({
+    slugs: opts.docs.map((d) => d.slug),
+    primaryLang: opts.primaryLang,
+    secondaryLang: opts.layout === 'single' ? 'none' : (opts.secondaryLang || 'en'),
+    layout: opts.layout,
+    theme: opts.theme,
+    customHeader: opts.customHeader?.trim() || '',
+    footerNote: opts.footerNote || '',
+    includeAvartanGrid: Boolean(opts.includeAvartanGrid),
+    avartanGridCount: opts.avartanGridCount || 21,
+    includeWatermark: opts.includeWatermark ?? opts.theme !== 'minimal-print',
+    fontSizePt: opts.fontSizePt ?? 11,
+    siteUrl: opts.siteUrl || '',
+  });
+}
+
+export function resolveWatermarkSvgForOptions(opts: PdfBuildOptions): string | undefined {
+  const withWatermark = opts.includeWatermark ?? opts.theme !== 'minimal-print';
+  if (!withWatermark) return undefined;
+  const theme = resolveWatermarkTheme(opts.docs, opts.siteBrand);
+  return getWatermarkSvg(theme);
 }
 
 export function buildTypstSource(opts: PdfBuildOptions): string {
@@ -116,7 +171,9 @@ export function buildTypstSource(opts: PdfBuildOptions): string {
   const useSans = isMinimal;
   const pt = opts.fontSizePt ?? (opts.theme === 'large-print' ? 14 : 11);
   const baseSize = `${pt}pt`;
-  const margin = pt <= 10 ? '12mm' : pt >= 13.5 ? '15mm' : '14mm';
+  const xMargin = pt <= 10 ? '13mm' : pt >= 13.5 ? '16mm' : '15mm';
+  const topMargin = pt <= 10 ? '13mm' : pt >= 13.5 ? '16mm' : '15mm';
+  const bottomMargin = '18mm';
   const leading = pt <= 10 ? '0.68em' : pt >= 13.5 ? '0.78em' : '0.72em';
   const segBottomInset = pt <= 10 ? '4pt' : pt >= 13.5 ? '7pt' : '5pt';
   const secondaryLang = opts.secondaryLang && opts.secondaryLang !== opts.primaryLang
@@ -124,42 +181,53 @@ export function buildTypstSource(opts: PdfBuildOptions): string {
     : 'en';
   const showToc = opts.includeSatsangToc ?? opts.docs.length >= 3;
   const brand = opts.siteBrand || 'BhajanPDF.in';
-  const siteUrl = resolveSafeUrl(
-    opts.siteUrl,
-    'https://bhajanpdf.in/'
-  );
-  const safeHref = escapeTypstString(siteUrl);
+  const fallbackOrigin = 'https://bhajanpdf.in/';
+  const pageUrl = resolveSafeUrl(opts.siteUrl, fallbackOrigin);
+  const homeUrl = resolveHomeOrigin(pageUrl, fallbackOrigin);
+  const safeHomeHref = escapeTypstString(homeUrl);
+  const safePageHref = escapeTypstString(pageUrl);
+  const homeDisplay = opts.footerNote || brand || resolveDisplayUrl(homeUrl);
+  const pageDisplay = resolveDisplayUrl(pageUrl);
   const withWatermark = opts.includeWatermark ?? opts.theme !== 'minimal-print';
   const hasBorder = opts.theme === 'temple-manuscript';
 
+  // Inner box ends at bottom: 13.5mm so the compact page footer sits neatly BELOW the bottom border line
   let pageBorder = '';
   if (withWatermark && hasBorder) {
     pageBorder =
-      'background: [#place(bottom + right, dx: -10mm, dy: -13mm, image("/sacred-watermark.svg", width: 66mm)) #place(center + horizon, box(width: 100%, height: 100%, inset: 8mm)[#rect(width: 100%, height: 100%, stroke: 0.7pt + rgb("#b83a00"), radius: 4pt)])],';
+      'background: [#place(bottom + right, dx: -11mm, dy: -16mm, image("/sacred-watermark.svg", width: 48mm)) #place(top + left, box(width: 100%, height: 100%, inset: (top: 7mm, x: 7mm, bottom: 13.5mm))[#rect(width: 100%, height: 100%, stroke: 0.65pt + rgb("#c4511a"), radius: 3pt)])],';
   } else if (withWatermark) {
-    pageBorder = 'background: place(bottom + right, dx: -10mm, dy: -13mm, image("/sacred-watermark.svg", width: 66mm)),';
+    pageBorder = 'background: place(bottom + right, dx: -11mm, dy: -16mm, image("/sacred-watermark.svg", width: 48mm)),';
   } else if (hasBorder) {
-    pageBorder = 'background: rect(width: 100%, height: 100%, inset: 8mm, stroke: 0.7pt + rgb("#b83a00"), radius: 4pt),';
+    pageBorder =
+      'background: place(top + left, box(width: 100%, height: 100%, inset: (top: 7mm, x: 7mm, bottom: 13.5mm))[#rect(width: 100%, height: 100%, stroke: 0.65pt + rgb("#c4511a"), radius: 3pt)]),';
   }
 
+  const colophonPrefix =
+    opts.primaryLang === 'hi' || opts.primaryLang === 'mr'
+      ? 'ऑनलाइन वाचन व कस्टम PDF: '
+      : opts.primaryLang === 'hinglish'
+        ? 'Online path aur custom PDF: '
+        : 'Read & customize this PDF: ';
+
   const lines: string[] = [
-    `#set page(paper: "a4", margin: (x: ${margin}, y: ${margin}), ${pageBorder} footer: context [#set text(size: 8.5pt, fill: rgb("#5a574f"), font: ("Noto Sans", "Noto Sans Devanagari")); #grid(columns: (1fr, auto), align: (left, right), [#link("${safeHref}")[#text(fill: rgb("#b83a00"))[${escapeTypst(opts.footerNote || brand)} · #underline[${escapeTypst(siteUrl)}]]]], [Page #counter(page).display()])])`,
+    `#set page(paper: "a4", margin: (top: ${topMargin}, bottom: ${bottomMargin}, left: ${xMargin}, right: ${xMargin}), footer-descent: 7.5mm, ${pageBorder} footer: context [#set text(size: 7.5pt, fill: rgb("#6c685f"), font: ("Noto Sans", "Noto Sans Devanagari")); ${hasBorder ? '' : '#line(length: 100%, stroke: 0.4pt + rgb("#dcd9ce")); #v(2pt); '}#grid(columns: (1fr, auto), align: (left, right), [#link("${safeHomeHref}")[#text(fill: rgb("#b83a00"), weight: "medium")[${escapeTypst(homeDisplay)}]]], [Page #counter(page).display("1 of 1", both: true)])])`,
     `#set text(size: ${baseSize}, fill: rgb("#1f1e18"), font: ${langFontExpr(opts.primaryLang, useSans)})`,
     `#set par(leading: ${leading}, justify: false)`,
   ];
 
   if (opts.customHeader?.trim()) {
     lines.push(
-      `#align(center)[#text(size: 10pt, weight: "bold", fill: rgb("#b83a00"), font: ("Noto Sans", "NotoSerifDevanagari", "Noto Sans Devanagari"))[${escapeTypst(opts.customHeader.trim())}]]`
+      `#align(center)[#text(size: 10pt, weight: "bold", fill: rgb("#b83a00"), font: ("Noto Sans", "Noto Serif Devanagari", "Noto Sans Devanagari"))[${escapeTypst(opts.customHeader.trim())}]]`
     );
-    lines.push(`#v(4pt)`);
+    lines.push(`#v(3pt)`);
   }
 
-  if (opts.theme === 'temple-manuscript') {
+  if (opts.theme === 'temple-manuscript' || opts.theme === 'large-print') {
     lines.push(
-      `#align(center)[#text(size: 11pt, fill: rgb("#b83a00"), font: ("Noto Serif Devanagari", "Noto Sans"))[॥ श्री गणेशाय नमः ॥]]`
+      `#align(center)[#text(size: 9.5pt, fill: rgb("#b83a00"), font: ("Noto Serif Devanagari", "Noto Sans"))[॥ श्री गणेशाय नमः ॥]]`
     );
-    lines.push(`#line(length: 100%, stroke: 0.6pt + rgb("#cfcdc4"))`);
+    lines.push(`#align(center)[#line(length: 34%, stroke: 0.6pt + rgb("#dfc2a2"))]`);
     lines.push(`#v(6pt)`);
   }
 
@@ -174,18 +242,12 @@ export function buildTypstSource(opts: PdfBuildOptions): string {
   opts.docs.forEach((doc, docIdx) => {
     if (docIdx > 0) lines.push(`#pagebreak(weak: true)`);
     const headingTitle = getTitleForLang(doc, opts.primaryLang);
+    const cleanSubtitle = cleanPrintableTitle(doc.titleEn);
     lines.push(
-      `#heading(level: 1)[#text(size: ${isLarge ? '17pt' : '15pt'}, font: ${langFontExpr(opts.primaryLang, useSans)})[${escapeTypst(headingTitle)}]]`
+      `#block(width: 100%, inset: (bottom: 10pt))[#align(center)[#heading(level: 1)[#text(size: ${isLarge ? '17.5pt' : '16pt'}, weight: "bold", font: ${langFontExpr(opts.primaryLang, useSans)})[${escapeTypst(headingTitle)}]]${opts.primaryLang !== 'en' ? ` #v(-1pt) #text(size: 9.5pt, fill: rgb("#4b4840"), font: ("Noto Sans",))[${escapeTypst(cleanSubtitle)}]` : ''}${doc.composer ? ` #v(2pt) #text(size: 8.5pt, style: "italic", fill: rgb("#6c685f"), font: ("Noto Sans", "Noto Sans Devanagari"))[${escapeTypst(formatComposerAttribution(doc.composer, opts.primaryLang))}]` : ''} #v(5pt) #line(length: 28%, stroke: 0.45pt + rgb("#dcd9ce"))]]`
     );
-    if (opts.primaryLang !== 'en') {
-      // Quiet English subtitle under Devanagari/Hinglish title
-      lines.push(
-        `#text(size: 9.5pt, fill: rgb("#5a574f"), font: ("Noto Sans",))[${escapeTypst(doc.titleEn)}${doc.composer ? ` · ${escapeTypst(doc.composer)}` : ''}]`
-      );
-    }
-    lines.push(`#v(6pt)`);
 
-    for (const seg of doc.segments) {
+    doc.segments.forEach((seg, segIdx) => {
       const pText = seg[opts.primaryLang];
       const sText = seg[secondaryLang];
       if (seg.label) {
@@ -208,8 +270,10 @@ export function buildTypstSource(opts: PdfBuildOptions): string {
           `#block(breakable: false, inset: (bottom: ${segBottomInset}))[#text(font: ${langFontExpr(opts.primaryLang, useSans)})[${escapeTypst(pText).replace(/\n/g, ' \\\n')}]]`
         );
       }
-      lines.push(`#line(length: 100%, stroke: 0.4pt + rgb("#efeee8"))`);
-    }
+      if (segIdx < doc.segments.length - 1) {
+        lines.push(`#line(length: 100%, stroke: 0.4pt + rgb("#efeee8"))`);
+      }
+    });
   });
 
   if (opts.includeAvartanGrid) {
@@ -222,84 +286,31 @@ export function buildTypstSource(opts: PdfBuildOptions): string {
     );
   }
 
-  lines.push(`#v(10pt)`);
-  lines.push(
-    `#align(center)[#link("${safeHref}")[#text(size: 8.5pt, fill: rgb("#b83a00"), font: ("Noto Sans",))[Read online & create custom devotional PDFs at #underline[${escapeTypst(siteUrl)}]]]]`
-  );
+  if (pageUrl !== homeUrl) {
+    lines.push(
+      `#block(breakable: false)[#v(8pt) #line(length: 100%, stroke: 0.4pt + rgb("#e5e3da")) #v(4pt) #align(center)[#link("${safePageHref}")[#text(size: 7.5pt, fill: rgb("#6c685f"), font: ("Noto Sans", "Noto Sans Devanagari"))[${escapeTypst(colophonPrefix)}]#text(size: 7.5pt, fill: rgb("#b83a00"), font: ("Noto Sans",))[#underline[${escapeTypst(pageDisplay)}]]]]]`
+    );
+  }
 
   return lines.join('\n');
 }
 
-let typstReady: Promise<typeof import('@myriaddreamin/typst.ts')['$typst']> | null = null;
-
-async function ensureTypstInitialized(basePath: string) {
-  if (typstReady) return typstReady;
-  typstReady = (async () => {
-    const normalizedBase = basePath.endsWith('/') ? basePath : `${basePath}/`;
-    const [{ $typst, TypstSnippet }] = await Promise.all([
-      import('@myriaddreamin/typst.ts/dist/esm/contrib/snippet.mjs'),
-    ]);
-
-    const fontUrls = [
-      `${normalizedBase}pdf-assets/NotoSerifDevanagari-Regular.ttf`,
-      `${normalizedBase}pdf-assets/NotoSerifDevanagari-Bold.ttf`,
-      `${normalizedBase}pdf-assets/NotoSansDevanagari-Regular.ttf`,
-      `${normalizedBase}pdf-assets/NotoSans-Regular.ttf`,
-    ];
-
-    const fontBuffers = await Promise.all(
-      fontUrls.map(async (url) => {
-        const res = await fetch(url);
-        if (!res.ok) throw new Error(`Failed to fetch font ${url}`);
-        return new Uint8Array(await res.arrayBuffer());
-      })
-    );
-
-    $typst.setCompilerInitOptions({
-      getModule: () => `${normalizedBase}pdf-assets/typst_ts_web_compiler_bg.wasm`,
-    });
-    $typst.setRendererInitOptions({
-      getModule: () => `${normalizedBase}pdf-assets/typst_ts_renderer_bg.wasm`,
-    });
-    $typst.use(
-      TypstSnippet.disableDefaultFontAssets(),
-      TypstSnippet.preloadFonts(fontBuffers)
-    );
-
-    return $typst;
-  })();
-  return typstReady;
-}
-
-async function prepareWatermarkShadow(
-  $typst: Awaited<ReturnType<typeof ensureTypstInitialized>>,
-  opts: PdfBuildOptions
-): Promise<void> {
-  const withWatermark = opts.includeWatermark ?? opts.theme !== 'minimal-print';
-  if (!withWatermark) return;
-  const theme = resolveWatermarkTheme(opts.docs, opts.siteBrand);
-  const svgBytes = new TextEncoder().encode(getWatermarkSvg(theme));
-  await $typst.mapShadow('/sacred-watermark.svg', svgBytes);
-}
-
 export async function renderTypstSvgPreview(
   opts: PdfBuildOptions,
-  basePath = '/'
+  basePath = '/',
+  onProgress?: (update: PdfProgressUpdate) => void
 ): Promise<string> {
-  const $typst = await ensureTypstInitialized(basePath);
-  await prepareWatermarkShadow($typst, opts);
   const mainContent = buildTypstSource(opts);
-  return $typst.svg({ mainContent });
+  const watermarkSvg = resolveWatermarkSvgForOptions(opts);
+  return renderSvgWithProgress(mainContent, watermarkSvg, basePath, onProgress);
 }
 
 export async function compileTypstPdfBytes(
   opts: PdfBuildOptions,
-  basePath = '/'
+  basePath = '/',
+  onProgress?: (update: PdfProgressUpdate) => void
 ): Promise<Uint8Array> {
-  const $typst = await ensureTypstInitialized(basePath);
-  await prepareWatermarkShadow($typst, opts);
   const mainContent = buildTypstSource(opts);
-  const bytes = await $typst.pdf({ mainContent });
-  if (!bytes) throw new Error('Typst failed to generate PDF bytes.');
-  return bytes;
+  const watermarkSvg = resolveWatermarkSvgForOptions(opts);
+  return compileWithProgress(mainContent, watermarkSvg, basePath, onProgress);
 }

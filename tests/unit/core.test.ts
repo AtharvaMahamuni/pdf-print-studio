@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { PRAYERS } from '../../src/data/prayers';
-import { buildTypstSource, docToPdfRenderDoc } from '../../src/lib/typst-pdf';
+import { buildTypstSource, docToPdfRenderDoc, serializePdfOptionsCacheKey } from '../../src/lib/typst-pdf';
 
 describe('BhajanPDF content & Satsang TOC integrity', () => {
   it('all Bhajans and Abhangs use SEO -pdf slugs, 4-language verses, and Sant composer metadata', () => {
@@ -28,5 +28,31 @@ describe('BhajanPDF content & Satsang TOC integrity', () => {
     expect(typ).toContain('#outline(');
     expect(typ).toContain('Puja Booklet Contents');
     expect(typ).toContain('#link("https://bhajanpdf.in/")');
+  });
+
+  it('keeps footer homepage link and prayer colophon distinct and includes composer in English', () => {
+    const first = docToPdfRenderDoc(PRAYERS[0]);
+    const pageUrl = `https://bhajanpdf.in/${first.slug}`;
+    const enSource = buildTypstSource({
+      docs: [first],
+      primaryLang: 'en',
+      layout: 'single',
+      theme: 'temple-manuscript',
+      siteBrand: 'BhajanPDF.in',
+      siteUrl: pageUrl,
+    });
+
+    expect(enSource).toContain('#link("https://bhajanpdf.in/")');
+    expect(enSource).toContain(`#link("${pageUrl}")`);
+    expect(enSource.match(/#link\(/g)?.length).toBe(2);
+    expect(enSource).toContain('Tradition / Composer:');
+    expect(serializePdfOptionsCacheKey({
+      docs: [first],
+      primaryLang: 'mr',
+      layout: 'single',
+      theme: 'temple-manuscript',
+      fontSizePt: 11,
+      siteUrl: pageUrl,
+    })).toContain(first.slug);
   });
 });

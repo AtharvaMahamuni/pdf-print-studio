@@ -50,24 +50,27 @@ export function getWatermarkSvg(theme: WatermarkTheme): string {
   const stroke = '#e0cab0';
 
   if (theme === 'ganesh-face') {
-    // Minimal continuous-line Ganpati half-face (crown, serene eye, ear & curving trunk) + hibiscus curve
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none" stroke="${stroke}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <!-- Subtle Crown / Mukut -->
-      <path d="M126 36 C138 22 152 24 158 40 C170 40 176 52 170 64" />
-      <path d="M114 66 C130 56 154 56 172 68" />
-      <!-- Forehead & Tilak -->
-      <path d="M128 82 Q138 78 148 82" />
-      <circle cx="138" cy="90" r="2.5" fill="${stroke}" />
-      <!-- Serene half eye -->
-      <path d="M118 106 Q134 99 150 107" />
-      <!-- Large graceful ear -->
-      <path d="M168 80 C206 78 218 118 202 152 C192 172 170 172 156 160" />
-      <!-- Sweeping trunk & single tusk -->
-      <path d="M116 116 C110 148 116 184 142 198 C162 208 182 196 176 178 C172 168 158 172 162 182" />
-      <path d="M108 150 Q94 156 84 148" />
-      <!-- Minimal Jasvand (Hibiscus) accent petals -->
-      <path d="M46 196 C46 176 62 166 74 176 C84 166 100 176 94 196" stroke-width="1.5" />
-      <line x1="74" y1="176" x2="74" y2="152" stroke-width="1.5" />
+    // Minimal continuous-line Ganpati profile (mukut, serene eye, tilak U, flowing ear, Vakratunda trunk & Ekadanta tusk)
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none" stroke="${stroke}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Graceful 3-tier Mukut & Kalash -->
+      <circle cx="132" cy="34" r="2.4" fill="${stroke}" />
+      <path d="M116 64 C118 52 124 43 132 39 C140 43 146 52 148 64" stroke-width="1.6" />
+      <path d="M104 75 Q132 64 160 76" stroke-width="1.9" />
+      <path d="M110 68 Q132 59 154 68" stroke-width="1.3" />
+      <!-- Auspicious U-Tilak & Bindu + Serene Meditative Eye -->
+      <path d="M119 80 C119 88 128 88 128 80" stroke-width="1.4" />
+      <circle cx="123.5" cy="83.5" r="1.4" fill="${stroke}" />
+      <path d="M106 103 Q120 96 134 103" stroke-width="1.9" />
+      <!-- Flowing Ganesha Ear -->
+      <path d="M156 80 C188 77 207 102 203 132 C199 156 177 166 156 154" stroke-width="1.9" />
+      <path d="M164 102 C180 102 189 116 185 133" stroke-width="1.2" />
+      <!-- Continuous Forehead & Curving Vakratunda Trunk -->
+      <path d="M104 76 C97 93 97 115 93 139 C89 168 104 192 133 195 C155 197 169 183 163 168 C158 158 145 162 150 174" stroke-width="2.2" />
+      <!-- Single Curved Ekadanta Tusk -->
+      <path d="M93 139 C78 146 66 142 62 131 C70 136 83 135 93 129" stroke-width="1.8" />
+      <!-- Minimal Lotus Asana Petal Base -->
+      <path d="M68 207 Q132 215 196 207" stroke-width="1.4" />
+      <path d="M114 208 C122 197 136 197 144 208" stroke-width="1.4" />
     </svg>`;
   }
 
