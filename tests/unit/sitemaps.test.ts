@@ -28,6 +28,15 @@ describe('Hierarchical scalable sitemaps', () => {
     expect(urlsetXml).toContain('hreflang="hi-Latn"');
     expect(urlsetXml).toContain('hreflang="x-default"');
     expect(urlsetXml).not.toContain('/404');
+
+    for (const shard of shards) {
+      for (const entry of shard.entries) {
+        expect(entry.loc.endsWith('/')).toBe(true);
+        for (const alt of entry.alternates) {
+          expect(alt.href.endsWith('/')).toBe(true);
+        }
+      }
+    }
   });
 
   it('automatically shards collections when content scales past chunk size', () => {

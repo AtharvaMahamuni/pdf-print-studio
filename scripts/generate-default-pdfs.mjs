@@ -87,7 +87,7 @@ for (const doc of mod.PRAYERS) {
   const renderDoc = mod.docToPdfRenderDoc(doc);
   for (const lang of langs) {
     const locPrefix = lang === 'mr' ? '/mr' : lang === 'hinglish' ? '/hinglish' : '';
-    const pageUrl = `${origin}${basePrefix}${locPrefix}/${doc.slug}`;
+    const pageUrl = `${origin}${basePrefix}${locPrefix}/${doc.slug}/`;
     const res = await emitPair(`${doc.slug}-${lang}`, {
       docs: [renderDoc],
       primaryLang: lang,
@@ -113,7 +113,7 @@ const defaultBookletDocs = bookletSpec.indices
 if (defaultBookletDocs.length > 0) {
   for (const lang of langs) {
     const locPrefix = lang === 'hi' || lang === 'mr' || lang === 'hinglish' ? `/${lang}` : '';
-    const pageUrl = `${origin}${basePrefix}${locPrefix}/booklet-builder`;
+    const pageUrl = `${origin}${basePrefix}${locPrefix}/booklet-builder/`;
     const res = await emitPair(`default-booklet-${lang}`, {
       docs: defaultBookletDocs,
       primaryLang: lang,

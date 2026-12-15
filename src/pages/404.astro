@@ -77,7 +77,8 @@ const legacyPrefixes = ['/pdf-print-studio', '/pdf-generator', '/pdf-booklet-mak
             return;
           }
           if (p.startsWith(prefix + '/')) {
-            const stripped = p.slice(prefix.length) || '/';
+            const rawStripped = p.slice(prefix.length) || '/';
+            const stripped = rawStripped === '/' || rawStripped.endsWith('/') ? rawStripped : rawStripped + '/';
             window.location.replace(stripped + window.location.search + window.location.hash);
             return;
           }
@@ -91,7 +92,9 @@ const legacyPrefixes = ['/pdf-print-studio', '/pdf-generator', '/pdf-booklet-mak
           return;
         }
         if (p.startsWith('/en/')) {
-          window.location.replace(p.slice(3) + window.location.search + window.location.hash);
+          const rest = p.slice(3) || '/';
+          const dest = rest === '/' || rest.endsWith('/') ? rest : rest + '/';
+          window.location.replace(dest + window.location.search + window.location.hash);
           return;
         }
 
@@ -100,7 +103,8 @@ const legacyPrefixes = ['/pdf-print-studio', '/pdf-generator', '/pdf-booklet-mak
         const tail = localeMatch ? localeMatch[2] : p;
 
         if (clientRedirects[tail]) {
-          const dest = clientRedirects[tail] === '/' ? (localePrefix || '/') : localePrefix + clientRedirects[tail];
+          const rawDest = clientRedirects[tail] === '/' ? (localePrefix || '/') : localePrefix + clientRedirects[tail];
+          const dest = rawDest === '/' || rawDest.endsWith('/') ? rawDest : rawDest + '/';
           if (dest !== window.location.pathname) {
             window.location.replace(dest + window.location.search + window.location.hash);
             return;

@@ -20,6 +20,7 @@ function walk(dir) {
 }
 
 const htmlFiles = walk(dist).filter((f) => f.endsWith('.html'));
+const internalLinks = [];
 for (const file of htmlFiles) {
   const rel = path.relative(dist, file);
   const html = readFileSync(file, 'utf8');
@@ -29,7 +30,7 @@ for (const file of htmlFiles) {
     const cleanRoute =
       rel === 'index.html'
         ? '/'
-        : `/${rel.replace(/\/index\.html$/, '').replace(/\.html$/, '')}`;
+        : `/${rel.replace(/\/index\.html$/, '').replace(/\.html$/, '')}/`;
     indexablePaths.add(cleanRoute);
   }
 
@@ -53,16 +54,47 @@ for (const file of htmlFiles) {
   }
 
   if (!canonicalMatch) failures.push(`${rel}: missing canonical link`);
+  else {
+    const canPath = new URL(canonicalMatch[1]).pathname;
+    if (!canPath.endsWith('/')) {
+      failures.push(`${rel}: canonical URL must end with trailing slash (${canonicalMatch[1]})`);
+    }
+  }
   if (h1Count !== 1) failures.push(`${rel}: expected exactly 1 <h1>, found ${h1Count}`);
 
   for (const m of html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)) {
     let p = new URL(m[2]).pathname;
+    if (!p.endsWith('/')) {
+      failures.push(`${rel}: hreflang=${m[1]} URL must end with trailing slash (${m[2]})`);
+    }
     if (basePrefix && p.startsWith(basePrefix)) p = p.slice(basePrefix.length);
     const clean = p.replace(/^\/|\/$/g, '');
     const targetFile = clean ? path.join(dist, clean, 'index.html') : path.join(dist, 'index.html');
     if (!existsSync(targetFile)) {
       failures.push(`${rel}: broken hreflang=${m[1]} target ${m[2]}`);
     }
+  }
+
+  if (!isNoIndex) {
+    const bodyHtml = html.replace(/<script[\s\S]*?<\/script>/gi, '');
+    for (const a of bodyHtml.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)) {
+      const href = a[1];
+      if (!href.startsWith('/') || href.startsWith('//')) continue;
+      const pathname = href.split('#')[0].split('?')[0];
+      if (pathname === '/' || /\.[a-z0-9]+$/i.test(pathname)) continue;
+      if (!pathname.endsWith('/')) {
+        failures.push(`${rel}: internal link missing trailing slash (${href})`);
+        continue;
+      }
+      const noBase = basePrefix && pathname.startsWith(basePrefix) ? pathname.slice(basePrefix.length) || '/' : pathname;
+      internalLinks.push({ rel, href, noBase });
+    }
+  }
+}
+
+for (const link of internalLinks) {
+  if (!indexablePaths.has(link.noBase)) {
+    failures.push(`${link.rel}: internal link points to non-indexable or missing route (${link.href})`);
   }
 }
 

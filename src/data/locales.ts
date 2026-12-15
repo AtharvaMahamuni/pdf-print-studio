@@ -35,10 +35,10 @@ export function localePrefix(locale: SiteLocale): string {
 }
 
 export function localizedPath(locale: SiteLocale, routePath: string): string {
-  const clean = routePath === '/' ? '' : routePath.startsWith('/') ? routePath : `/${routePath}`;
+  const clean = routePath === '/' ? '' : `/${routePath.replace(/^\/+|\/+$/g, '')}`;
   const prefix = localePrefix(locale);
   if (!prefix && !clean) return '/';
-  return `${prefix}${clean}`;
+  return `${prefix}${clean}/`;
 }
 
 export const SITE_UI = {

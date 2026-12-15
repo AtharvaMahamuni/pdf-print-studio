@@ -8,7 +8,7 @@ import { resolveSitePrefix } from './url';
 import type { SiteLocale } from '../types/devotional';
 
 export const DEFAULT_SITEMAP_CHUNK_SIZE = 10000;
-export const DEFAULT_CONTENT_LASTMOD = '2026-12-07';
+export const DEFAULT_CONTENT_LASTMOD = '2026-12-16';
 
 export interface SitemapAlternate {
   hreflang: string;
