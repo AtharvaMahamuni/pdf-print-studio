@@ -3,7 +3,7 @@ import { DEITIES } from '../data/deities';
 import { FESTIVALS } from '../data/festivals';
 import { GUIDES } from '../data/guides';
 import { SITE_CONFIG } from '../data/site';
-import { SITE_LOCALES, localizedPath } from '../data/locales';
+import { INDEXABLE_LOCALES, localizedPath } from '../data/locales';
 import { resolveSitePrefix } from './url';
 import { getSitemapShards } from './sitemaps';
 
@@ -88,7 +88,7 @@ export function buildLlmsTxt(site: URL | undefined): Response {
   const guideLines = GUIDES.map(
     (g) => `- [${g.titles.en}](${prefix}${localizedPath('en', `/guides/${g.slug}`)}) (${g.readingMinutes} min guide)`
   );
-  const localeLines = SITE_LOCALES.map(
+  const localeLines = INDEXABLE_LOCALES.map(
     (loc) => `- ${loc}: ${prefix}${localizedPath(loc, '/')}`
   );
 
@@ -131,7 +131,6 @@ export function buildLlmsFullTxt(site: URL | undefined): Response {
       `- URL: ${prefix}${localizedPath('en', `/${p.slug}`)}`,
       `- Hindi URL: ${prefix}${localizedPath('hi', `/${p.slug}`)}`,
       `- Marathi URL: ${prefix}${localizedPath('mr', `/${p.slug}`)}`,
-      `- Hinglish URL: ${prefix}${localizedPath('hinglish', `/${p.slug}`)}`,
       p.composer ? `- Attribution: ${p.composer}` : '',
       p.ritualContext.sourceNote ? `- Textual Source: ${p.ritualContext.sourceNote}` : '',
       `- Recitation Guidance: ${p.ritualContext.whenToRecite}`,
@@ -249,7 +248,7 @@ export function buildAiJson(site: URL | undefined): Response {
     url: `${prefix}/`,
     canonicalOrigin: SITE_CONFIG.canonicalOrigin,
     description: SITE_CONFIG.description,
-    languages: ['en', 'hi', 'mr', 'hi-Latn'],
+    languages: ['en', 'hi', 'mr'],
     privacy: 'client-side-pdf-with-gtm-analytics',
     analytics: 'GTM-M268DTZK',
     contentSignal: {

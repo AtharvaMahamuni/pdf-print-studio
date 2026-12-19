@@ -69,16 +69,21 @@ export interface DevotionalDocument {
   segments: TextSegment[];
   ritualContext: {
     whenToRecite: string;
+    whenToReciteByLocale?: Partial<Record<SiteLocale, string>>;
     avartanRuleNote?: string;
+    avartanRuleNoteByLocale?: Partial<Record<SiteLocale, string>>;
     traditionalSequenceNextSlug?: string;
     pujaKitPairings?: Array<{
       domain: DomainKey;
       slug: string;
       label: string;
+      labelByLocale?: Partial<Record<SiteLocale, string>>;
       url: string;
     }>;
     scienceAndMindfulnessNote: string;
+    scienceAndMindfulnessNoteByLocale?: Partial<Record<SiteLocale, string>>;
     sourceNote?: string;
+    sourceNoteByLocale?: Partial<Record<SiteLocale, string>>;
   };
   qa?: QaItem[];
   qaByLocale?: Partial<Record<SiteLocale, QaItem[]>>;
@@ -109,13 +114,17 @@ export interface GuideArticle {
   seoTitles: Record<SiteLocale, string>;
   seoDescriptions: Record<SiteLocale, string>;
   answerSummary: string;
+  answerSummaryByLocale?: Partial<Record<SiteLocale, string>>;
   readingMinutes: number;
   publishedAt: string;
   updatedAt: string;
   relatedPrayerSlugs: string[];
   sourceNote: string;
+  sourceNoteByLocale?: Partial<Record<SiteLocale, string>>;
   table?: ComparisonTable;
+  tableByLocale?: Partial<Record<SiteLocale, ComparisonTable>>;
   sections: GuideSection[];
+  sectionsByLocale?: Partial<Record<SiteLocale, GuideSection[]>>;
   qa: QaItem[];
   qaByLocale?: Partial<Record<SiteLocale, QaItem[]>>;
 }
@@ -129,8 +138,11 @@ export interface DeityMeta {
     hinglish?: string;
   };
   summary: string;
+  summaryByLocale?: Partial<Record<SiteLocale, string>>;
   recommendedDay: string;
+  recommendedDayByLocale?: Partial<Record<SiteLocale, string>>;
   guideNote?: string;
+  guideNoteByLocale?: Partial<Record<SiteLocale, string>>;
   qa?: QaItem[];
   qaByLocale?: Partial<Record<SiteLocale, QaItem[]>>;
 }
@@ -144,9 +156,12 @@ export interface FestivalMeta {
     hinglish?: string;
   };
   summary: string;
+  summaryByLocale?: Partial<Record<SiteLocale, string>>;
   recommendedSlugs: string[];
   guideNote?: string;
+  guideNoteByLocale?: Partial<Record<SiteLocale, string>>;
   quickTable?: ComparisonTable;
+  quickTableByLocale?: Partial<Record<SiteLocale, ComparisonTable>>;
   qa?: QaItem[];
   qaByLocale?: Partial<Record<SiteLocale, QaItem[]>>;
 }

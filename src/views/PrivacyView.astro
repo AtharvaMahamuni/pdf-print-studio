@@ -34,7 +34,85 @@ const metaByLocale: Record<SiteLocale, { title: string; desc: string; h1: string
     lead: `${SITE_CONFIG.brandName} ek ad-free static site hai. Aapke PDFs aur reading preferences browser mein hi rehte hain, aur aggregate traffic measure karne ke liye Google Tag Manager (GTM-M268DTZK) use hota hai.`,
   },
 };
+const bulletsByLocale: Record<
+  SiteLocale,
+  Array<{ label: string; text: string }>
+> = {
+  en: [
+    {
+      label: 'Client-Side PDF Generation:',
+      text: 'Custom event headers, language choices, and PDF files are compiled strictly inside your browser.',
+    },
+    {
+      label: 'Local Preferences:',
+      text: 'Language tab, Sandhya mode, font scale, and songbook order are saved only in browser localStorage.',
+    },
+    {
+      label: 'Traffic Measurement:',
+      text: 'Aggregate usage measurement via Google Tag Manager (GTM-M268DTZK) with zero ad networks.',
+    },
+    {
+      label: 'Static Hosting:',
+      text: 'Served as static HTML/assets via Cloudflare Pages and R2 with HTTPS and strict security headers.',
+    },
+  ],
+  hi: [
+    {
+      label: 'ब्राउज़र में PDF निर्माण:',
+      text: 'परिवार या मंडळ का नाम, भाषा चयन और सभी भजन-अभंग PDF फाइलें पूरी तरह आपके ब्राउज़र में ही तैयार होती हैं।',
+    },
+    {
+      label: 'स्थानीय प्राथमिकताएँ:',
+      text: 'पठन भाषा, रात्रि मोड, अक्षर आकार और भजन क्रम केवल आपके ब्राउज़र के localStorage में रहता है।',
+    },
+    {
+      label: 'ट्रैफ़िक मापन:',
+      text: 'विज्ञापन नेटवर्क से मुक्त कुल उपयोग मापन के लिए Google Tag Manager (GTM-M268DTZK) का उपयोग होता है।',
+    },
+    {
+      label: 'स्टैटिक होस्टिंग:',
+      text: 'यह वेबसाइट Cloudflare Pages और R2 पर सुरक्षित HTTPS व स्टैटिक HTML के रूप में होस्ट की गई है।',
+    },
+  ],
+  mr: [
+    {
+      label: 'ब्राउझरमध्ये PDF निर्मिती:',
+      text: 'भजन मंडळाचे नाव, भाषा निवड आणि सर्व A4 PDF फाइल्स थेट तुमच्या ब्राउझरमध्येच तयार होतात.',
+    },
+    {
+      label: 'स्थानिक सेटिंग्ज:',
+      text: 'भाषा पर्याय, रात्र वाचन मोड, अक्षर आकार आणि पुस्तिका क्रम केवळ तुमच्या ब्राउझरच्या localStorage मध्ये जतन केला जातो.',
+    },
+    {
+      label: 'ट्रॅफिक मोजमाप:',
+      text: 'कोणत्याही जाहिरात नेटवर्कशिवाय केवळ एकूण वापर मोजण्यासाठी Google Tag Manager (GTM-M268DTZK) वापरले जाते.',
+    },
+    {
+      label: 'स्टॅटिक होस्टिंग:',
+      text: 'ही वेबसाइट Cloudflare Pages व R2 वर सुरक्षित HTTPS आणि स्टॅटिक HTML स्वरूपात दिली जाते.',
+    },
+  ],
+  hinglish: [
+    {
+      label: 'Client-Side PDF Generation:',
+      text: 'Custom event headers, language choices aur saare songbook PDFs seedhe aapke browser mein hi compile hote hain.',
+    },
+    {
+      label: 'Local Preferences:',
+      text: 'Language tab, Sandhya mode, font scale aur songbook order sirf browser localStorage mein save rehte hain.',
+    },
+    {
+      label: 'Traffic Measurement:',
+      text: 'Zero ad networks ke saath aggregate traffic Google Tag Manager (GTM-M268DTZK) se measure hota hai.',
+    },
+    {
+      label: 'Static Hosting:',
+      text: 'Static HTML aur assets Cloudflare Pages aur R2 ke zariye serve kiye jaate hain.',
+    },
+  ],
+};
 const m = metaByLocale[locale];
+const bullets = bulletsByLocale[locale];
 ---
 
 <BaseLayout title={m.title} description={m.desc} baseRoutePath="/privacy" locale={locale}>
@@ -46,10 +124,9 @@ const m = metaByLocale[locale];
       {m.lead}
     </p>
     <ul style="color: var(--color-body); line-height: 1.7;">
-      <li><strong>Client-Side PDF Generation:</strong> Custom event headers, language choices, and PDF files are compiled strictly inside your browser.</li>
-      <li><strong>Local Preferences:</strong> Language tab, Sandhya mode, font scale, and songbook order are saved only in browser <code>localStorage</code>.</li>
-      <li><strong>Traffic Measurement:</strong> Aggregate usage measurement via Google Tag Manager (<code>GTM-M268DTZK</code>) with zero ad networks.</li>
-      <li><strong>Static Hosting:</strong> Served as static HTML/assets via GitHub Pages.</li>
+      {bullets.map((b) => (
+        <li><strong>{b.label}</strong> {b.text}</li>
+      ))}
     </ul>
   </article>
 </BaseLayout>

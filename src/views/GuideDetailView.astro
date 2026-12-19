@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { getPrayerBySlug } from '../data/prayers';
 import { GUIDES } from '../data/guides';
 import { SITE_CONFIG } from '../data/site';
-import { LOCALE_HTML_LANG, SITE_UI, localizedPath } from '../data/locales';
+import { LOCALE_HTML_LANG, SHARED_UI_LABELS, SITE_UI, localizedPath } from '../data/locales';
 import type { GuideArticle, SiteLocale } from '../types/devotional';
 import { resolveCanonicalUrl, withBase } from '../lib/url';
 import { faqHeadingForLocale, resolveQa } from '../lib/seo';
@@ -15,6 +15,11 @@ interface Props {
 
 const { guide, locale } = Astro.props;
 const ui = SITE_UI[locale];
+const sharedUi = SHARED_UI_LABELS[locale];
+const answerSummary = guide.answerSummaryByLocale?.[locale] || guide.answerSummary;
+const sourceNote = guide.sourceNoteByLocale?.[locale] || guide.sourceNote;
+const guideTable = guide.tableByLocale?.[locale] || guide.table;
+const guideSections = guide.sectionsByLocale?.[locale] || guide.sections;
 const baseRoutePath = `/guides/${guide.slug}`;
 const homeUrl = resolveCanonicalUrl(Astro.site, SITE_CONFIG.canonicalOrigin, localizedPath(locale, '/'));
 const guidesUrl = resolveCanonicalUrl(Astro.site, SITE_CONFIG.canonicalOrigin, localizedPath(locale, '/guides'));
@@ -43,7 +48,7 @@ const jsonLd = [
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: SITE_CONFIG.brandName, item: homeUrl },
-      { '@type': 'ListItem', position: 2, name: 'Guides', item: guidesUrl },
+      { '@type': 'ListItem', position: 2, name: sharedUi.allGuidesBtn, item: guidesUrl },
       { '@type': 'ListItem', position: 3, name: guide.titles[locale], item: canonicalUrl },
     ],
   },
@@ -53,7 +58,7 @@ const jsonLd = [
 <BaseLayout title={guide.seoTitles[locale]} description={guide.seoDescriptions[locale]} baseRoutePath={baseRoutePath} locale={locale} jsonLd={jsonLd}>
   <article class="reader-container">
     <nav class="back-bar no-print" aria-label="Breadcrumb">
-      <a href={withBase(localizedPath(locale, '/guides'))} class="back-pill">← All Guides</a>
+      <a href={withBase(localizedPath(locale, '/guides'))} class="back-pill">← {sharedUi.allGuidesBtn}</a>
       <a href={withBase(localizedPath(locale, '/'))} class="back-pill">{ui.navMain}</a>
     </nav>
 
@@ -62,25 +67,25 @@ const jsonLd = [
         {guide.titles[locale]}
       </h1>
       <p style="margin: 0; font-size: 0.875rem; color: var(--color-muted);">
-        {guide.readingMinutes} min read · {SITE_CONFIG.authorName} · Updated {guide.updatedAt}
+        {guide.readingMinutes} {sharedUi.minutesUnit} · {SITE_CONFIG.authorName} · {sharedUi.updatedLabel} {guide.updatedAt}
       </p>
     </header>
 
     <div class="answer-callout">
-      <strong>Quick Answer:</strong> {guide.answerSummary}
+      <strong>{sharedUi.quickAnswerLabel}</strong> {answerSummary}
     </div>
 
-    {guide.table && (
+    {guideTable && (
       <div class="table-scroll">
         <table class="devotional-table">
-          {guide.table.caption && <caption>{guide.table.caption}</caption>}
+          {guideTable.caption && <caption>{guideTable.caption}</caption>}
           <thead>
             <tr>
-              {guide.table.headers.map((h) => <th>{h}</th>)}
+              {guideTable.headers.map((h) => <th>{h}</th>)}
             </tr>
           </thead>
           <tbody>
-            {guide.table.rows.map((row) => (
+            {guideTable.rows.map((row) => (
               <tr>
                 {row.map((cell) => <td>{cell}</td>)}
               </tr>
@@ -90,7 +95,7 @@ const jsonLd = [
       </div>
     )}
 
-    {guide.sections.map((sec) => (
+    {guideSections.map((sec) => (
       <section style="margin-top: 24px;">
         <h2 style="margin: 0 0 10px; font-weight: 500; font-size: 1.3rem;">{sec.heading}</h2>
         {sec.paragraphs.map((para) => (
@@ -113,13 +118,17 @@ const jsonLd = [
 
     {relatedPrayers.length > 0 && (
       <section class="no-print" style="margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--color-hairline);">
-        <h2 style="margin: 0 0 10px; font-weight: 400; font-size: 1.25rem;">Read Full Text &amp; Download Songbook PDF</h2>
+        <h2 style="margin: 0 0 10px; font-weight: 400; font-size: 1.25rem;">{sharedUi.readTextAndPdfHeading}</h2>
         <div class="pothi-list" style="max-width: none;">
           {relatedPrayers.map((p) => (
             <a href={withBase(localizedPath(locale, `/${p.slug}`))} class="pothi-row">
               <div>
-                <div class="deva-title" lang={p.originLanguage === 'mr' ? 'mr' : 'hi'} style="font-size: 1.2rem;">{p.titles.mr}</div>
-                <div style="font-size: 0.875rem; color: var(--color-muted);">{p.titles.en} · {p.recitationMinutes} min</div>
+                <div class="deva-title" lang={p.originLanguage === 'mr' ? 'mr' : 'hi'} style="font-size: 1.2rem;">{locale === 'mr' ? p.titles.mr : p.titles.hi}</div>
+                <div style="font-size: 0.875rem; color: var(--color-muted);">
+                  {locale === 'hi' || locale === 'mr'
+                    ? `${p.recitationMinutes} ${sharedUi.minutesUnit}`
+                    : `${p.titles.en} · ${p.recitationMinutes} ${sharedUi.minutesUnit}`}
+                </div>
               </div>
               <span class="pothi-row-action">{ui.readAndPdfCta} →</span>
             </a>
@@ -141,12 +150,12 @@ const jsonLd = [
     )}
 
     <p style="margin-top: 20px; font-size: 0.875rem; color: var(--color-muted);">
-      <strong>Source:</strong> {guide.sourceNote} · <a href={withBase('/about')}>Editorial Standards</a>
+      <strong>{sharedUi.sourceLabel}</strong> {sourceNote} · <a href={withBase(localizedPath(locale, '/about'))}>{sharedUi.editorialLabel}</a>
     </p>
 
     {otherGuides.length > 0 && (
       <div class="no-print" style="margin-top: 18px;">
-        <h3 style="margin: 0 0 8px; font-weight: 600; font-size: 0.9375rem; color: var(--color-muted);">More Guides</h3>
+        <h3 style="margin: 0 0 8px; font-weight: 600; font-size: 0.9375rem; color: var(--color-muted);">{sharedUi.moreGuidesHeading}</h3>
         <div style="display: flex; flex-wrap: wrap; gap: 8px;">
           {otherGuides.map((g) => (
             <a href={withBase(localizedPath(locale, `/guides/${g.slug}`))} class="topic-pill">{g.titles[locale]}</a>

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { SHARED_UI_LABELS } from '../data/locales';
 import { SITE_CONFIG } from '../data/site';
 import type { SiteLocale } from '../types/devotional';
 
@@ -43,6 +44,7 @@ const metaByLocale: Record<SiteLocale, { title: string; desc: string; h1: string
   },
 };
 const m = metaByLocale[locale];
+const sharedUi = SHARED_UI_LABELS[locale];
 ---
 
 <BaseLayout title={m.title} description={m.desc} baseRoutePath="/about" locale={locale}>
@@ -60,7 +62,7 @@ const m = metaByLocale[locale];
       </p>
     </div>
     <p style="margin-top: 16px; font-size: 0.875rem; color: var(--color-muted);">
-      Maintained by {SITE_CONFIG.authorName} ({SITE_CONFIG.authorHandle}).
+      {sharedUi.maintainedByLabel} {SITE_CONFIG.authorName} ({SITE_CONFIG.authorHandle}).
     </p>
   </article>
 </BaseLayout>

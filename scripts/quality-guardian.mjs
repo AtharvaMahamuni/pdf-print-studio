@@ -94,8 +94,17 @@ for (const file of htmlFiles) {
 
 for (const link of internalLinks) {
   if (!indexablePaths.has(link.noBase)) {
+    const cleanTarget = link.noBase.replace(/^\/|\/$/g, '');
+    const htmlExists = existsSync(cleanTarget ? path.join(dist, cleanTarget, 'index.html') : path.join(dist, 'index.html'));
+    if (link.noBase.startsWith('/hinglish/') || link.noBase === '/hinglish') {
+      if (!htmlExists) failures.push(`${link.rel}: missing hinglish target ${link.href}`);
+      continue;
+    }
     failures.push(`${link.rel}: internal link points to non-indexable or missing route (${link.href})`);
   }
+}
+if (!existsSync(path.join(dist, '_redirects'))) {
+  failures.push('dist/_redirects: missing Cloudflare Pages HTTP 301 rules file');
 }
 
 const rootSitemapFile = path.join(dist, 'sitemap.xml');

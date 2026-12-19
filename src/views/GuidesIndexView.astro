@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { GUIDES } from '../data/guides';
 import { SITE_CONFIG } from '../data/site';
-import { SITE_UI, localizedPath } from '../data/locales';
+import { SHARED_UI_LABELS, SITE_UI, localizedPath } from '../data/locales';
 import type { SiteLocale } from '../types/devotional';
 import { resolveCanonicalUrl, withBase } from '../lib/url';
 
@@ -12,6 +12,7 @@ interface Props {
 
 const { locale } = Astro.props;
 const ui = SITE_UI[locale];
+const sharedUi = SHARED_UI_LABELS[locale];
 const baseRoutePath = '/guides';
 const homeUrl = resolveCanonicalUrl(Astro.site, SITE_CONFIG.canonicalOrigin, localizedPath(locale, '/'));
 const canonicalUrl = resolveCanonicalUrl(Astro.site, SITE_CONFIG.canonicalOrigin, localizedPath(locale, baseRoutePath));
@@ -93,10 +94,10 @@ const jsonLd = [
                 {g.titles[locale]}
               </div>
               <div style="font-size: 0.875rem; color: var(--color-muted); margin-top: 3px;">
-                {g.readingMinutes} min guide · Updated {g.updatedAt}
+                {g.readingMinutes} {sharedUi.minutesUnit} · {sharedUi.updatedLabel} {g.updatedAt}
               </div>
             </div>
-            <span class="pothi-row-action">Read →</span>
+            <span class="pothi-row-action">{sharedUi.readBtn} →</span>
           </a>
         ))
       }

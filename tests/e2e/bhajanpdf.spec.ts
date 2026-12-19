@@ -2,10 +2,12 @@ import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
 test.describe('BhajanPDF.in Multilingual, Satsang Songbook & Mobile E2E', () => {
-  test('homepage, /hinglish/haripath-abhang-pdf, and /mr/haripath-abhang-pdf pass axe-core & hreflang', async ({ page }) => {
+  test('homepage, /hinglish/haripath-abhang-pdf, and /mr/haripath-abhang-pdf pass axe-core & noindex policy', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('h1')).toBeVisible();
-    await expect(page.locator('link[rel="alternate"][hreflang="hi-Latn"]')).toBeAttached();
+    await expect(page.locator('link[rel="alternate"][hreflang="hi"]')).toBeAttached();
+    await expect(page.locator('link[rel="alternate"][hreflang="mr"]')).toBeAttached();
+    await expect(page.locator('link[rel="alternate"][hreflang="hi-Latn"]')).toHaveCount(0);
     const resHome = await new AxeBuilder({ page: page as never }).analyze();
     expect(resHome.violations).toEqual([]);
 
@@ -14,6 +16,8 @@ test.describe('BhajanPDF.in Multilingual, Satsang Songbook & Mobile E2E', () => 
     await expect(page.locator('#prayer-reader')).toHaveAttribute('data-active-lang', 'hinglish');
     await expect(page.locator('.mono-badge', { hasText: 'Sant Dnyaneshwar Maharaj' })).toBeVisible();
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /\/hinglish\/haripath-abhang-pdf\/$/);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, follow');
+    await expect(page.locator('link[rel="alternate"]')).toHaveCount(0);
 
     await page.goto('/mr/haripath-abhang-pdf/');
     await expect(page.locator('html')).toHaveAttribute('lang', 'mr');

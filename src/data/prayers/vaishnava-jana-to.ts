@@ -54,16 +54,32 @@ export const vaishnavaJanaTo: DevotionalDocument = {
   ],
   ritualContext: {
     whenToRecite: 'Sung in evening prayers, Ekadashi satsangs, and community peace gatherings.',
+    whenToReciteByLocale: {
+      hi: 'संध्या प्रार्थना, एकादशी सत्संग और सामूहिक शांति सभाओं में गाया जाता है।',
+      mr: 'सायंकाळच्या प्रार्थनेत, एकादशी सत्संग व सामूहिक भजनांत गायले जाते.',
+    },
     pujaKitPairings: [
       {
         domain: 'mantrapdf',
         slug: 'gayatri-mantra-pdf',
         label: 'Pair with Gayatri Mantra on MantraPDF',
+        labelByLocale: {
+          hi: 'गायत्री मंत्र (MantraPDF) जोड़ें',
+          mr: 'गायत्री मंत्र (MantraPDF) जोडा',
+        },
         url: 'https://mantrapdf.in/',
       },
     ],
     scienceAndMindfulnessNote: 'Reflective lyrics cultivate empathy, humility, and emotional balance.',
+    scienceAndMindfulnessNoteByLocale: {
+      hi: '"पीर पराई जाणे रे" जैसी पंक्तियाँ मन में करुणा, विनम्रता और भावनात्मक संतुलन विकसित करती हैं।',
+      mr: 'दुसऱ्याचे दुःख समजून घेण्याचा भाव मनात करुणा, नम्रता आणि समतोल वृत्ती वाढवतो.',
+    },
     sourceNote: 'Composed by 15th-century Gujarati poet-saint Narsinh Mehta.',
+    sourceNoteByLocale: {
+      hi: '१५वीं शताब्दी के संत कवि नरसिंह मेहता रचित।',
+      mr: '१५व्या शतकातील संत कवी नरसिंह मेहता रचित भजन.',
+    },
   },
   qa: [
     {

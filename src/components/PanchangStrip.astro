@@ -9,7 +9,7 @@ interface Props {
 }
 const { locale = 'en' } = Astro.props;
 const ui = SITE_UI[locale];
-const initialPanchang = resolveTodayPanchang(new Date());
+const initialPanchang = resolveTodayPanchang(new Date(), locale);
 ---
 
 <section class="today-pill" aria-label={ui.todayLabel}>

@@ -46,17 +46,33 @@ export const sundarTeDhyan: DevotionalDocument = {
   ],
   ritualContext: {
     whenToRecite: 'Sung at the opening of Pandharpur Vitthal bhajans, Ashadhi/Kartiki Ekadashi, and evening satsangs.',
+    whenToReciteByLocale: {
+      hi: 'पंढरपुर श्री विठ्ठल भजन, आषाढी-कार्तिकी एकादशी व संध्या सत्संग के प्रारंभ में गाया जाता है।',
+      mr: 'पंढरपूर विठ्ठल भजनाच्या सुरुवातीस, आषाढी व कार्तिकी एकादशी तसेच रोजच्या सत्संगात म्हटले जाते.',
+    },
     traditionalSequenceNextSlug: 'achyutam-keshavam-bhajan-pdf',
     pujaKitPairings: [
       {
         domain: 'aartipdf',
         slug: 'sukhkarta-dukhharta-ganpati-aarti-pdf',
         label: 'Pair with Sukhkarta Dukhharta on AartiPDF',
+        labelByLocale: {
+          hi: 'सुखकर्ता दुःखहर्ता (AartiPDF) जोड़ें',
+          mr: 'सुखकर्ता दुःखहर्ता (AartiPDF) जोडा',
+        },
         url: 'https://aartipdf.in/',
       },
     ],
     scienceAndMindfulnessNote: 'Visualizing a steady, calm posture ("ubhe vitevari") anchors meditative focus alongside devotional singing.',
+    scienceAndMindfulnessNoteByLocale: {
+      hi: 'ईंट पर समचरण खड़े श्री विठ्ठल के शांत रूप का ध्यान ("उभे विटेवरी") गायन के साथ मन को ध्यानस्थ बनाता है।',
+      mr: 'विटेवर समचरणी उभ्या असलेल्या पांडुरंगाच्या ध्यानमूर्तीचे स्मरण मनाला शांत व स्थिर करते.',
+    },
     sourceNote: 'Sant Tukaram Maharaj Gatha.',
+    sourceNoteByLocale: {
+      hi: 'संत तुकाराम महाराज अभंग गाथा।',
+      mr: 'संत तुकाराम महाराज गाथा.',
+    },
   },
   qa: [
     {

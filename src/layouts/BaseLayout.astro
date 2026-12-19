@@ -4,9 +4,11 @@ import '../styles/devanagari.css';
 import '../styles/global.css';
 import { SITE_CONFIG } from '../data/site';
 import {
+  INDEXABLE_LOCALES,
   LOCALE_HREFLANG,
   LOCALE_HTML_LANG,
-  SITE_LOCALES,
+  SHARED_UI_LABELS,
+  isIndexableLocale,
   localizedPath,
 } from '../data/locales';
 import type { SiteLocale } from '../types/devotional';
@@ -41,6 +43,8 @@ const canonicalHref = `${siteOrigin}${baseUrl}${canonicalRel}`;
 const faviconHref = `${baseUrl}/favicon.svg?v=2`;
 const schemas = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
 const htmlLang = LOCALE_HTML_LANG[locale];
+const sharedUi = SHARED_UI_LABELS[locale];
+const indexableLocale = isIndexableLocale(locale);
 const prodAnalyticsHost = new URL(SITE_CONFIG.canonicalOrigin).hostname;
 const analyticsDisabledBuild = import.meta.env.DEV || import.meta.env.PUBLIC_E2E === 'true';
 const gtmTagId = SITE_CONFIG.gtmTagId;
@@ -58,11 +62,12 @@ const gtmInitScript =
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    {noIndex && <meta name="robots" content="noindex, nofollow" />}
+    {noIndex ? <meta name="robots" content="noindex, nofollow" /> : !indexableLocale ? <meta name="robots" content="noindex, follow" /> : null}
     {!noAlternates && <link rel="canonical" href={canonicalHref} />}
     {
       !noAlternates &&
-        SITE_LOCALES.map((loc) => (
+        indexableLocale &&
+        INDEXABLE_LOCALES.map((loc) => (
           <link
             rel="alternate"
             hreflang={LOCALE_HREFLANG[loc]}
@@ -71,13 +76,14 @@ const gtmInitScript =
         ))
     }
     {
-      !noAlternates && (
-        <link
-          rel="alternate"
-          hreflang="x-default"
-          href={`${siteOrigin}${baseUrl}${localizedPath('en', baseRoutePath)}`}
-        />
-      )
+      !noAlternates &&
+        indexableLocale && (
+          <link
+            rel="alternate"
+            hreflang="x-default"
+            href={`${siteOrigin}${baseUrl}${localizedPath('en', baseRoutePath)}`}
+          />
+        )
     }
     <link rel="icon" type="image/svg+xml" href={faviconHref} />
     {
@@ -115,13 +121,13 @@ const gtmInitScript =
       <slot />
     </main>
     <footer class="container no-print" style="border-top: 1px solid var(--color-hairline); padding-top: 20px; padding-bottom: 24px; font-size: 0.875rem; color: var(--color-muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;">
-      <span>{SITE_CONFIG.brandName} · Free, peaceful, ad-free sacred reading &amp; printable PDFs.</span>
+      <span>{SITE_CONFIG.brandName} · {sharedUi.footerTagline}</span>
       <span style="display: flex; gap: 16px; flex-wrap: wrap;">
-        <a href={`${baseUrl}${localizedPath(locale, '/')}`}>All Prayers</a>
-        <a href={`${baseUrl}${localizedPath(locale, '/booklet-builder')}`}>Make Booklet PDF</a>
-        <a href={`${baseUrl}${localizedPath(locale, '/guides')}`}>Guides</a>
-        <a href={`${baseUrl}${localizedPath(locale, '/about')}`}>About</a>
-        <a href={`${baseUrl}${localizedPath(locale, '/privacy')}`}>Privacy</a>
+        <a href={`${baseUrl}${localizedPath(locale, '/')}`}>{sharedUi.footerHome}</a>
+        <a href={`${baseUrl}${localizedPath(locale, '/booklet-builder')}`}>{sharedUi.footerBuilder}</a>
+        <a href={`${baseUrl}${localizedPath(locale, '/guides')}`}>{sharedUi.footerGuides}</a>
+        <a href={`${baseUrl}${localizedPath(locale, '/about')}`}>{sharedUi.footerAbout}</a>
+        <a href={`${baseUrl}${localizedPath(locale, '/privacy')}`}>{sharedUi.footerPrivacy}</a>
       </span>
     </footer>
     <script>

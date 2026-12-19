@@ -2,7 +2,7 @@
 import type { DevotionalDocument, SiteLocale } from '../types/devotional';
 import { PRAYERS, getPrayerBySlug } from '../data/prayers';
 import { getGuidesForPrayer } from '../data/guides';
-import { localizedPath } from '../data/locales';
+import { SHARED_UI_LABELS, localizedPath } from '../data/locales';
 import { withBase } from '../lib/url';
 import { EDITORIAL_UPDATED_DATE, faqHeadingForLocale, resolveQa } from '../lib/seo';
 
@@ -45,6 +45,13 @@ const relatedHeading =
     : locale === 'mr'
       ? 'संबंधित अभंग व भजन PDF'
       : 'Related Bhajans & Abhang PDFs';
+
+const sharedUi = SHARED_UI_LABELS[locale];
+const whenToReciteText = doc.ritualContext.whenToReciteByLocale?.[locale] || doc.ritualContext.whenToRecite;
+const avartanRuleText = doc.ritualContext.avartanRuleNoteByLocale?.[locale] || doc.ritualContext.avartanRuleNote;
+const mindfulnessText =
+  doc.ritualContext.scienceAndMindfulnessNoteByLocale?.[locale] || doc.ritualContext.scienceAndMindfulnessNote;
+const sourceNoteText = doc.ritualContext.sourceNoteByLocale?.[locale] || doc.ritualContext.sourceNote;
 ---
 
 <section class="reader-container" style="margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--color-hairline);">
@@ -52,26 +59,26 @@ const relatedHeading =
     {aboutHeading}
   </h2>
   <p style="margin: 0 0 14px; color: var(--color-body); font-size: 0.9375rem; line-height: 1.7;">
-    {doc.ritualContext.whenToRecite}
+    {whenToReciteText}
   </p>
 
   {
-    doc.ritualContext.avartanRuleNote && (
+    avartanRuleText && (
       <p style="margin: 0 0 12px; font-size: 0.9375rem; color: var(--color-body); line-height: 1.65;">
-        <strong>Avartan Rule:</strong> {doc.ritualContext.avartanRuleNote}
+        <strong>{sharedUi.avartanRuleLabel}</strong> {avartanRuleText}
       </p>
     )
   }
 
   <p style="margin: 0 0 12px; font-size: 0.9375rem; color: var(--color-body); line-height: 1.65;">
-    <strong>Practice &amp; Focus:</strong> {doc.ritualContext.scienceAndMindfulnessNote}
+    <strong>{sharedUi.practiceFocusLabel}</strong> {mindfulnessText}
   </p>
 
   {
-    doc.ritualContext.sourceNote && (
+    sourceNoteText && (
       <p style="margin: 0 0 14px; font-size: 0.875rem; color: var(--color-muted); line-height: 1.6;">
-        <strong>Textual Source:</strong> {doc.ritualContext.sourceNote} ·{' '}
-        <a href={withBase('/about')}>Editorial Standards</a> · Updated {EDITORIAL_UPDATED_DATE}
+        <strong>{sharedUi.sourceLabel}</strong> {sourceNoteText} ·{' '}
+        <a href={withBase(localizedPath(locale, '/about'))}>{sharedUi.editorialLabel}</a> · {sharedUi.updatedLabel} {EDITORIAL_UPDATED_DATE}
       </p>
     )
   }
@@ -100,7 +107,7 @@ const relatedHeading =
     relatedGuides.length > 0 && (
       <div class="no-print" style="margin-top: 20px;">
         <h3 style="margin: 0 0 10px; font-weight: 600; font-size: 0.9375rem; color: var(--color-muted);">
-          Step-by-Step Guides
+          {sharedUi.stepGuidesHeading}
         </h3>
         <div style="display: flex; flex-wrap: wrap; gap: 8px;">
           {relatedGuides.map((g) => (
@@ -134,11 +141,11 @@ const relatedHeading =
     nextPrayer && (
       <div class="today-pill no-print" style="margin-top: 22px;">
         <div>
-          <div style="font-size: 0.75rem; color: var(--color-muted); font-weight: 600;">NEXT IN SEQUENCE</div>
+          <div style="font-size: 0.75rem; color: var(--color-muted); font-weight: 600;">{sharedUi.nextInSequenceLabel}</div>
           <div style="font-weight: 500; margin-top: 2px;">{nextPrayer.titles[locale] || nextPrayer.titles.en}</div>
         </div>
         <a href={withBase(localizedPath(locale, `/${nextPrayer.slug}`))} class="btn-secondary">
-          Continue →
+          {sharedUi.continueCta}
         </a>
       </div>
     )

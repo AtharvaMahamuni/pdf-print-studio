@@ -15,7 +15,7 @@ describe('Hierarchical scalable sitemaps', () => {
     expect(ids).toContain('prayers-en-1');
     expect(ids).toContain('prayers-hi-1');
     expect(ids).toContain('prayers-mr-1');
-    expect(ids).toContain('prayers-hinglish-1');
+    expect(ids).not.toContain('prayers-hinglish-1');
     expect(ids).toContain('guides-1');
     expect(ids).toContain('taxonomies-1');
 
@@ -25,7 +25,9 @@ describe('Hierarchical scalable sitemaps', () => {
 
     const urlsetXml = buildSitemapUrlsetXml(shards[0]);
     expect(urlsetXml).toContain('xmlns:xhtml="http://www.w3.org/1999/xhtml"');
-    expect(urlsetXml).toContain('hreflang="hi-Latn"');
+    expect(urlsetXml).toContain('hreflang="hi"');
+    expect(urlsetXml).toContain('hreflang="mr"');
+    expect(urlsetXml).not.toContain('hreflang="hi-Latn"');
     expect(urlsetXml).toContain('hreflang="x-default"');
     expect(urlsetXml).not.toContain('/404');
 

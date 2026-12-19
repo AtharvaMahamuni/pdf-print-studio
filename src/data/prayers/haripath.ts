@@ -48,24 +48,44 @@ export const haripath: DevotionalDocument = {
   ],
   ritualContext: {
     whenToRecite: 'Recited daily during evening Warkari Bhajan Mandal gatherings and on Ekadashi.',
+    whenToReciteByLocale: {
+      hi: 'दैनिक संध्या वारकरी भजन मंडळ एवं एकादशी के दिन पाठ किया जाता है।',
+      mr: 'दररोज सायंकाळी वारकरी भजन मंडळात व एकादशीला पठण केले जाते.',
+    },
     traditionalSequenceNextSlug: 'sundar-te-dhyan-abhang-pdf',
     pujaKitPairings: [
       {
         domain: 'aartipdf',
         slug: 'sukhkarta-dukhharta-ganpati-aarti-pdf',
         label: 'Pair with Sukhkarta Dukhharta on AartiPDF',
+        labelByLocale: {
+          hi: 'सुखकर्ता दुःखहर्ता (AartiPDF) जोड़ें',
+          mr: 'सुखकर्ता दुःखहर्ता (AartiPDF) जोडा',
+        },
         url: 'https://aartipdf.in/',
       },
       {
         domain: 'mantrapdf',
         slug: 'gayatri-mantra-pdf',
         label: 'Pair with Gayatri Mantra on MantraPDF',
+        labelByLocale: {
+          hi: 'गायत्री मंत्र (MantraPDF) जोड़ें',
+          mr: 'गायत्री मंत्र (MantraPDF) जोडा',
+        },
         url: 'https://mantrapdf.in/',
       },
     ],
     scienceAndMindfulnessNote:
       'Repetitive collective chanting of "Hari mukhe mhana" in Bhajani taal paces breath and strengthens community belonging.',
+    scienceAndMindfulnessNoteByLocale: {
+      hi: 'भजनी ताल में "हरि मुखे म्हणा" का सामूहिक जप श्वास की लय को संतुलित करता है और सामुदायिक एकता बढ़ाता है।',
+      mr: 'भजनी ठेक्यावर "हरी मुखे म्हणा" च्या सामूहिक गजरामुळे मन एकाग्र होते आणि सत्संगाचा आनंद मिळतो.',
+    },
     sourceNote: 'Sant Dnyaneshwar Maharaj Haripath (Warkari Sampradaya).',
+    sourceNoteByLocale: {
+      hi: 'संत ज्ञानेश्वर महाराज रचित हरिपाठ (वारकरी संप्रदाय)।',
+      mr: 'संत ज्ञानेश्वर महाराज हरिपाठ (वारकरी संप्रदाय).',
+    },
   },
   qa: [
     {

@@ -97,13 +97,23 @@ let fontLoadPromise: Promise<Uint8Array[]> | null = null;
 let rendererBytesPromise: Promise<Uint8Array> | null = null;
 let resolvedRendererBytes: Uint8Array | null = null;
 
+const PROD_COMPILER_WASM_URL = 'https://assets.mantrapdf.in/typst_ts_web_compiler_bg.wasm';
+
+function resolveCompilerWasmUrl(normalizedBase: string): string {
+  const host = typeof self !== 'undefined' && self.location ? self.location.hostname : '';
+  if (!host || host === 'localhost' || host === '127.0.0.1' || host === '::1') {
+    return `${normalizedBase}pdf-assets/typst_ts_web_compiler_bg.wasm`;
+  }
+  return PROD_COMPILER_WASM_URL;
+}
+
 export async function ensureTypstEngine(
   basePath: string,
   needRenderer: boolean,
   onProgress?: (update: TypstLoadProgress) => void
 ): Promise<TypstSingleton> {
   const normalizedBase = basePath.endsWith('/') ? basePath : `${basePath}/`;
-  const compilerWasmUrl = `${normalizedBase}pdf-assets/typst_ts_web_compiler_bg.wasm`;
+  const compilerWasmUrl = resolveCompilerWasmUrl(normalizedBase);
   const rendererWasmUrl = `${normalizedBase}pdf-assets/typst_ts_renderer_bg.wasm`;
   const fontUrls = [
     `${normalizedBase}pdf-assets/NotoSerifDevanagari-Regular.ttf`,

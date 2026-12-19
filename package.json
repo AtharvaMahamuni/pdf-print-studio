@@ -10,7 +10,7 @@
   "scripts": {
     "postinstall": "node scripts/copy-pdf-assets.mjs",
     "dev": "astro dev",
-    "build": "astro build && node scripts/generate-default-pdfs.mjs && node scripts/check-budget.mjs",
+    "build": "astro build && node scripts/generate-redirects.mjs && node scripts/generate-default-pdfs.mjs && node scripts/check-budget.mjs",
     "preview": "astro preview",
     "check": "astro check",
     "test": "vitest run",

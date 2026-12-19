@@ -1,7 +1,7 @@
 ---
 import type { DevotionalDocument, SiteLocale } from '../types/devotional';
 import { SITE_CONFIG } from '../data/site';
-import { localizedPath } from '../data/locales';
+import { SHARED_UI_LABELS, localizedPath } from '../data/locales';
 import { withBase, ensureTrailingSlashUrl } from '../lib/url';
 
 interface Props {
@@ -9,31 +9,32 @@ interface Props {
   locale?: SiteLocale;
 }
 const { doc, locale = 'en' } = Astro.props;
+const sharedUi = SHARED_UI_LABELS[locale];
 const pairings = doc.ritualContext.pujaKitPairings || [];
 ---
 
 {
   pairings.length > 0 && (
-    <section class="puja-kit-module no-print" aria-label="Pair with other prayers" style="margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--color-hairline);">
+    <section class="puja-kit-module no-print" aria-label={sharedUi.pairingsHeading} style="margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--color-hairline);">
       <h2 style="margin: 0 0 6px; font-weight: 400; font-size: 1.25rem;">
-        Prayers Often Sung Together
+        {sharedUi.pairingsHeading}
       </h2>
       <p style="margin: 0 0 14px; font-size: 0.9375rem; color: var(--color-body);">
-        Bundle your Bhajan songbook with an opening Mantra or closing Aarti:
+        {sharedUi.pairingsSub}
       </p>
       <div class="pothi-list" style="max-width: none;">
         {pairings.map((pair) => (
           <div class="pothi-row" style="cursor: default;">
             <div>
-              <strong style="font-size: 0.96875rem;">{pair.label}</strong>
+              <strong style="font-size: 0.96875rem;">{pair.labelByLocale?.[locale] || pair.label}</strong>
               <div style="font-size: 0.8125rem; color: var(--color-muted);">
                 {pair.domain === 'aartipdf' ? SITE_CONFIG.siblings.aartipdf.name : SITE_CONFIG.siblings.mantrapdf.name}
               </div>
             </div>
             <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-              <a href={ensureTrailingSlashUrl(pair.url)} class="btn-secondary btn-compact" rel="noopener">Read</a>
+              <a href={ensureTrailingSlashUrl(pair.url)} class="btn-secondary btn-compact" rel="noopener">{sharedUi.readBtn}</a>
               <a href={withBase(`${localizedPath(locale, '/booklet-builder')}?kit=${doc.slug},${pair.slug}`)} class="btn-primary btn-compact">
-                + Bundle PDF
+                {sharedUi.bundlePdfBtn}
               </a>
             </div>
           </div>

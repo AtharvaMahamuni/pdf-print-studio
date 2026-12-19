@@ -2,6 +2,7 @@
 import { SITE_CONFIG } from '../data/site';
 import {
   LOCALE_SHORT_LABEL,
+  SHARED_UI_LABELS,
   SITE_LOCALES,
   localizedPath,
 } from '../data/locales';
@@ -15,6 +16,7 @@ interface Props {
   baseRoutePath?: string;
 }
 const { locale = 'en', baseRoutePath = '/' } = Astro.props;
+const sharedUi = SHARED_UI_LABELS[locale];
 ---
 
 <header class="top-utility-bar no-print">
@@ -42,7 +44,7 @@ const { locale = 'en', baseRoutePath = '/' } = Astro.props;
       </div>
       <button type="button" id="font-dec" class="btn-icon btn-compact" aria-label="Smaller text">A−</button>
       <button type="button" id="font-inc" class="btn-icon btn-compact" aria-label="Bigger text">A+</button>
-      <button type="button" id="theme-toggle" class="btn-icon btn-compact" aria-pressed="false" aria-label="Switch to night reading mode">Night</button>
+      <button type="button" id="theme-toggle" class="btn-icon btn-compact" aria-pressed="false" aria-label={sharedUi.nightAria}>{sharedUi.nightBtn}</button>
     </div>
   </div>
 </header>

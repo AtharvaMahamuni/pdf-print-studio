@@ -61,23 +61,43 @@ export const shriKrishnaGovindHareMurari: DevotionalDocument = {
   ],
   ritualContext: {
     whenToRecite: 'Sung in morning/evening satsangs, Ekadashi jagran, and Janmashtami before Aarti Kunj Bihari Ki.',
+    whenToReciteByLocale: {
+      hi: 'प्रातः-सायं सत्संग, एकादशी जागरण और जन्माष्टमी पर आरती कुंजबिहारी की से पूर्व गाया जाता है।',
+      mr: 'सकाळ-संध्याकाळच्या सत्संगात, एकादशी जागरणात आणि जन्माष्टमीस आरती कुंजबिहारी की आधी गायले जाते.',
+    },
     traditionalSequenceNextSlug: 'achyutam-keshavam-bhajan-pdf',
     pujaKitPairings: [
       {
         domain: 'aartipdf',
         slug: 'aarti-kunj-bihari-ki-pdf',
         label: 'Close satsang with Aarti Kunj Bihari Ki on AartiPDF',
+        labelByLocale: {
+          hi: 'आरती कुंजबिहारी की (AartiPDF) से समापन करें',
+          mr: 'आरती कुंजबिहारी की (AartiPDF) सोबत जोडा',
+        },
         url: 'https://aartipdf.in/aarti-kunj-bihari-ki-pdf',
       },
       {
         domain: 'aartipdf',
         slug: 'om-jai-jagdish-hare-pdf',
         label: 'Pair with Om Jai Jagdish Hare on AartiPDF',
+        labelByLocale: {
+          hi: 'ॐ जय जगदीश हरे (AartiPDF) जोड़ें',
+          mr: 'ॐ जय जगदीश हरे (AartiPDF) जोडा',
+        },
         url: 'https://aartipdf.in/om-jai-jagdish-hare-pdf',
       },
     ],
     scienceAndMindfulnessNote: 'Call-and-response "He Nath Narayan Vasudeva" refrains synchronize group breathing and calm restlessness.',
+    scienceAndMindfulnessNoteByLocale: {
+      hi: '"हे नाथ नारायण वासुदेवा" का समवेत स्मरण श्वास-प्रश्वास को संतुलित कर मानसिक बेचैनी को शांत करता है।',
+      mr: '"हे नाथ नारायण वासुदेवा" च्या सामूहिक गजरामुळे मन शांत आणि प्रसन्न होते.',
+    },
     sourceNote: 'Traditional North Indian Vaishnava kirtan.',
+    sourceNoteByLocale: {
+      hi: 'पारंपरिक उत्तर भारतीय वैष्णव संकीर्तन।',
+      mr: 'पारंपरिक वैष्णव संकीर्तन पाठ.',
+    },
   },
   qa: [
     {

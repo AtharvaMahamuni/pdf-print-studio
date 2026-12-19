@@ -13,6 +13,14 @@ interface Props {
 const { locale } = Astro.props;
 const ui = SITE_UI[locale];
 const canonicalUrl = resolveCanonicalUrl(Astro.site, SITE_CONFIG.canonicalOrigin, localizedPath(locale, '/booklet-builder'));
+const builderTitle =
+  locale === 'hi'
+    ? `${ui.navBuilder} (हिंदी) | ${SITE_CONFIG.brandName}`
+    : locale === 'mr'
+      ? `${ui.navBuilder} (मराठी) | ${SITE_CONFIG.brandName}`
+      : locale === 'hinglish'
+        ? `${ui.navBuilder} (Hinglish) | ${SITE_CONFIG.brandName}`
+        : `${ui.navBuilder} | ${SITE_CONFIG.brandName}`;
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebApplication',
@@ -24,7 +32,7 @@ const jsonLd = {
 };
 ---
 
-<BaseLayout title={`${ui.navBuilder} (${locale.toUpperCase()}) | ${SITE_CONFIG.brandName}`} description={`${ui.customizePdfSub} (${locale})`} baseRoutePath="/booklet-builder" locale={locale} jsonLd={jsonLd} activeNav="builder">
+<BaseLayout title={builderTitle} description={ui.customizePdfSub} baseRoutePath="/booklet-builder" locale={locale} jsonLd={jsonLd} activeNav="builder">
   <div style="max-width: 960px; margin: 0 auto;">
     <nav class="back-bar no-print" aria-label="Breadcrumb">
       <a href={withBase(localizedPath(locale, '/'))} class="back-pill">← {ui.navMain}</a>

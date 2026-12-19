@@ -3,12 +3,12 @@ import { DEITIES } from '../data/deities';
 import { FESTIVALS } from '../data/festivals';
 import { GUIDES } from '../data/guides';
 import { SITE_CONFIG } from '../data/site';
-import { LOCALE_HREFLANG, SITE_LOCALES, localizedPath } from '../data/locales';
+import { LOCALE_HREFLANG, INDEXABLE_LOCALES, localizedPath } from '../data/locales';
 import { resolveSitePrefix } from './url';
 import type { SiteLocale } from '../types/devotional';
 
 export const DEFAULT_SITEMAP_CHUNK_SIZE = 10000;
-export const DEFAULT_CONTENT_LASTMOD = '2026-12-16';
+export const DEFAULT_CONTENT_LASTMOD = '2026-12-06';
 
 export interface SitemapAlternate {
   hreflang: string;
@@ -61,7 +61,7 @@ function buildEntry(
   lastmod = DEFAULT_CONTENT_LASTMOD
 ): SitemapUrlEntry {
   const alternates: SitemapAlternate[] = [
-    ...SITE_LOCALES.map((altLocale) => ({
+    ...INDEXABLE_LOCALES.map((altLocale) => ({
       hreflang: LOCALE_HREFLANG[altLocale],
       href: `${prefix}${localizedPath(altLocale, baseRoutePath)}`,
     })),
@@ -131,13 +131,13 @@ export function getSitemapShards(
     { path: '/about', lastmod: DEFAULT_CONTENT_LASTMOD },
     { path: '/privacy', lastmod: DEFAULT_CONTENT_LASTMOD },
   ];
-  const coreEntries = SITE_LOCALES.flatMap((locale) =>
+  const coreEntries = INDEXABLE_LOCALES.flatMap((locale) =>
     coreRoutes.map((r) => buildEntry(prefix, locale, r.path, r.lastmod))
   );
   shards.push(...makeShardsFromEntries(prefix, 'core', 'core', coreEntries, chunkSize));
 
   // 2. Canonical prayer/text routes, sharded per locale for Search Console visibility & scale
-  for (const locale of SITE_LOCALES) {
+  for (const locale of INDEXABLE_LOCALES) {
     const prayerEntries = PRAYERS.map((prayer) =>
       buildEntry(prefix, locale, `/${prayer.slug}`, DEFAULT_CONTENT_LASTMOD)
     );
@@ -154,7 +154,7 @@ export function getSitemapShards(
   }
 
   // 3. Long-form guides across all locales
-  const guideEntries = SITE_LOCALES.flatMap((locale) =>
+  const guideEntries = INDEXABLE_LOCALES.flatMap((locale) =>
     GUIDES.map((guide) =>
       buildEntry(prefix, locale, `/guides/${guide.slug}`, guide.updatedAt || DEFAULT_CONTENT_LASTMOD)
     )
@@ -162,7 +162,7 @@ export function getSitemapShards(
   shards.push(...makeShardsFromEntries(prefix, 'guides', 'guides', guideEntries, chunkSize));
 
   // 4. Deity & Festival taxonomy hubs across all locales
-  const taxonomyEntries = SITE_LOCALES.flatMap((locale) => [
+  const taxonomyEntries = INDEXABLE_LOCALES.flatMap((locale) => [
     ...DEITIES.map((d) => buildEntry(prefix, locale, `/deity/${d.slug}`, DEFAULT_CONTENT_LASTMOD)),
     ...FESTIVALS.map((f) =>
       buildEntry(prefix, locale, `/festival/${f.slug}`, DEFAULT_CONTENT_LASTMOD)

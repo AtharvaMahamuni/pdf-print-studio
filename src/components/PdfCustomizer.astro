@@ -38,6 +38,48 @@ const publicBaseUrl = Astro.site
 const defaultPdfLang: LanguageCode =
   locale === 'en' ? 'hi' : LOCALE_READER_DEFAULT[locale];
 const initialDocSlugs = initialDocs.map((d) => d.slug).join(',');
+const pdfLabels =
+  locale === 'hi'
+    ? {
+        langLabel: 'PDF की भाषा',
+        sizeLabel: 'PDF में अक्षर आकार',
+        largePrint: 'बड़े अक्षर',
+        cornerArt: 'हल्की कोने की आकृति',
+        cornerArtSub: '(वैकल्पिक)',
+        downloadBtn: 'प्रिंट-रेडी PDF डाउनलोड करें',
+        shareBtn: 'WhatsApp पर साझा करें',
+        moreOptions: 'अधिक PDF विकल्प (२ भाषाएँ, परिवार का नाम, पेपर शैली) ▾',
+        pageLayout: 'पेज लेआउट',
+        downloadCtaReady: 'प्रिंट-रेडी पृष्ठ तैयार हो रहा है…',
+        allDocsLegend: isBookletBuilder ? 'पुस्तिका में शामिल भजन' : 'एक ही PDF में अन्य भजन जोड़ें',
+      }
+    : locale === 'mr'
+      ? {
+          langLabel: 'PDF ची भाषा',
+          sizeLabel: 'PDF मधील अक्षर आकार',
+          largePrint: 'मोठी अक्षरे',
+          cornerArt: 'सुबक कोपऱ्यावरील चिन्ह',
+          cornerArtSub: '(ऐच्छिक)',
+          downloadBtn: 'प्रिंट-रेडी PDF डाउनलोड करा',
+          shareBtn: 'WhatsApp वर पाठवा',
+          moreOptions: 'अधिक PDF पर्याय (२ भाषा, मंडळाचे नाव, कागद शैली) ▾',
+          pageLayout: 'पानाची मांडणी',
+          downloadCtaReady: 'प्रिंट-रेडी पान तयार होत आहे…',
+          allDocsLegend: isBookletBuilder ? 'पुस्तिकेत समाविष्ट अभंग व भजने' : 'एकाच PDF मध्ये इतर अभंग जोडा',
+        }
+      : {
+          langLabel: 'Language in PDF',
+          sizeLabel: 'Text Size in PDF',
+          largePrint: 'Large Print',
+          cornerArt: 'Minimal Corner Art',
+          cornerArtSub: '(Optional half-page motif)',
+          downloadBtn: 'Download Printable PDF',
+          shareBtn: 'Share via WhatsApp',
+          moreOptions: 'More PDF Options (2 Languages, Family Name, Paper Style) ▾',
+          pageLayout: 'Page Layout',
+          downloadCtaReady: 'Preparing crisp printable preview…',
+          allDocsLegend: isBookletBuilder ? 'Prayers Included in Booklet' : 'Add More Prayers to Same PDF',
+        };
 ---
 
 <section
@@ -62,7 +104,7 @@ const initialDocSlugs = initialDocs.map((d) => d.slug).join(',');
     <form id="pdf-options-form" class="card" style="display: flex; flex-direction: column; gap: 16px;">
       <div>
         <label for="pdf-primary-lang" style="display: block; font-size: 0.875rem; font-weight: 600; margin-bottom: 6px;">
-          Language in PDF
+          {pdfLabels.langLabel}
         </label>
         <select id="pdf-primary-lang" class="btn-secondary" style="width: 100%; justify-content: flex-start;">
           <option value="hi" selected={defaultPdfLang === 'hi'}>हिंदी (Hindi)</option>
@@ -74,7 +116,7 @@ const initialDocSlugs = initialDocs.map((d) => d.slug).join(',');
 
       <div>
         <span style="display: block; font-size: 0.875rem; font-weight: 600; margin-bottom: 6px;">
-          Text Size in PDF
+          {pdfLabels.sizeLabel}
         </span>
         <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
           <button type="button" id="pdf-font-dec" class="btn-secondary btn-compact" aria-label="Smaller PDF text">A−</button>
@@ -82,21 +124,21 @@ const initialDocSlugs = initialDocs.map((d) => d.slug).join(',');
           <button type="button" id="pdf-font-inc" class="btn-secondary btn-compact" aria-label="Larger PDF text">A+</button>
           <label style="display: inline-flex; align-items: center; gap: 6px; font-size: 0.875rem; margin-left: 4px; cursor: pointer; min-height: 36px;">
             <input id="pdf-large-print-toggle" type="checkbox" style="width: 17px; height: 17px;" />
-            <span>Large Print</span>
+            <span>{pdfLabels.largePrint}</span>
           </label>
         </div>
       </div>
 
       <label style="display: flex; align-items: center; gap: 10px; font-size: 0.9375rem; min-height: 44px; cursor: pointer;">
         <input id="pdf-watermark-toggle" type="checkbox" checked style="width: 18px; height: 18px;" />
-        <span><strong>Minimal Corner Art</strong> (Optional half-page motif)</span>
+        <span><strong>{pdfLabels.cornerArt}</strong> {pdfLabels.cornerArtSub}</span>
       </label>
 
       <div id="kit-external-note" class="mono-badge" hidden></div>
 
       <div style="display: flex; flex-direction: column; gap: 10px;">
         <button type="button" id="pdf-download-btn" class="btn-primary" style="width: 100%; min-height: 50px; font-size: 1rem;">
-          Download Printable PDF
+          {pdfLabels.downloadBtn}
         </button>
         <div id="pdf-progress-wrap" class="pdf-progress-wrap" hidden>
           <div
@@ -116,20 +158,20 @@ const initialDocSlugs = initialDocs.map((d) => d.slug).join(',');
           </div>
         </div>
         <button type="button" id="pdf-share-btn" class="btn-secondary" style="width: 100%;">
-          Share via WhatsApp
+          {pdfLabels.shareBtn}
         </button>
       </div>
 
       <p id="pdf-status-line" aria-live="polite" style="margin: 0; font-size: 0.8125rem; color: var(--color-muted); text-align: center;">
-        {lazy ? 'Tap below to preview A4 sheet.' : 'Preparing crisp printable preview…'}
+        {lazy ? 'Tap below to preview A4 sheet.' : pdfLabels.downloadCtaReady}
       </p>
 
       <details id="pdf-advanced-options" class="pdf-advanced-drawer" open={isBookletBuilder}>
-        <summary>More PDF Options (2 Languages, Family Name, Paper Style) ▾</summary>
+        <summary>{pdfLabels.moreOptions}</summary>
         <div style="display: flex; flex-direction: column; gap: 12px; padding-top: 12px;">
           <div>
             <label for="pdf-layout-mode" style="display: block; font-size: 0.8125rem; font-weight: 600; margin-bottom: 6px;">
-              Page Layout
+              {pdfLabels.pageLayout}
             </label>
             <select id="pdf-layout-mode" class="btn-secondary" style="width: 100%; justify-content: flex-start;">
               <option value="single">Single Language</option>
@@ -183,7 +225,7 @@ const initialDocSlugs = initialDocs.map((d) => d.slug).join(',');
             allDomainDocs.length > 1 && (
               <fieldset style="border: 1px solid var(--color-hairline); border-radius: 8px; padding: 10px 12px; margin: 0;">
                 <legend style="font-size: 0.8125rem; font-weight: 600; padding: 0 4px;">
-                  {isBookletBuilder ? 'Prayers Included in Booklet' : 'Add More Prayers to Same PDF'}
+                  {pdfLabels.allDocsLegend}
                 </legend>
                 <div style="display: flex; flex-direction: column; gap: 6px; max-height: 180px; overflow-y: auto;">
                   {allDomainDocs.map((d) => {
