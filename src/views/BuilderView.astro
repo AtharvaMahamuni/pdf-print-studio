@@ -32,7 +32,7 @@ const jsonLd = {
 };
 ---
 
-<BaseLayout title={builderTitle} description={ui.customizePdfSub} baseRoutePath="/booklet-builder" locale={locale} jsonLd={jsonLd} activeNav="builder">
+<BaseLayout title={builderTitle} description={ui.customizePdfSub} baseRoutePath="/booklet-builder" locale={locale} jsonLd={jsonLd} activeNav="builder" noIndex={true}>
   <div style="max-width: 960px; margin: 0 auto;">
     <nav class="back-bar no-print" aria-label="Breadcrumb">
       <a href={withBase(localizedPath(locale, '/'))} class="back-pill">← {ui.navMain}</a>

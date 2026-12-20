@@ -22,6 +22,7 @@ interface Props {
   jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
   activeNav?: string;
   noIndex?: boolean;
+  noFollow?: boolean;
   noAlternates?: boolean;
 }
 
@@ -33,6 +34,7 @@ const {
   jsonLd,
   activeNav,
   noIndex = false,
+  noFollow = false,
   noAlternates = false,
 } = Astro.props;
 
@@ -45,6 +47,7 @@ const schemas = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
 const htmlLang = LOCALE_HTML_LANG[locale];
 const sharedUi = SHARED_UI_LABELS[locale];
 const indexableLocale = isIndexableLocale(locale);
+const effectiveNoIndex = noIndex || !indexableLocale;
 const prodAnalyticsHost = new URL(SITE_CONFIG.canonicalOrigin).hostname;
 const analyticsDisabledBuild = import.meta.env.DEV || import.meta.env.PUBLIC_E2E === 'true';
 const gtmTagId = SITE_CONFIG.gtmTagId;
@@ -62,11 +65,11 @@ const gtmInitScript =
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    {noIndex ? <meta name="robots" content="noindex, nofollow" /> : !indexableLocale ? <meta name="robots" content="noindex, follow" /> : null}
+    {effectiveNoIndex ? <meta name="robots" content={noFollow ? 'noindex, nofollow' : 'noindex, follow'} /> : null}
     {!noAlternates && <link rel="canonical" href={canonicalHref} />}
     {
       !noAlternates &&
-        indexableLocale &&
+        !effectiveNoIndex &&
         INDEXABLE_LOCALES.map((loc) => (
           <link
             rel="alternate"
@@ -77,7 +80,7 @@ const gtmInitScript =
     }
     {
       !noAlternates &&
-        indexableLocale && (
+        !effectiveNoIndex && (
           <link
             rel="alternate"
             hreflang="x-default"

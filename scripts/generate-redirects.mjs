@@ -54,6 +54,7 @@ const lines = [
   `/${legacySubpath}/ / 301`,
   `/${legacySubpath}/* /:splat 301`,
   '/sitemaps/prayers-hinglish-1.xml /sitemap.xml 301',
+  '/sitemaps/taxonomies-1.xml /sitemap.xml 301',
 ];
 
 const seen = new Set(lines.filter((l) => !l.startsWith('#')).map((l) => l.split(' ')[0]));

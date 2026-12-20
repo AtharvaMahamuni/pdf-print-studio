@@ -47,7 +47,7 @@ const m = metaByLocale[locale];
 const sharedUi = SHARED_UI_LABELS[locale];
 ---
 
-<BaseLayout title={m.title} description={m.desc} baseRoutePath="/about" locale={locale}>
+<BaseLayout title={m.title} description={m.desc} baseRoutePath="/about" locale={locale} noIndex={true}>
   <article class="reader-container">
     <h1 style="font-weight: 400; font-size: clamp(1.6rem, 3vw, 2.2rem); margin: 0 0 12px;">
       {m.h1}

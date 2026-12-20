@@ -67,7 +67,7 @@ const jsonLd = [
 ];
 ---
 
-<BaseLayout title={pageTitle} description={descByLocale[locale]} baseRoutePath={baseRoutePath} locale={locale} jsonLd={jsonLd} activeNav="deities">
+<BaseLayout title={pageTitle} description={descByLocale[locale]} baseRoutePath={baseRoutePath} locale={locale} jsonLd={jsonLd} activeNav="deities" noIndex={true}>
   <div class="reader-container">
     <nav class="back-bar no-print" aria-label="Breadcrumb">
       <a href={withBase(localizedPath(locale, '/'))} class="back-pill">← {ui.navMain}</a>

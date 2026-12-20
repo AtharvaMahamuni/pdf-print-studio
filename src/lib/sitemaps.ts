@@ -1,6 +1,4 @@
 import { PRAYERS } from '../data/prayers';
-import { DEITIES } from '../data/deities';
-import { FESTIVALS } from '../data/festivals';
 import { GUIDES } from '../data/guides';
 import { SITE_CONFIG } from '../data/site';
 import { LOCALE_HREFLANG, INDEXABLE_LOCALES, localizedPath } from '../data/locales';
@@ -123,13 +121,9 @@ export function getSitemapShards(
     DEFAULT_CONTENT_LASTMOD
   );
 
-  // 1. Core hub & utility routes across all locales
+  // 1. Core hub routes across indexable locales (thin utility/legal/hub pages remain noindex, follow)
   const coreRoutes: Array<{ path: string; lastmod: string }> = [
     { path: '/', lastmod: guideLatest },
-    { path: '/booklet-builder', lastmod: DEFAULT_CONTENT_LASTMOD },
-    { path: '/guides', lastmod: guideLatest },
-    { path: '/about', lastmod: DEFAULT_CONTENT_LASTMOD },
-    { path: '/privacy', lastmod: DEFAULT_CONTENT_LASTMOD },
   ];
   const coreEntries = INDEXABLE_LOCALES.flatMap((locale) =>
     coreRoutes.map((r) => buildEntry(prefix, locale, r.path, r.lastmod))
@@ -153,24 +147,13 @@ export function getSitemapShards(
     );
   }
 
-  // 3. Long-form guides across all locales
+  // 3. Long-form guides across indexable locales
   const guideEntries = INDEXABLE_LOCALES.flatMap((locale) =>
     GUIDES.map((guide) =>
       buildEntry(prefix, locale, `/guides/${guide.slug}`, guide.updatedAt || DEFAULT_CONTENT_LASTMOD)
     )
   );
   shards.push(...makeShardsFromEntries(prefix, 'guides', 'guides', guideEntries, chunkSize));
-
-  // 4. Deity & Festival taxonomy hubs across all locales
-  const taxonomyEntries = INDEXABLE_LOCALES.flatMap((locale) => [
-    ...DEITIES.map((d) => buildEntry(prefix, locale, `/deity/${d.slug}`, DEFAULT_CONTENT_LASTMOD)),
-    ...FESTIVALS.map((f) =>
-      buildEntry(prefix, locale, `/festival/${f.slug}`, DEFAULT_CONTENT_LASTMOD)
-    ),
-  ]);
-  shards.push(
-    ...makeShardsFromEntries(prefix, 'taxonomies', 'taxonomies', taxonomyEntries, chunkSize)
-  );
 
   return shards;
 }

@@ -8,6 +8,16 @@ const failures = [];
 const seenTitles = new Map();
 const seenDescs = new Map();
 const indexablePaths = new Set();
+const intentionalNoIndexPaths = new Set();
+const MIN_INDEXABLE_MAIN_WORDS = 200;
+
+function countMainWords(html) {
+  const mainMatch = html.match(/<main[^>]*>([\s\S]*?)<\/main>/i);
+  const chunk = (mainMatch ? mainMatch[1] : html)
+    .replace(/<(script|style|svg)[^>]*>[\s\S]*?<\/\1>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ');
+  return chunk.trim().split(/\s+/).filter(Boolean).length;
+}
 
 function walk(dir) {
   const found = [];
@@ -26,12 +36,18 @@ for (const file of htmlFiles) {
   const html = readFileSync(file, 'utf8');
   if (rel === '404.html') continue;
   const isNoIndex = /<meta\s+name="robots"\s+content="[^"]*noindex/i.test(html);
+  const cleanRoute =
+    rel === 'index.html'
+      ? '/'
+      : `/${rel.replace(/\/index\.html$/, '').replace(/\.html$/, '')}/`;
   if (!isNoIndex) {
-    const cleanRoute =
-      rel === 'index.html'
-        ? '/'
-        : `/${rel.replace(/\/index\.html$/, '').replace(/\.html$/, '')}/`;
     indexablePaths.add(cleanRoute);
+    const wordCount = countMainWords(html);
+    if (wordCount < MIN_INDEXABLE_MAIN_WORDS) {
+      failures.push(`${rel}: indexable page has only ${wordCount} <main> words (minimum ${MIN_INDEXABLE_MAIN_WORDS})`);
+    }
+  } else if (/<meta\s+name="robots"\s+content="noindex,\s*follow"/i.test(html)) {
+    intentionalNoIndexPaths.add(cleanRoute);
   }
 
   const titleMatch = html.match(/<title>([^<]+)<\/title>/);
@@ -94,10 +110,7 @@ for (const file of htmlFiles) {
 
 for (const link of internalLinks) {
   if (!indexablePaths.has(link.noBase)) {
-    const cleanTarget = link.noBase.replace(/^\/|\/$/g, '');
-    const htmlExists = existsSync(cleanTarget ? path.join(dist, cleanTarget, 'index.html') : path.join(dist, 'index.html'));
-    if (link.noBase.startsWith('/hinglish/') || link.noBase === '/hinglish') {
-      if (!htmlExists) failures.push(`${link.rel}: missing hinglish target ${link.href}`);
+    if (intentionalNoIndexPaths.has(link.noBase)) {
       continue;
     }
     failures.push(`${link.rel}: internal link points to non-indexable or missing route (${link.href})`);

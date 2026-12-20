@@ -17,7 +17,14 @@ describe('Hierarchical scalable sitemaps', () => {
     expect(ids).toContain('prayers-mr-1');
     expect(ids).not.toContain('prayers-hinglish-1');
     expect(ids).toContain('guides-1');
-    expect(ids).toContain('taxonomies-1');
+    expect(ids).not.toContain('taxonomies-1');
+
+    const coreShard = shards.find((s) => s.shardId === 'core-1')!;
+    expect(coreShard.entries.map((e) => e.loc)).toEqual([
+      `${SITE_CONFIG.canonicalOrigin}/`,
+      `${SITE_CONFIG.canonicalOrigin}/hi/`,
+      `${SITE_CONFIG.canonicalOrigin}/mr/`,
+    ]);
 
     const indexXml = buildSitemapIndexXml(shards);
     expect(indexXml).toContain('<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">');
@@ -43,10 +50,10 @@ describe('Hierarchical scalable sitemaps', () => {
 
   it('automatically shards collections when content scales past chunk size', () => {
     const scaled = getSitemapShards(SITE_CONFIG.canonicalOrigin, 2);
-    const coreShards = scaled.filter((s) => s.section === 'core');
-    expect(coreShards.length).toBeGreaterThan(2);
-    expect(coreShards[0].shardId).toBe('core-1');
-    expect(coreShards[1].shardId).toBe('core-2');
+    const enPrayerShards = scaled.filter((s) => s.section === 'prayers' && s.locale === 'en');
+    expect(enPrayerShards.length).toBeGreaterThanOrEqual(3);
+    expect(enPrayerShards[0].shardId).toBe('prayers-en-1');
+    expect(enPrayerShards[1].shardId).toBe('prayers-en-2');
 
     const parts = chunkItems(Array.from({ length: 25000 }, (_, i) => i), 10000);
     expect(parts.map((c) => c.length)).toEqual([10000, 10000, 5000]);
