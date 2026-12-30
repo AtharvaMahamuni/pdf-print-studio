@@ -47,22 +47,16 @@ const lines = [
   '/en/ / 301',
   '/en/* /:splat 301',
   '/deity / 301',
-  '/deity/ / 301',
   '/deity/* / 301',
   '/festival / 301',
-  '/festival/ / 301',
   '/festival/* / 301',
   '/hi/deity /hi/ 301',
-  '/hi/deity/ /hi/ 301',
   '/hi/deity/* /hi/ 301',
   '/hi/festival /hi/ 301',
-  '/hi/festival/ /hi/ 301',
   '/hi/festival/* /hi/ 301',
   '/mr/deity /mr/ 301',
-  '/mr/deity/ /mr/ 301',
   '/mr/deity/* /mr/ 301',
   '/mr/festival /mr/ 301',
-  '/mr/festival/ /mr/ 301',
   '/mr/festival/* /mr/ 301',
   '/hi/about /about/ 301',
   '/hi/about/ /about/ 301',
@@ -112,30 +106,33 @@ function addRule(fromPath, toPath) {
   }
 }
 
+// Specific /hinglish/<prayer> rules + catch-all placed well inside Cloudflare's ~100-rule runtime window
 for (const prayer of mod.PRAYERS) {
   addRule(`/hinglish/${prayer.slug}`, `/${prayer.slug}`);
 }
-
-for (const r of mod.SITE_SLUG_REDIRECTS) {
-  if (canonicalSlugs.has(r.fromSlug)) continue;
-  for (const locale of mod.SITE_LOCALES) {
-    addRule(mod.localizedPath(locale, `/${r.fromSlug}`), mod.localizedPath(locale, r.toPath));
-  }
-  addRule(`/hinglish/${r.fromSlug}`, r.toPath);
-}
-
-for (const [legacyFrom, legacyTo] of Object.entries(mod.CLIENT_LEGACY_REDIRECTS)) {
-  for (const locale of mod.SITE_LOCALES) {
-    addRule(mod.localizedPath(locale, legacyFrom), mod.localizedPath(locale, legacyTo));
-  }
-}
-
-// Specific /hinglish/* routes above must stay BEFORE this catch-all.
 for (const catchAll of ['/hinglish / 301', '/hinglish/ / 301', '/hinglish/* / 301']) {
   const src = catchAll.split(' ')[0];
   if (!seen.has(src)) {
     seen.add(src);
     lines.push(catchAll);
+  }
+}
+
+for (const r of mod.SITE_SLUG_REDIRECTS) {
+  if (canonicalSlugs.has(r.fromSlug)) continue;
+  addRule(`/${r.fromSlug}`, r.toPath);
+}
+
+for (const r of mod.SITE_SLUG_REDIRECTS) {
+  if (canonicalSlugs.has(r.fromSlug)) continue;
+  for (const locale of ['hi', 'mr']) {
+    addRule(mod.localizedPath(locale, `/${r.fromSlug}`), mod.localizedPath(locale, r.toPath));
+  }
+}
+
+for (const [legacyFrom, legacyTo] of Object.entries(mod.CLIENT_LEGACY_REDIRECTS)) {
+  for (const locale of mod.SITE_LOCALES) {
+    addRule(mod.localizedPath(locale, legacyFrom), mod.localizedPath(locale, legacyTo));
   }
 }
 
