@@ -1,4 +1,4 @@
-import type { CrossSiteKitRef, DevotionalDocument, LanguageCode } from '../types/devotional';
+import type { DevotionalDocument, LanguageCode } from '../types/devotional';
 import { getWatermarkSvg, resolveWatermarkTheme } from './sacred-graphics';
 import { compileWithProgress, renderSvgWithProgress, type TypstLoadProgress } from './typst-assets-cache';
 
@@ -87,23 +87,6 @@ export function docToPdfRenderDoc(doc: DevotionalDocument): PdfRenderDoc {
     composer: doc.composer,
     originLanguage: doc.originLanguage,
     segments: doc.segments.map((s) => ({
-      label: s.label,
-      hi: s.hi,
-      mr: s.mr,
-      hinglish: s.hinglish,
-      en: s.en,
-    })),
-  };
-}
-
-export function kitRefToPdfRenderDoc(ref: CrossSiteKitRef): PdfRenderDoc {
-  return {
-    slug: ref.slug,
-    titleHi: ref.titleHi,
-    titleMr: ref.titleMr,
-    titleEn: ref.titleEn,
-    originLanguage: ref.originLanguage,
-    segments: ref.segments.map((s) => ({
       label: s.label,
       hi: s.hi,
       mr: s.mr,

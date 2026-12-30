@@ -18,9 +18,7 @@ const builderTitle =
     ? `${ui.navBuilder} (हिंदी) | ${SITE_CONFIG.brandName}`
     : locale === 'mr'
       ? `${ui.navBuilder} (मराठी) | ${SITE_CONFIG.brandName}`
-      : locale === 'hinglish'
-        ? `${ui.navBuilder} (Hinglish) | ${SITE_CONFIG.brandName}`
-        : `${ui.navBuilder} | ${SITE_CONFIG.brandName}`;
+      : `${ui.navBuilder} | ${SITE_CONFIG.brandName}`;
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebApplication',
@@ -32,7 +30,7 @@ const jsonLd = {
 };
 ---
 
-<BaseLayout title={builderTitle} description={ui.customizePdfSub} baseRoutePath="/booklet-builder" locale={locale} jsonLd={jsonLd} activeNav="builder" noIndex={true}>
+<BaseLayout title={builderTitle} description={ui.customizePdfSub} baseRoutePath="/booklet-builder" locale={locale} jsonLd={jsonLd} activeNav="builder" noIndex={true} noAlternates={true}>
   <div style="max-width: 960px; margin: 0 auto;">
     <nav class="back-bar no-print" aria-label="Breadcrumb">
       <a href={withBase(localizedPath(locale, '/'))} class="back-pill">← {ui.navMain}</a>

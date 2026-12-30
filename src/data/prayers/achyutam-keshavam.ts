@@ -59,28 +59,6 @@ export const achyutamKeshavam: DevotionalDocument = {
       mr: 'कौटुंबिक भजन संध्या, श्रीकृष्ण जन्माष्टमी व सामूहिक सत्संगात गायले जाते.',
     },
     traditionalSequenceNextSlug: 'vaishnava-jana-to-bhajan-pdf',
-    pujaKitPairings: [
-      {
-        domain: 'aartipdf',
-        slug: 'aarti-kunj-bihari-ki-pdf',
-        label: 'Close with Aarti Kunj Bihari Ki on AartiPDF',
-        labelByLocale: {
-          hi: 'AartiPDF पर आरती कुंजबिहारी की जोड़ें',
-          mr: 'AartiPDF वर आरती कुंजबिहारी की जोडा',
-        },
-        url: 'https://aartipdf.in/aarti-kunj-bihari-ki-pdf',
-      },
-      {
-        domain: 'aartipdf',
-        slug: 'om-jai-jagdish-hare-pdf',
-        label: 'Pair with Om Jai Jagdish Hare on AartiPDF',
-        labelByLocale: {
-          hi: 'ॐ जय जगदीश हरे (AartiPDF) जोड़ें',
-          mr: 'ॐ जय जगदीश हरे (AartiPDF) जोडा',
-        },
-        url: 'https://aartipdf.in/om-jai-jagdish-hare-pdf',
-      },
-    ],
     scienceAndMindfulnessNote: 'Call-and-response refrain structure creates effortless emotional warmth during group singing.',
     scienceAndMindfulnessNoteByLocale: {
       hi: 'प्रश्न-उत्तर (जुगलबंदी) शैली में समवेत भजन गायन पूरे समूह में सहज आनंद और आत्मीयता लाता है।',

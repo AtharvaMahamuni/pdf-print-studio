@@ -22,7 +22,7 @@ const guideTable = guide.tableByLocale?.[locale] || guide.table;
 const guideSections = guide.sectionsByLocale?.[locale] || guide.sections;
 const baseRoutePath = `/guides/${guide.slug}`;
 const homeUrl = resolveCanonicalUrl(Astro.site, SITE_CONFIG.canonicalOrigin, localizedPath(locale, '/'));
-const guidesUrl = resolveCanonicalUrl(Astro.site, SITE_CONFIG.canonicalOrigin, localizedPath(locale, '/guides'));
+const guidesUrl = resolveCanonicalUrl(Astro.site, SITE_CONFIG.canonicalOrigin, '/guides/');
 const canonicalUrl = resolveCanonicalUrl(Astro.site, SITE_CONFIG.canonicalOrigin, localizedPath(locale, baseRoutePath));
 const relatedPrayers = guide.relatedPrayerSlugs
   .map((s) => getPrayerBySlug(s))
@@ -58,7 +58,7 @@ const jsonLd = [
 <BaseLayout title={guide.seoTitles[locale]} description={guide.seoDescriptions[locale]} baseRoutePath={baseRoutePath} locale={locale} jsonLd={jsonLd}>
   <article class="reader-container">
     <nav class="back-bar no-print" aria-label="Breadcrumb">
-      <a href={withBase(localizedPath(locale, '/guides'))} class="back-pill">← {sharedUi.allGuidesBtn}</a>
+      <a href={withBase('/guides/')} class="back-pill">← {sharedUi.allGuidesBtn}</a>
       <a href={withBase(localizedPath(locale, '/'))} class="back-pill">{ui.navMain}</a>
     </nav>
 
@@ -150,7 +150,7 @@ const jsonLd = [
     )}
 
     <p style="margin-top: 20px; font-size: 0.875rem; color: var(--color-muted);">
-      <strong>{sharedUi.sourceLabel}</strong> {sourceNote} · <a href={withBase(localizedPath(locale, '/about'))}>{sharedUi.editorialLabel}</a>
+      <strong>{sharedUi.sourceLabel}</strong> {sourceNote} · <a href={withBase('/about/')}>{sharedUi.editorialLabel}</a>
     </p>
 
     {otherGuides.length > 0 && (

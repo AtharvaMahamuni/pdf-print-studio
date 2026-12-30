@@ -66,7 +66,7 @@ const gtmInitScript =
     <title>{title}</title>
     <meta name="description" content={description} />
     {effectiveNoIndex ? <meta name="robots" content={noFollow ? 'noindex, nofollow' : 'noindex, follow'} /> : null}
-    {!noAlternates && <link rel="canonical" href={canonicalHref} />}
+    {!noFollow && <link rel="canonical" href={canonicalHref} />}
     {
       !noAlternates &&
         !effectiveNoIndex &&
@@ -119,7 +119,7 @@ const gtmInitScript =
   </head>
   <body>
     <a class="sr-only" href="#main-content">Skip to main content</a>
-    <TopUtilityBar activeNav={activeNav} locale={locale} baseRoutePath={baseRoutePath} />
+    <TopUtilityBar activeNav={activeNav} locale={locale} baseRoutePath={baseRoutePath} showLocalePills={!noAlternates} />
     <main id="main-content" class="container" style="padding-top: 22px; padding-bottom: 44px;">
       <slot />
     </main>
@@ -127,10 +127,10 @@ const gtmInitScript =
       <span>{SITE_CONFIG.brandName} · {sharedUi.footerTagline}</span>
       <span style="display: flex; gap: 16px; flex-wrap: wrap;">
         <a href={`${baseUrl}${localizedPath(locale, '/')}`}>{sharedUi.footerHome}</a>
-        <a href={`${baseUrl}${localizedPath(locale, '/booklet-builder')}`}>{sharedUi.footerBuilder}</a>
-        <a href={`${baseUrl}${localizedPath(locale, '/guides')}`}>{sharedUi.footerGuides}</a>
-        <a href={`${baseUrl}${localizedPath(locale, '/about')}`}>{sharedUi.footerAbout}</a>
-        <a href={`${baseUrl}${localizedPath(locale, '/privacy')}`}>{sharedUi.footerPrivacy}</a>
+        <a href={`${baseUrl}/booklet-builder/`}>{sharedUi.footerBuilder}</a>
+        <a href={`${baseUrl}/guides/`}>{sharedUi.footerGuides}</a>
+        <a href={`${baseUrl}/about/`}>{sharedUi.footerAbout}</a>
+        <a href={`${baseUrl}/privacy/`}>{sharedUi.footerPrivacy}</a>
       </span>
     </footer>
     <script>

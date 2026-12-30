@@ -1,6 +1,6 @@
 ---
 import { resolveTodayPanchang } from '../data/panchang';
-import { SITE_UI, localizedPath } from '../data/locales';
+import { SITE_UI } from '../data/locales';
 import type { SiteLocale } from '../types/devotional';
 import { withBase } from '../lib/url';
 
@@ -21,7 +21,7 @@ const initialPanchang = resolveTodayPanchang(new Date(), locale);
       {initialPanchang.heading}
     </div>
   </div>
-  <a href={withBase(localizedPath(locale, initialPanchang.festivalUrl))} class="btn-secondary">
+  <a href={withBase(initialPanchang.builderUrl)} class="btn-secondary">
     {ui.viewSequence} →
   </a>
 </section>

@@ -53,28 +53,6 @@ export const haripath: DevotionalDocument = {
       mr: 'दररोज सायंकाळी वारकरी भजन मंडळात व एकादशीला पठण केले जाते.',
     },
     traditionalSequenceNextSlug: 'sundar-te-dhyan-abhang-pdf',
-    pujaKitPairings: [
-      {
-        domain: 'aartipdf',
-        slug: 'sukhkarta-dukhharta-ganpati-aarti-pdf',
-        label: 'Pair with Sukhkarta Dukhharta on AartiPDF',
-        labelByLocale: {
-          hi: 'सुखकर्ता दुःखहर्ता (AartiPDF) जोड़ें',
-          mr: 'सुखकर्ता दुःखहर्ता (AartiPDF) जोडा',
-        },
-        url: 'https://aartipdf.in/',
-      },
-      {
-        domain: 'mantrapdf',
-        slug: 'gayatri-mantra-pdf',
-        label: 'Pair with Gayatri Mantra on MantraPDF',
-        labelByLocale: {
-          hi: 'गायत्री मंत्र (MantraPDF) जोड़ें',
-          mr: 'गायत्री मंत्र (MantraPDF) जोडा',
-        },
-        url: 'https://mantrapdf.in/',
-      },
-    ],
     scienceAndMindfulnessNote:
       'Repetitive collective chanting of "Hari mukhe mhana" in Bhajani taal paces breath and strengthens community belonging.',
     scienceAndMindfulnessNoteByLocale: {

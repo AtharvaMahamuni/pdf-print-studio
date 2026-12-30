@@ -27,12 +27,6 @@ const metaByLocale: Record<SiteLocale, { title: string; desc: string; h1: string
     h1: 'गोपनीयता धोरण',
     lead: `${SITE_CONFIG.brandName} ही जाहिरात-मुक्त स्टॅटिक वेबसाइट आहे. सर्व PDF व वाचन सेटिंग्ज ब्राउझरमध्येच राहतात, तर वेबसाइट ट्रॅफिक मोजण्यासाठी Google Tag Manager (GTM-M268DTZK) वापरले जाते.`,
   },
-  hinglish: {
-    title: `Privacy Policy (Hinglish) | ${SITE_CONFIG.brandName}`,
-    desc: 'Zero ads. Saari PDF generation aur reading settings browser mein rehti hain, aur aggregate traffic ke liye Google Tag Manager (GTM-M268DTZK) use hota hai.',
-    h1: 'Privacy Policy',
-    lead: `${SITE_CONFIG.brandName} ek ad-free static site hai. Aapke PDFs aur reading preferences browser mein hi rehte hain, aur aggregate traffic measure karne ke liye Google Tag Manager (GTM-M268DTZK) use hota hai.`,
-  },
 };
 const bulletsByLocale: Record<
   SiteLocale,
@@ -92,30 +86,12 @@ const bulletsByLocale: Record<
       text: 'ही वेबसाइट Cloudflare Pages व R2 वर सुरक्षित HTTPS आणि स्टॅटिक HTML स्वरूपात दिली जाते.',
     },
   ],
-  hinglish: [
-    {
-      label: 'Client-Side PDF Generation:',
-      text: 'Custom event headers, language choices aur saare songbook PDFs seedhe aapke browser mein hi compile hote hain.',
-    },
-    {
-      label: 'Local Preferences:',
-      text: 'Language tab, Sandhya mode, font scale aur songbook order sirf browser localStorage mein save rehte hain.',
-    },
-    {
-      label: 'Traffic Measurement:',
-      text: 'Zero ad networks ke saath aggregate traffic Google Tag Manager (GTM-M268DTZK) se measure hota hai.',
-    },
-    {
-      label: 'Static Hosting:',
-      text: 'Static HTML aur assets Cloudflare Pages aur R2 ke zariye serve kiye jaate hain.',
-    },
-  ],
 };
 const m = metaByLocale[locale];
 const bullets = bulletsByLocale[locale];
 ---
 
-<BaseLayout title={m.title} description={m.desc} baseRoutePath="/privacy" locale={locale} noIndex={true}>
+<BaseLayout title={m.title} description={m.desc} baseRoutePath="/privacy" locale={locale} noIndex={true} noAlternates={true}>
   <article class="reader-container">
     <h1 style="font-weight: 400; font-size: clamp(1.6rem, 3vw, 2.2rem); margin: 0 0 12px;">
       {m.h1}

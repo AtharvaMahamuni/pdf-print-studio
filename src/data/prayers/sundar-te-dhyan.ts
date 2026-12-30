@@ -51,18 +51,6 @@ export const sundarTeDhyan: DevotionalDocument = {
       mr: 'पंढरपूर विठ्ठल भजनाच्या सुरुवातीस, आषाढी व कार्तिकी एकादशी तसेच रोजच्या सत्संगात म्हटले जाते.',
     },
     traditionalSequenceNextSlug: 'achyutam-keshavam-bhajan-pdf',
-    pujaKitPairings: [
-      {
-        domain: 'aartipdf',
-        slug: 'sukhkarta-dukhharta-ganpati-aarti-pdf',
-        label: 'Pair with Sukhkarta Dukhharta on AartiPDF',
-        labelByLocale: {
-          hi: 'सुखकर्ता दुःखहर्ता (AartiPDF) जोड़ें',
-          mr: 'सुखकर्ता दुःखहर्ता (AartiPDF) जोडा',
-        },
-        url: 'https://aartipdf.in/',
-      },
-    ],
     scienceAndMindfulnessNote: 'Visualizing a steady, calm posture ("ubhe vitevari") anchors meditative focus alongside devotional singing.',
     scienceAndMindfulnessNoteByLocale: {
       hi: 'ईंट पर समचरण खड़े श्री विठ्ठल के शांत रूप का ध्यान ("उभे विटेवरी") गायन के साथ मन को ध्यानस्थ बनाता है।',

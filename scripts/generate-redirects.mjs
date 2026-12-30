@@ -48,8 +48,47 @@ const lines = [
   '/en/* /:splat 301',
   '/deity / 301',
   '/deity/ / 301',
+  '/deity/* / 301',
   '/festival / 301',
   '/festival/ / 301',
+  '/festival/* / 301',
+  '/hi/deity /hi/ 301',
+  '/hi/deity/ /hi/ 301',
+  '/hi/deity/* /hi/ 301',
+  '/hi/festival /hi/ 301',
+  '/hi/festival/ /hi/ 301',
+  '/hi/festival/* /hi/ 301',
+  '/mr/deity /mr/ 301',
+  '/mr/deity/ /mr/ 301',
+  '/mr/deity/* /mr/ 301',
+  '/mr/festival /mr/ 301',
+  '/mr/festival/ /mr/ 301',
+  '/mr/festival/* /mr/ 301',
+  '/hi/about /about/ 301',
+  '/hi/about/ /about/ 301',
+  '/mr/about /about/ 301',
+  '/mr/about/ /about/ 301',
+  '/hinglish/about /about/ 301',
+  '/hinglish/about/ /about/ 301',
+  '/hi/privacy /privacy/ 301',
+  '/hi/privacy/ /privacy/ 301',
+  '/mr/privacy /privacy/ 301',
+  '/mr/privacy/ /privacy/ 301',
+  '/hinglish/privacy /privacy/ 301',
+  '/hinglish/privacy/ /privacy/ 301',
+  '/hi/booklet-builder /booklet-builder/ 301',
+  '/hi/booklet-builder/ /booklet-builder/ 301',
+  '/mr/booklet-builder /booklet-builder/ 301',
+  '/mr/booklet-builder/ /booklet-builder/ 301',
+  '/hinglish/booklet-builder /booklet-builder/ 301',
+  '/hinglish/booklet-builder/ /booklet-builder/ 301',
+  '/hi/guides /guides/ 301',
+  '/hi/guides/ /guides/ 301',
+  '/mr/guides /guides/ 301',
+  '/mr/guides/ /guides/ 301',
+  '/hinglish/guides /guides/ 301',
+  '/hinglish/guides/ /guides/ 301',
+  '/hinglish/guides/* /guides/:splat 301',
   `/${legacySubpath} / 301`,
   `/${legacySubpath}/ / 301`,
   `/${legacySubpath}/* /:splat 301`,
@@ -73,16 +112,30 @@ function addRule(fromPath, toPath) {
   }
 }
 
+for (const prayer of mod.PRAYERS) {
+  addRule(`/hinglish/${prayer.slug}`, `/${prayer.slug}`);
+}
+
 for (const r of mod.SITE_SLUG_REDIRECTS) {
   if (canonicalSlugs.has(r.fromSlug)) continue;
   for (const locale of mod.SITE_LOCALES) {
     addRule(mod.localizedPath(locale, `/${r.fromSlug}`), mod.localizedPath(locale, r.toPath));
   }
+  addRule(`/hinglish/${r.fromSlug}`, r.toPath);
 }
 
 for (const [legacyFrom, legacyTo] of Object.entries(mod.CLIENT_LEGACY_REDIRECTS)) {
   for (const locale of mod.SITE_LOCALES) {
     addRule(mod.localizedPath(locale, legacyFrom), mod.localizedPath(locale, legacyTo));
+  }
+}
+
+// Specific /hinglish/* routes above must stay BEFORE this catch-all.
+for (const catchAll of ['/hinglish / 301', '/hinglish/ / 301', '/hinglish/* / 301']) {
+  const src = catchAll.split(' ')[0];
+  if (!seen.has(src)) {
+    seen.add(src);
+    lines.push(catchAll);
   }
 }
 

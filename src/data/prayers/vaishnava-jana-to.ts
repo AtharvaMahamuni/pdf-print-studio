@@ -58,18 +58,6 @@ export const vaishnavaJanaTo: DevotionalDocument = {
       hi: 'संध्या प्रार्थना, एकादशी सत्संग और सामूहिक शांति सभाओं में गाया जाता है।',
       mr: 'सायंकाळच्या प्रार्थनेत, एकादशी सत्संग व सामूहिक भजनांत गायले जाते.',
     },
-    pujaKitPairings: [
-      {
-        domain: 'mantrapdf',
-        slug: 'gayatri-mantra-pdf',
-        label: 'Pair with Gayatri Mantra on MantraPDF',
-        labelByLocale: {
-          hi: 'गायत्री मंत्र (MantraPDF) जोड़ें',
-          mr: 'गायत्री मंत्र (MantraPDF) जोडा',
-        },
-        url: 'https://mantrapdf.in/',
-      },
-    ],
     scienceAndMindfulnessNote: 'Reflective lyrics cultivate empathy, humility, and emotional balance.',
     scienceAndMindfulnessNoteByLocale: {
       hi: '"पीर पराई जाणे रे" जैसी पंक्तियाँ मन में करुणा, विनम्रता और भावनात्मक संतुलन विकसित करती हैं।',

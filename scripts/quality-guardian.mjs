@@ -174,6 +174,23 @@ if (!existsSync(rootSitemapFile)) {
   }
 }
 
+// Site-isolation check: forbid references to sibling domains in published HTML/XML/TXT/JSON
+const ALL_DOMAINS = ['bhajanpdf.in', 'mantrapdf.in', 'aartipdf.in'];
+const siteConfigSrc = readFileSync(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../src/data/site.ts'), 'utf8');
+const ownDomainMatch = siteConfigSrc.match(/canonicalOrigin:\s*'https?:\/\/([^/']+)/);
+const ownDomain = ownDomainMatch ? ownDomainMatch[1] : '';
+const otherDomains = ALL_DOMAINS.filter((d) => d !== ownDomain);
+const isolatedFiles = walk(dist).filter((f) => /\.(html|xml|txt|json)$/i.test(f));
+for (const file of isolatedFiles) {
+  const rel = path.relative(dist, file);
+  const content = readFileSync(file, 'utf8');
+  for (const domain of otherDomains) {
+    if (content.includes(domain)) {
+      failures.push(`${rel}: cross-site reference to forbidden domain "${domain}"`);
+    }
+  }
+}
+
 if (failures.length) {
   for (const f of failures) console.error('SEO Failure:', f);
   process.exit(1);

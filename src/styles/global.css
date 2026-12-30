@@ -423,15 +423,23 @@ summary:focus-visible {
   border-radius: 9999px;
   background: var(--color-surface-card);
   border: 1px solid var(--color-hairline);
+  font-family: var(--font-sans);
   font-size: 0.9375rem;
   font-weight: 500;
   text-decoration: none;
   color: var(--color-ink);
+  cursor: pointer;
 }
 
 .topic-pill:hover {
   border-color: var(--color-gold);
   background: var(--color-canvas-soft);
+}
+
+.topic-pill[aria-pressed='true'] {
+  background: var(--color-primary-cta);
+  color: var(--color-on-primary);
+  border-color: var(--color-primary-cta);
 }
 
 /* Buttons & Interactive Controls (44x44 minimum hit area) */

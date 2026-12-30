@@ -1,7 +1,7 @@
 export type DomainKey = 'aartipdf' | 'bhajanpdf' | 'mantrapdf';
 
 export type LanguageCode = 'hi' | 'mr' | 'hinglish' | 'en';
-export type SiteLocale = 'en' | 'hi' | 'mr' | 'hinglish';
+export type SiteLocale = 'en' | 'hi' | 'mr';
 
 export type SegmentSectionType =
   | 'shanti_mantra'
@@ -58,8 +58,8 @@ export interface DevotionalDocument {
     hinglish: string;
     en: string;
   };
-  seoTitles?: Record<SiteLocale, string>;
-  seoDescriptions: Record<SiteLocale, string>;
+  seoTitles?: Partial<Record<LanguageCode, string>>;
+  seoDescriptions: Record<LanguageCode, string>;
   supportsAvartanCounter?: boolean;
   defaultAvartanTargets?: number[];
   variantSlugs?: string[];
@@ -69,24 +69,17 @@ export interface DevotionalDocument {
   segments: TextSegment[];
   ritualContext: {
     whenToRecite: string;
-    whenToReciteByLocale?: Partial<Record<SiteLocale, string>>;
+    whenToReciteByLocale?: Partial<Record<LanguageCode, string>>;
     avartanRuleNote?: string;
-    avartanRuleNoteByLocale?: Partial<Record<SiteLocale, string>>;
+    avartanRuleNoteByLocale?: Partial<Record<LanguageCode, string>>;
     traditionalSequenceNextSlug?: string;
-    pujaKitPairings?: Array<{
-      domain: DomainKey;
-      slug: string;
-      label: string;
-      labelByLocale?: Partial<Record<SiteLocale, string>>;
-      url: string;
-    }>;
     scienceAndMindfulnessNote: string;
-    scienceAndMindfulnessNoteByLocale?: Partial<Record<SiteLocale, string>>;
+    scienceAndMindfulnessNoteByLocale?: Partial<Record<LanguageCode, string>>;
     sourceNote?: string;
-    sourceNoteByLocale?: Partial<Record<SiteLocale, string>>;
+    sourceNoteByLocale?: Partial<Record<LanguageCode, string>>;
   };
   qa?: QaItem[];
-  qaByLocale?: Partial<Record<SiteLocale, QaItem[]>>;
+  qaByLocale?: Partial<Record<LanguageCode, QaItem[]>>;
   meta?: Record<string, string | number | boolean>;
 }
 
@@ -110,23 +103,23 @@ export interface GuideSection {
 
 export interface GuideArticle {
   slug: string;
-  titles: Record<SiteLocale, string>;
-  seoTitles: Record<SiteLocale, string>;
-  seoDescriptions: Record<SiteLocale, string>;
+  titles: Record<LanguageCode, string>;
+  seoTitles: Record<LanguageCode, string>;
+  seoDescriptions: Record<LanguageCode, string>;
   answerSummary: string;
-  answerSummaryByLocale?: Partial<Record<SiteLocale, string>>;
+  answerSummaryByLocale?: Partial<Record<LanguageCode, string>>;
   readingMinutes: number;
   publishedAt: string;
   updatedAt: string;
   relatedPrayerSlugs: string[];
   sourceNote: string;
-  sourceNoteByLocale?: Partial<Record<SiteLocale, string>>;
+  sourceNoteByLocale?: Partial<Record<LanguageCode, string>>;
   table?: ComparisonTable;
-  tableByLocale?: Partial<Record<SiteLocale, ComparisonTable>>;
+  tableByLocale?: Partial<Record<LanguageCode, ComparisonTable>>;
   sections: GuideSection[];
-  sectionsByLocale?: Partial<Record<SiteLocale, GuideSection[]>>;
+  sectionsByLocale?: Partial<Record<LanguageCode, GuideSection[]>>;
   qa: QaItem[];
-  qaByLocale?: Partial<Record<SiteLocale, QaItem[]>>;
+  qaByLocale?: Partial<Record<LanguageCode, QaItem[]>>;
 }
 
 export interface DeityMeta {
@@ -138,13 +131,13 @@ export interface DeityMeta {
     hinglish?: string;
   };
   summary: string;
-  summaryByLocale?: Partial<Record<SiteLocale, string>>;
+  summaryByLocale?: Partial<Record<LanguageCode, string>>;
   recommendedDay: string;
-  recommendedDayByLocale?: Partial<Record<SiteLocale, string>>;
+  recommendedDayByLocale?: Partial<Record<LanguageCode, string>>;
   guideNote?: string;
-  guideNoteByLocale?: Partial<Record<SiteLocale, string>>;
+  guideNoteByLocale?: Partial<Record<LanguageCode, string>>;
   qa?: QaItem[];
-  qaByLocale?: Partial<Record<SiteLocale, QaItem[]>>;
+  qaByLocale?: Partial<Record<LanguageCode, QaItem[]>>;
 }
 
 export interface FestivalMeta {
@@ -156,22 +149,12 @@ export interface FestivalMeta {
     hinglish?: string;
   };
   summary: string;
-  summaryByLocale?: Partial<Record<SiteLocale, string>>;
+  summaryByLocale?: Partial<Record<LanguageCode, string>>;
   recommendedSlugs: string[];
   guideNote?: string;
-  guideNoteByLocale?: Partial<Record<SiteLocale, string>>;
+  guideNoteByLocale?: Partial<Record<LanguageCode, string>>;
   quickTable?: ComparisonTable;
-  quickTableByLocale?: Partial<Record<SiteLocale, ComparisonTable>>;
+  quickTableByLocale?: Partial<Record<LanguageCode, ComparisonTable>>;
   qa?: QaItem[];
-  qaByLocale?: Partial<Record<SiteLocale, QaItem[]>>;
-}
-
-export interface CrossSiteKitRef {
-  slug: string;
-  domain: DomainKey;
-  titleEn: string;
-  titleHi: string;
-  titleMr: string;
-  originLanguage: 'hi' | 'mr' | 'sa';
-  segments: Array<Pick<TextSegment, 'id' | 'label' | 'hi' | 'mr' | 'hinglish' | 'en'>>;
+  qaByLocale?: Partial<Record<LanguageCode, QaItem[]>>;
 }

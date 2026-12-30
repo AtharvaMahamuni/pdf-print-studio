@@ -34,20 +34,12 @@ const metaByLocale: Record<SiteLocale, { title: string; desc: string; h1: string
     subTitle: 'मराठी बाळबोध व PDF अचूकता',
     subBody: 'प्रत्येक स्तोत्र व अभंगात अचूक बाळबोध देवनागरी व Typst WASM वेक्टर PDF वापरल्याने अक्षरे किंवा जोडाक्षरे तुटत नाहीत.',
   },
-  hinglish: {
-    title: `About ${SITE_CONFIG.brandName} (Hinglish): Sources & Standards`,
-    desc: `${SITE_CONFIG.brandName} ki Devanagari typography, authentic Vedic & Sant sources aur browser-based vector PDF technology.`,
-    h1: `About ${SITE_CONFIG.brandName}`,
-    lead: `${SITE_CONFIG.brandName} Hindi, Marathi, Hinglish aur English mein bina kisi ad ke saaf devotional text aur instant A4 vector PDF deta hai.`,
-    subTitle: 'Devanagari & PDF Craft',
-    subBody: 'Har Sanskrit aur Marathi text screen aur PDF dono mein OpenType shaping (Tiro Devanagari & Typst WASM) use karta hai taki matrayein saaf dikhein.',
-  },
 };
 const m = metaByLocale[locale];
 const sharedUi = SHARED_UI_LABELS[locale];
 ---
 
-<BaseLayout title={m.title} description={m.desc} baseRoutePath="/about" locale={locale} noIndex={true}>
+<BaseLayout title={m.title} description={m.desc} baseRoutePath="/about" locale={locale} noIndex={true} noAlternates={true}>
   <article class="reader-container">
     <h1 style="font-weight: 400; font-size: clamp(1.6rem, 3vw, 2.2rem); margin: 0 0 12px;">
       {m.h1}

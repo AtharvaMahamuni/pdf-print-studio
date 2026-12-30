@@ -78,7 +78,7 @@ const sourceNoteText = doc.ritualContext.sourceNoteByLocale?.[locale] || doc.rit
     sourceNoteText && (
       <p style="margin: 0 0 14px; font-size: 0.875rem; color: var(--color-muted); line-height: 1.6;">
         <strong>{sharedUi.sourceLabel}</strong> {sourceNoteText} ·{' '}
-        <a href={withBase(localizedPath(locale, '/about'))}>{sharedUi.editorialLabel}</a> · {sharedUi.updatedLabel} {EDITORIAL_UPDATED_DATE}
+        <a href={withBase('/about/')}>{sharedUi.editorialLabel}</a> · {sharedUi.updatedLabel} {EDITORIAL_UPDATED_DATE}
       </p>
     )
   }

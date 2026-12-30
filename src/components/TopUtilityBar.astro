@@ -14,8 +14,9 @@ interface Props {
   activeNav?: string;
   locale?: SiteLocale;
   baseRoutePath?: string;
+  showLocalePills?: boolean;
 }
-const { locale = 'en', baseRoutePath = '/' } = Astro.props;
+const { locale = 'en', baseRoutePath = '/', showLocalePills = true } = Astro.props;
 const sharedUi = SHARED_UI_LABELS[locale];
 ---
 
@@ -28,20 +29,22 @@ const sharedUi = SHARED_UI_LABELS[locale];
     </a>
 
     <div class="utility-controls">
-      <div class="site-locale-pills" role="navigation" aria-label="Choose language">
-        {
-          SITE_LOCALES.map((loc) => (
-            <a
-              href={withBase(localizedPath(loc, baseRoutePath))}
-              class="locale-pill"
-              aria-current={loc === locale ? 'true' : undefined}
-              lang={loc === 'hi' ? 'hi' : loc === 'mr' ? 'mr' : 'en'}
-            >
-              {LOCALE_SHORT_LABEL[loc]}
-            </a>
-          ))
-        }
-      </div>
+      {showLocalePills && (
+        <div class="site-locale-pills" role="navigation" aria-label="Choose language">
+          {
+            SITE_LOCALES.map((loc) => (
+              <a
+                href={withBase(localizedPath(loc, baseRoutePath))}
+                class="locale-pill"
+                aria-current={loc === locale ? 'true' : undefined}
+                lang={loc === 'hi' ? 'hi' : loc === 'mr' ? 'mr' : 'en'}
+              >
+                {LOCALE_SHORT_LABEL[loc]}
+              </a>
+            ))
+          }
+        </div>
+      )}
       <button type="button" id="font-dec" class="btn-icon btn-compact" aria-label="Smaller text">A−</button>
       <button type="button" id="font-inc" class="btn-icon btn-compact" aria-label="Bigger text">A+</button>
       <button type="button" id="theme-toggle" class="btn-icon btn-compact" aria-pressed="false" aria-label={sharedUi.nightAria}>{sharedUi.nightBtn}</button>

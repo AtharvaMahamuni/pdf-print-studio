@@ -27,14 +27,9 @@ const {
 
 const baseUrl = import.meta.env.BASE_URL || '/';
 const cleanBase = baseUrl === '/' ? '' : baseUrl.replace(/\/$/, '');
-const defaultPublicOrigin: Record<string, string> = {
-  mantrapdf: 'https://mantrapdf.in',
-  aartipdf: 'https://bhajanpdf.in',
-  bhajanpdf: 'https://bhajanpdf.in',
-};
 const publicBaseUrl = Astro.site
   ? `${Astro.site.toString().replace(/\/$/, '')}${cleanBase}`
-  : defaultPublicOrigin[SITE_CONFIG.domainKey];
+  : SITE_CONFIG.canonicalOrigin;
 const defaultPdfLang: LanguageCode =
   locale === 'en' ? 'hi' : LOCALE_READER_DEFAULT[locale];
 const initialDocSlugs = initialDocs.map((d) => d.slug).join(',');
@@ -133,8 +128,6 @@ const pdfLabels =
         <input id="pdf-watermark-toggle" type="checkbox" checked style="width: 18px; height: 18px;" />
         <span><strong>{pdfLabels.cornerArt}</strong> {pdfLabels.cornerArtSub}</span>
       </label>
-
-      <div id="kit-external-note" class="mono-badge" hidden></div>
 
       <div style="display: flex; flex-direction: column; gap: 10px;">
         <button type="button" id="pdf-download-btn" class="btn-primary" style="width: 100%; min-height: 50px; font-size: 1rem;">
@@ -308,15 +301,12 @@ const pdfLabels =
 
 <script>
   import { PRAYERS } from '../data/prayers';
-  import { getCrossSiteKitRef } from '../data/kit-cross-refs';
   import {
     docToPdfRenderDoc,
-    kitRefToPdfRenderDoc,
     type PdfBuildOptions,
     type PdfLayoutMode,
     type PdfPaperTheme,
     type PdfProgressUpdate,
-    type PdfRenderDoc,
   } from '../lib/typst-pdf';
   import {
     compileTypstPdfClient,
@@ -381,7 +371,6 @@ const pdfLabels =
     const progressLabelEl = document.getElementById('pdf-progress-label') as HTMLElement;
     const progressPctEl = document.getElementById('pdf-progress-pct') as HTMLElement;
     const shareBtn = document.getElementById('pdf-share-btn') as HTMLButtonElement;
-    const kitNoteEl = document.getElementById('kit-external-note')!;
     const scrollViewportEl = document.getElementById('pdf-scroll-viewport') as HTMLElement;
     const prevBtnTop = document.getElementById('pdf-page-prev') as HTMLButtonElement;
     const nextBtnTop = document.getElementById('pdf-page-next') as HTMLButtonElement;
@@ -550,7 +539,6 @@ const pdfLabels =
 
     const params = new URLSearchParams(window.location.search);
     const kitParam = params.get('kit');
-    const externalKitDocs: PdfRenderDoc[] = [];
 
     if (kitParam) {
       if (advDetailsEl) advDetailsEl.open = true;
@@ -558,16 +546,7 @@ const pdfLabels =
       const checkboxes = Array.from(root.querySelectorAll<HTMLInputElement>('.bundle-doc-checkbox'));
       for (const slug of slugs) {
         const cb = checkboxes.find((c) => c.value === slug);
-        if (cb) {
-          cb.checked = true;
-        } else {
-          const ext = getCrossSiteKitRef(slug);
-          if (ext) externalKitDocs.push(kitRefToPdfRenderDoc(ext));
-        }
-      }
-      if (externalKitDocs.length > 0) {
-        kitNoteEl.hidden = false;
-        kitNoteEl.textContent = `+ ${externalKitDocs.length} companion prayer added`;
+        if (cb) cb.checked = true;
       }
     }
 
@@ -611,8 +590,7 @@ const pdfLabels =
     const collectOptions = (): PdfBuildOptions => {
       const checkedSlugs = Array.from(root.querySelectorAll<HTMLInputElement>('.bundle-doc-checkbox:checked'))
         .map((el) => el.value);
-      const localDocs = PRAYERS.filter((p) => checkedSlugs.includes(p.slug)).map(docToPdfRenderDoc);
-      const docs = [...localDocs, ...externalKitDocs];
+      const docs = PRAYERS.filter((p) => checkedSlugs.includes(p.slug)).map(docToPdfRenderDoc);
       if (docs.length === 0 && PRAYERS[0]) {
         docs.push(docToPdfRenderDoc(PRAYERS[0]));
       }

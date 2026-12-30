@@ -3,7 +3,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import FourLangReader from '../components/FourLangReader.astro';
 import FloatingDock from '../components/FloatingDock.astro';
 import PdfCustomizer from '../components/PdfCustomizer.astro';
-import CompletePujaKit from '../components/CompletePujaKit.astro';
 import SeoRitualContext from '../components/SeoRitualContext.astro';
 import SacredDecor from '../components/SacredDecor.astro';
 import { PRAYERS } from '../data/prayers';
@@ -69,7 +68,6 @@ const jsonLd = [
       locale={locale}
     />
   </section>
-  <div class="reader-container"><CompletePujaKit doc={doc} locale={locale} /></div>
   <SeoRitualContext doc={doc} locale={locale} />
   <FloatingDock pdfTarget="#pdf-download-section" />
 </BaseLayout>

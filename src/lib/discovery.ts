@@ -1,6 +1,4 @@
 import { PRAYERS } from '../data/prayers';
-import { DEITIES } from '../data/deities';
-import { FESTIVALS } from '../data/festivals';
 import { GUIDES } from '../data/guides';
 import { SITE_CONFIG } from '../data/site';
 import { INDEXABLE_LOCALES, localizedPath } from '../data/locales';
@@ -79,12 +77,6 @@ export function buildLlmsTxt(site: URL | undefined): Response {
   const prayerLines = PRAYERS.map(
     (p) => `- [${p.titles.en}](${prefix}${localizedPath('en', `/${p.slug}`)}): ${p.titles.hinglish} (${p.recitationMinutes} min)`
   );
-  const deityLines = DEITIES.map(
-    (d) => `- [${d.name.en}](${prefix}${localizedPath('en', `/deity/${d.slug}`)}): ${d.recommendedDay}`
-  );
-  const festivalLines = FESTIVALS.map(
-    (f) => `- [${f.name.en}](${prefix}${localizedPath('en', `/festival/${f.slug}`)})`
-  );
   const guideLines = GUIDES.map(
     (g) => `- [${g.titles.en}](${prefix}${localizedPath('en', `/guides/${g.slug}`)}) (${g.readingMinutes} min guide)`
   );
@@ -108,10 +100,6 @@ export function buildLlmsTxt(site: URL | undefined): Response {
       '',
       '## Multilingual Editions',
       ...localeLines,
-      '',
-      '## Deity & Festival Guides',
-      ...deityLines,
-      ...festivalLines,
       '',
       '## Discovery Endpoints',
       `- [Full Context Index](${prefix}/llms-full.txt)`,
@@ -175,17 +163,6 @@ export function buildFaqAiTxt(site: URL | undefined): Response {
     }
   }
 
-  for (const f of FESTIVALS) {
-    if (!f.qa || f.qa.length === 0) continue;
-    lines.push(`## ${f.name.en}`);
-    lines.push(`Source: ${prefix}${localizedPath('en', `/festival/${f.slug}`)}`);
-    for (const item of f.qa) {
-      lines.push(`Q: ${item.question}`);
-      lines.push(`A: ${item.answer}`);
-      lines.push('');
-    }
-  }
-
   for (const g of GUIDES) {
     lines.push(`## ${g.titles.en}`);
     lines.push(`Source: ${prefix}${localizedPath('en', `/guides/${g.slug}`)}`);
@@ -221,9 +198,6 @@ export function buildAiTxt(site: URL | undefined): Response {
 
 export function buildBrandTxt(site: URL | undefined): Response {
   const prefix = resolveSitePrefix(site, SITE_CONFIG.canonicalOrigin);
-  const siblings = Object.values(SITE_CONFIG.siblings).map(
-    (s) => `- ${s.name} (${s.url}): ${s.tagline}`
-  );
   return textResponse(
     [
       `Brand: ${SITE_CONFIG.brandName}`,
@@ -234,9 +208,6 @@ export function buildBrandTxt(site: URL | undefined): Response {
       `Author: ${SITE_CONFIG.authorName} (${SITE_CONFIG.authorHandle})`,
       'Languages: English (en), Hindi Devanagari (hi), Marathi Balbodh (mr), Hinglish (hi-Latn)',
       'Typography: Tiro Devanagari Hindi, Tiro Devanagari Marathi, Noto Sans Devanagari, Inter, Typst WASM A4 Vector PDF',
-      '',
-      'Companion Sites:',
-      ...siblings,
     ].join('\n')
   );
 }
@@ -286,7 +257,6 @@ export function buildIdentityJson(site: URL | undefined): Response {
     canonical: SITE_CONFIG.canonicalOrigin,
     author: SITE_CONFIG.authorName,
     handle: SITE_CONFIG.authorHandle,
-    siblings: SITE_CONFIG.siblings,
   };
   return textResponse(JSON.stringify(payload, null, 2), 'application/json; charset=utf-8');
 }

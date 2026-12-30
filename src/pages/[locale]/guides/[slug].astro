@@ -4,7 +4,7 @@ import { GUIDES } from '../../../data/guides';
 import type { GuideArticle, SiteLocale } from '../../../types/devotional';
 
 export function getStaticPaths() {
-  const locales: SiteLocale[] = ['hi', 'mr', 'hinglish'];
+  const locales: SiteLocale[] = ['hi', 'mr'];
   return locales.flatMap((locale) =>
     GUIDES.map((guide) => ({
       params: { locale, slug: guide.slug },

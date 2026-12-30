@@ -36,12 +36,6 @@ const copyByLocale: Record<SiteLocale, { title: string; seoTitle: string; desc: 
     desc: 'संत ज्ञानेश्वर महाराजांचा २८ अभंगांचा हरिपाठ, आषाढी व कार्तिकी एकादशी भजन क्रम आणि अनुक्रमणिका PDF पुस्तिका माहिती.',
     lead: 'वारकरी संप्रदाय व घरगुती भजन मंडळासाठी अचूक अभंग मार्गदर्शन.',
   },
-  hinglish: {
-    title: 'Haripath 28 Abhangas & Ekadashi Bhajan Guides',
-    seoTitle: `Haripath & Ekadashi Bhajan Satsang Guides | ${SITE_CONFIG.brandName}`,
-    desc: 'Sampurna Haripath ke 28 abhangas ka parichay, Devaachiye Dwari arth aur Ekadashi bhajan satsang sequence free PDF ke saath.',
-    lead: 'Asaan satsang aur abhang guides auto-indexed Songbook PDF links ke saath.',
-  },
 };
 const c = copyByLocale[locale];
 const jsonLd = [
@@ -72,7 +66,7 @@ const jsonLd = [
 ];
 ---
 
-<BaseLayout title={c.seoTitle} description={c.desc} baseRoutePath={baseRoutePath} locale={locale} jsonLd={jsonLd} noIndex={true}>
+<BaseLayout title={c.seoTitle} description={c.desc} baseRoutePath={baseRoutePath} locale={locale} jsonLd={jsonLd} noIndex={true} noAlternates={true}>
   <div class="reader-container">
     <nav class="back-bar no-print" aria-label="Breadcrumb">
       <a href={withBase(localizedPath(locale, '/'))} class="back-pill">← {ui.navMain}</a>

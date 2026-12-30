@@ -4,7 +4,7 @@ import { PRAYERS } from '../../data/prayers';
 import type { DevotionalDocument, SiteLocale } from '../../types/devotional';
 
 export function getStaticPaths() {
-  const locales: SiteLocale[] = ['hi', 'mr', 'hinglish'];
+  const locales: SiteLocale[] = ['hi', 'mr'];
   return locales.flatMap((locale) =>
     PRAYERS.map((doc) => ({
       params: { locale, slug: doc.slug },
