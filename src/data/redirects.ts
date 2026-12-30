@@ -18,9 +18,10 @@ export const SITE_SLUG_REDIRECTS: SlugRedirect[] = [
   { fromSlug: 'vaishnava-jana-to', toPath: '/vaishnava-jana-to-bhajan-pdf', label: 'Vaishnava Jana To' },
   { fromSlug: 'vaishnava-jana-to-pdf', toPath: '/vaishnava-jana-to-bhajan-pdf', label: 'Vaishnava Jana To PDF' },
   { fromSlug: 'vaishnav-jan-to', toPath: '/vaishnava-jana-to-bhajan-pdf', label: 'Vaishnava Jana To' },
-  { fromSlug: 'shri-krishna-govind-hare-murari', toPath: '/shri-krishna-govind-hare-murari-pdf', label: 'Shri Krishna Govind Hare Murari' },
-  { fromSlug: 'he-nath-narayan-vasudeva', toPath: '/shri-krishna-govind-hare-murari-pdf', label: 'He Nath Narayan Vasudeva' },
-  { fromSlug: 'krishna-govind-hare-murari-pdf', toPath: '/shri-krishna-govind-hare-murari-pdf', label: 'Krishna Govind Hare Murari PDF' },
+  { fromSlug: 'shri-krishna-govind-hare-murari', toPath: '/', label: 'Shri Krishna Govind Hare Murari' },
+  { fromSlug: 'he-nath-narayan-vasudeva', toPath: '/', label: 'He Nath Narayan Vasudeva' },
+  { fromSlug: 'krishna-govind-hare-murari-pdf', toPath: '/', label: 'Krishna Govind Hare Murari PDF' },
+  { fromSlug: 'shri-krishna-govind-hare-murari-pdf', toPath: '/', label: 'Shri Krishna Govind Hare Murari PDF' },
   { fromSlug: 'booklet', toPath: '/booklet-builder', label: 'Satsang Songbook Builder' },
   { fromSlug: 'guide', toPath: '/guides', label: 'Satsang Guides' },
 ];

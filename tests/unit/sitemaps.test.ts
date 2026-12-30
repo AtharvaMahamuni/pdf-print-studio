@@ -51,7 +51,7 @@ describe('Hierarchical scalable sitemaps', () => {
   it('automatically shards collections when content scales past chunk size', () => {
     const scaled = getSitemapShards(SITE_CONFIG.canonicalOrigin, 2);
     const enPrayerShards = scaled.filter((s) => s.section === 'prayers' && s.locale === 'en');
-    expect(enPrayerShards.length).toBeGreaterThanOrEqual(3);
+    expect(enPrayerShards.length).toBeGreaterThanOrEqual(2);
     expect(enPrayerShards[0].shardId).toBe('prayers-en-1');
     expect(enPrayerShards[1].shardId).toBe('prayers-en-2');
 

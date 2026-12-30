@@ -66,7 +66,7 @@ export const FESTIVALS: FestivalMeta[] = [
       hi: 'श्रीकृष्ण जन्माष्टमी संध्या हेतु अच्युतम केशवम, श्री कृष्ण गोविंद हरे मुरारी, सुंदर ते ध्यान और हरिपाठ का सामूहिक गायन संग्रह।',
       mr: 'गोकुळाष्टमी भजन संध्येसाठी अच्युतम केशवम, श्रीकृष्ण गोविंद हरे मुरारी, सुंदर ते ध्यान व हरिपाठ संग्रह.',
     },
-    recommendedSlugs: ['achyutam-keshavam-bhajan-pdf', 'shri-krishna-govind-hare-murari-pdf', 'sundar-te-dhyan-abhang-pdf', 'haripath-abhang-pdf'],
+    recommendedSlugs: ['achyutam-keshavam-bhajan-pdf', 'sundar-te-dhyan-abhang-pdf', 'haripath-abhang-pdf'],
     guideNote:
       'Celebrate midnight Janmashtami bhajan sandhya with clear chorus sheets in Hindi, Marathi, Hinglish, and English, then close with Aarti Kunj Bihari Ki on AartiPDF.in.',
     guideNoteByLocale: {

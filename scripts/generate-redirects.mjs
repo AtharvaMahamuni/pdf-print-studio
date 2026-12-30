@@ -118,6 +118,48 @@ for (const catchAll of ['/hinglish / 301', '/hinglish/ / 301', '/hinglish/* / 30
   }
 }
 
+// Deleted zero-traffic prayers & guides → 301 to / (trailing-slash primary, stays within top 100 rules)
+function addSingleRule(fromPath, toPath) {
+  const cleanFrom = withTrailingSlash(fromPath.startsWith('/') ? fromPath : `/${fromPath}`);
+  const cleanTo = withTrailingSlash(toPath.startsWith('/') ? toPath : `/${toPath}`);
+  if (seen.has(cleanFrom) || cleanFrom === cleanTo) return;
+  const relHtml = cleanFrom === '/' ? 'index.html' : path.join(cleanFrom.replace(/^\/|\/$/g, ''), 'index.html');
+  if (existsSync(path.join(distDir, relHtml))) return;
+  seen.add(cleanFrom);
+  lines.push(`${cleanFrom} ${cleanTo} 301`);
+}
+const RETIRED_PRAYER_SLUGS = {
+  bhajanpdf: ['shri-krishna-govind-hare-murari-pdf'],
+  mantrapdf: ['mahalakshmi-ashtakam-pdf', 'sankat-mochan-hanuman-ashtak-pdf'],
+  aartipdf: [
+    'hanuman-chalisa-pdf',
+    'hanuman-ji-ki-aarti-pdf',
+    'laxmi-ji-ki-aarti-pdf',
+    'aarti-kunj-bihari-ki-pdf',
+    'om-jai-jagdish-hare-pdf',
+    'jai-ambe-gauri-aarti-pdf',
+  ],
+};
+const RETIRED_GUIDE_SLUGS = {
+  bhajanpdf: ['ekadashi-bhajan-satsang-guide'],
+  mantrapdf: ['how-to-do-sri-suktam-puja-at-home', 'mahamrityunjaya-mantra-meaning-benefits-myths'],
+  aartipdf: [
+    'diwali-ganesh-laxmi-aarti-sequence',
+    'hanuman-chalisa-and-aarti-order',
+    'janmashtami-krishna-aarti-bhajan-order',
+  ],
+};
+for (const slug of RETIRED_PRAYER_SLUGS[mod.SITE_CONFIG.domainKey] || []) {
+  addSingleRule(`/${slug}`, '/');
+  addSingleRule(`/hi/${slug}`, '/hi/');
+  addSingleRule(`/mr/${slug}`, '/mr/');
+}
+for (const slug of RETIRED_GUIDE_SLUGS[mod.SITE_CONFIG.domainKey] || []) {
+  addSingleRule(`/guides/${slug}`, '/guides/');
+  addSingleRule(`/hi/guides/${slug}`, '/guides/');
+  addSingleRule(`/mr/guides/${slug}`, '/guides/');
+}
+
 for (const r of mod.SITE_SLUG_REDIRECTS) {
   if (canonicalSlugs.has(r.fromSlug)) continue;
   addRule(`/${r.fromSlug}`, r.toPath);
