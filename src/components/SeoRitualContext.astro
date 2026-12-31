@@ -121,12 +121,17 @@ const sourceNoteText = doc.ritualContext.sourceNoteByLocale?.[locale] || doc.rit
   }
 
   {
-    relatedPrayers.length > 0 && (
+    (nextPrayer || relatedPrayers.length > 0) && (
       <div class="no-print" style="margin-top: 22px;">
         <h3 style="margin: 0 0 10px; font-weight: 600; font-size: 0.9375rem; color: var(--color-muted);">
           {relatedHeading}
         </h3>
         <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+          {nextPrayer && (
+            <a href={withBase(localizedPath(locale, `/${nextPrayer.slug}`))} class="topic-pill">
+              {nextPrayer.titles[locale] || nextPrayer.titles.en} →
+            </a>
+          )}
           {relatedPrayers.map((item) => (
             <a href={withBase(localizedPath(locale, `/${item.slug}`))} class="topic-pill">
               {item.titles[locale]}
@@ -137,17 +142,10 @@ const sourceNoteText = doc.ritualContext.sourceNoteByLocale?.[locale] || doc.rit
     )
   }
 
-  {
-    nextPrayer && (
-      <div class="today-pill no-print" style="margin-top: 22px;">
-        <div>
-          <div style="font-size: 0.75rem; color: var(--color-muted); font-weight: 600;">{sharedUi.nextInSequenceLabel}</div>
-          <div style="font-weight: 500; margin-top: 2px;">{nextPrayer.titles[locale] || nextPrayer.titles.en}</div>
-        </div>
-        <a href={withBase(localizedPath(locale, `/${nextPrayer.slug}`))} class="btn-secondary">
-          {sharedUi.continueCta}
-        </a>
-      </div>
-    )
-  }
+  <nav class="no-print" aria-label="Language editions" style="margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--color-hairline-soft); display: flex; gap: 12px; flex-wrap: wrap; font-size: 0.875rem; color: var(--color-muted);">
+    <span>Editions:</span>
+    <a href={withBase(localizedPath('en', `/${doc.slug}`))} aria-current={locale === 'en' ? 'page' : undefined}>English</a>
+    <a href={withBase(localizedPath('hi', `/${doc.slug}`))} lang="hi" aria-current={locale === 'hi' ? 'page' : undefined}>हिंदी</a>
+    <a href={withBase(localizedPath('mr', `/${doc.slug}`))} lang="mr" aria-current={locale === 'mr' ? 'page' : undefined}>मराठी</a>
+  </nav>
 </section>

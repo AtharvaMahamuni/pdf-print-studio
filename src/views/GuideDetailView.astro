@@ -58,8 +58,7 @@ const jsonLd = [
 <BaseLayout title={guide.seoTitles[locale]} description={guide.seoDescriptions[locale]} baseRoutePath={baseRoutePath} locale={locale} jsonLd={jsonLd}>
   <article class="reader-container">
     <nav class="back-bar no-print" aria-label="Breadcrumb">
-      <a href={withBase('/guides/')} class="back-pill">← {sharedUi.allGuidesBtn}</a>
-      <a href={withBase(localizedPath(locale, '/'))} class="back-pill">{ui.navMain}</a>
+      <a href={withBase(localizedPath(locale, '/'))} class="back-pill">← {ui.navMain}</a>
     </nav>
 
     <header style="margin-bottom: 18px;">

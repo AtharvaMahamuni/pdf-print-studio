@@ -95,7 +95,6 @@ export function buildLlmsTxt(site: URL | undefined): Response {
       `- [Custom Booklet PDF Builder](${prefix}/booklet-builder/): Combine texts into a printable A4 vector PDF`,
       '',
       '## Puja & Reading Guides',
-      `- [All Guides](${prefix}/guides/)`,
       ...guideLines,
       '',
       '## Multilingual Editions',

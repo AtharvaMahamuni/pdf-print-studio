@@ -2,28 +2,21 @@ import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
 test.describe('BhajanPDF.in Multilingual, Satsang Songbook & Mobile E2E', () => {
-  test('homepage inline filters, /hi/, /mr/, and root utility noindex policy pass axe-core', async ({ page }) => {
+  test('homepage, /hi/, /mr/, prayer routes, and root utility noindex policy pass axe-core', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('h1')).toBeVisible();
     await expect(page.locator('link[rel="alternate"][hreflang="hi"]')).toBeAttached();
     await expect(page.locator('link[rel="alternate"][hreflang="mr"]')).toBeAttached();
     await expect(page.locator('link[rel="alternate"][hreflang="hi-Latn"]')).toHaveCount(0);
-    const totalRows = await page.locator('.pothi-list .pothi-row').count();
-    expect(totalRows).toBeGreaterThan(0);
-    const deityFilter = page.locator('#topic-filters button[data-filter-type="deity"]').first();
-    await deityFilter.click();
-    await expect(deityFilter).toHaveAttribute('aria-pressed', 'true');
-    const visibleFiltered = await page.locator('.pothi-list .pothi-row:visible').count();
-    expect(visibleFiltered).toBeGreaterThan(0);
-    expect(visibleFiltered).toBeLessThanOrEqual(totalRows);
-    await page.locator('#topic-filters button[data-filter-type="all"]').click();
-    await expect(page.locator('.pothi-list .pothi-row:visible')).toHaveCount(totalRows);
+    await expect(page.locator('#topic-filters')).toHaveCount(0);
+    await expect(page.locator('.pothi-list .pothi-row')).toHaveCount(4);
     const resHome = await new AxeBuilder({ page: page as never }).analyze();
     expect(resHome.violations).toEqual([]);
 
     await page.goto('/haripath-abhang-pdf/');
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     await expect(page.locator('#prayer-reader')).toHaveAttribute('data-active-lang', 'mr');
+    await expect(page.locator('.site-locale-pills')).toHaveCount(0);
     await expect(page.locator('link[rel="alternate"][hreflang="hi"]')).toBeAttached();
     await expect(page.locator('link[rel="alternate"][hreflang="mr"]')).toBeAttached();
 
@@ -37,7 +30,7 @@ test.describe('BhajanPDF.in Multilingual, Satsang Songbook & Mobile E2E', () => 
     const resMr = await new AxeBuilder({ page: page as never }).analyze();
     expect(resMr.violations).toEqual([]);
 
-    for (const noindexRoute of ['/about/', '/privacy/', '/guides/', '/booklet-builder/']) {
+    for (const noindexRoute of ['/about/', '/privacy/', '/booklet-builder/']) {
       await page.goto(noindexRoute);
       await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, follow');
       await expect(page.locator('link[rel="alternate"]')).toHaveCount(0);

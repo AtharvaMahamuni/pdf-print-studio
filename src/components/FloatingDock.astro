@@ -13,15 +13,9 @@ const { pdfTarget = '#pdf-download-section' } = Astro.props;
     <button type="button" id="dock-speed-btn" class="btn-secondary btn-compact" aria-label="Change scroll speed">
       1x
     </button>
-    <span id="wake-lock-badge" class="mono-badge" hidden style="color: var(--color-semantic-success);">
-      Awake
-    </span>
   </div>
 
   <div class="dock-group">
-    <button type="button" id="dock-bell-btn" class="btn-secondary btn-compact" aria-label="Ring temple bell">
-      Bell
-    </button>
     <a href={pdfTarget} class="btn-primary btn-compact">PDF ↓</a>
   </div>
 </aside>

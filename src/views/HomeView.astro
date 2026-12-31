@@ -1,10 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PanchangStrip from '../components/PanchangStrip.astro';
-import SacredDecor from '../components/SacredDecor.astro';
 import { PRAYERS } from '../data/prayers';
-import { DEITIES } from '../data/deities';
-import { FESTIVALS } from '../data/festivals';
+import { GUIDES } from '../data/guides';
 import { SITE_CONFIG } from '../data/site';
 import { SHARED_UI_LABELS, SITE_UI, localizedPath } from '../data/locales';
 import type { SiteLocale } from '../types/devotional';
@@ -17,7 +14,6 @@ interface Props {
 const { locale } = Astro.props;
 const ui = SITE_UI[locale];
 const sharedUi = SHARED_UI_LABELS[locale];
-const allFilterLabel = locale === 'hi' ? 'सभी' : locale === 'mr' ? 'सर्व' : 'All';
 const homeUrl = resolveCanonicalUrl(Astro.site, SITE_CONFIG.canonicalOrigin, localizedPath(locale, '/'));
 const homeFaqsByLocale = {
   en: [
@@ -43,6 +39,10 @@ const homeFaqsByLocale = {
       q: 'क्या यहाँ हरिपाठ और कृष्ण भजन बड़े अक्षरों में पढ़ व प्रिंट कर सकते हैं?',
       a: 'हाँ। ऊपर A+ से स्क्रीन फ़ॉन्ट बड़ा करें और PDF बनाते समय फ़ॉन्ट स्केल बढ़ाकर साफ़ A4 प्रिंट निकालें।',
     },
+    {
+      q: 'क्या इस वेबसाइट पर भजन पढ़ने या PDF डाउनलोड करने के लिए कोई शुल्क या लॉगिन है?',
+      a: 'नहीं। BhajanPDF.in पूरी तरह निःशुल्क और विज्ञापन-मुक्त है; सभी अभंग व भजन की PDF बिना किसी खाते या सर्वर अपलोड के सीधे आपके ब्राउज़र में बनती हैं।',
+    },
   ],
   mr: [
     {
@@ -55,7 +55,7 @@ const homeFaqsByLocale = {
     },
     {
       q: 'मोठ्या अक्षरांत प्रिंट काढता येते का?',
-      a: 'होय, A+ बटनाने अक्षरे मोठी करा आणि रात्रीच्या वाचनासाठी Night मोड निवडा. सर्व PDF थेट तुमच्या ब्राउझरमध्ये जाहिरातींशिवाय तयार होतात.',
+      a: 'होय, A+ बटनाने अक्षरे मोठी करा आणि रात्रीच्या वाचनासाठी Night मोड निवडा. सर्व PDF थेट तुमच्या ब्राउझरमध्ये जाहिरातींशिवाय व कोणत्याही लॉगिनशिवाय तयार होतात, त्यामुळे तुमची माहिती कुठेही अपलोड केली जात नाही.',
     },
   ],
 };
@@ -97,12 +97,9 @@ const jsonLd = [
     <p style="margin: 0 auto; max-width: 56ch; color: var(--color-body); font-size: 1rem;">
       {ui.homeLead}
     </p>
-    <PanchangStrip locale={locale} />
   </section>
 
-  <SacredDecor variant="divider" label="॥ श्री पांडुरंग हरी ॥" />
-
-  <section aria-labelledby="main-bhajans-heading">
+  <section aria-labelledby="main-bhajans-heading" style="margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--color-hairline-soft);">
     <div style="max-width: 720px; margin: 0 auto 12px; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
       <h2 id="main-bhajans-heading" style="margin: 0; font-weight: 400; font-size: 1.35rem;">{ui.sectionMainTitle}</h2>
       <a href={withBase('/booklet-builder/?kit=haripath-abhang-pdf,sundar-te-dhyan-abhang-pdf,achyutam-keshavam-bhajan-pdf')} style="font-size: 0.9rem; color: var(--color-primary-ink); font-weight: 500; text-decoration: none;">
@@ -118,8 +115,6 @@ const jsonLd = [
             <a
               href={withBase(localizedPath(locale, `/${p.slug}`))}
               class="pothi-row"
-              data-deities={p.deitySlugs.join(',')}
-              data-festivals={p.festivalSlugs.join(',')}
             >
               <div>
                 <div
@@ -143,54 +138,27 @@ const jsonLd = [
     </div>
   </section>
 
-  <SacredDecor variant="divider" label="॥ भजन संग्रह ॥" />
-
-  <section aria-labelledby="topics-heading">
-    <h2 id="topics-heading" style="max-width: 720px; margin: 0 auto 12px; font-weight: 400; font-size: 1.2rem;">
-      {ui.deitiesHeading}
-    </h2>
-    <div class="pill-links-row" id="topic-filters" role="group" aria-labelledby="topics-heading">
-      <button type="button" class="topic-pill" data-filter-type="all" data-filter-slug="" aria-pressed="true">
-        {allFilterLabel}
-      </button>
-      {
-        DEITIES.map((d) => (
-          <button
-            type="button"
-            class="topic-pill"
-            data-filter-type="deity"
-            data-filter-slug={d.slug}
-            aria-pressed="false"
-          >
-            {locale === 'mr' ? d.name.mr : locale === 'hi' ? d.name.hi : d.name.en}
-          </button>
-        ))
-      }
-      {
-        FESTIVALS.map((f) => (
-          <button
-            type="button"
-            class="topic-pill"
-            data-filter-type="festival"
-            data-filter-slug={f.slug}
-            aria-pressed="false"
-          >
-            {locale === 'mr' ? f.name.mr : locale === 'hi' ? f.name.hi : f.name.en}
-          </button>
-        ))
-      }
-    </div>
-  </section>
+  {
+    GUIDES.length > 0 && (
+      <section aria-labelledby="home-guides-heading" style="max-width: 720px; margin: 28px auto 0; padding-top: 22px; border-top: 1px solid var(--color-hairline-soft);">
+        <h2 id="home-guides-heading" style="margin: 0 0 12px; font-weight: 400; font-size: 1.2rem;">
+          {sharedUi.stepGuidesHeading}
+        </h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+          {GUIDES.map((g) => (
+            <a href={withBase(localizedPath(locale, `/guides/${g.slug}`))} class="topic-pill">
+              {g.titles[locale]} →
+            </a>
+          ))}
+        </div>
+      </section>
+    )
+  }
 
   <section aria-labelledby="home-faq-heading" style="max-width: 720px; margin: 28px auto 0; padding-top: 22px; border-top: 1px solid var(--color-hairline-soft);">
-    <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px;">
-      <h2 id="home-faq-heading" style="margin: 0; font-weight: 400; font-size: 1.25rem;">
-        {faqHeading}
-      </h2>
-      <a href={withBase('/guides/')} style="font-size: 0.875rem; color: var(--color-primary-ink); font-weight: 500; text-decoration: none;">
-        {sharedUi.guidesLinkCta}
-      </a>
-    </div>
+    <h2 id="home-faq-heading" style="margin: 0 0 10px; font-weight: 400; font-size: 1.25rem;">
+      {faqHeading}
+    </h2>
     {homeFaqs.map((item) => (
       <article style="border-bottom: 1px solid var(--color-hairline-soft); padding: 10px 0;">
         <h3 style="margin: 0 0 4px; font-weight: 600; font-size: 0.96875rem; color: var(--color-ink);">{item.q}</h3>
@@ -198,41 +166,4 @@ const jsonLd = [
       </article>
     ))}
   </section>
-
-  <script is:inline>
-    (() => {
-      const container = document.getElementById('topic-filters');
-      if (!container) return;
-      const buttons = Array.from(container.querySelectorAll('button[data-filter-type]'));
-      const rows = Array.from(document.querySelectorAll('.pothi-list .pothi-row[data-deities]'));
-      const applyFilter = (type, slug, updateHash) => {
-        buttons.forEach((btn) => {
-          const active = btn.dataset.filterType === type && (btn.dataset.filterSlug || '') === slug;
-          btn.setAttribute('aria-pressed', String(active));
-        });
-        rows.forEach((row) => {
-          if (type === 'all' || !slug) {
-            row.hidden = false;
-            return;
-          }
-          const attr = type === 'deity' ? row.dataset.deities || '' : row.dataset.festivals || '';
-          const items = attr.split(',').filter(Boolean);
-          row.hidden = !items.includes(slug);
-        });
-        if (updateHash) {
-          const nextHash = type === 'all' || !slug ? '' : `#filter=${type}:${encodeURIComponent(slug)}`;
-          if (window.location.hash !== nextHash) {
-            history.replaceState(null, '', window.location.pathname + window.location.search + nextHash);
-          }
-        }
-      };
-      buttons.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          applyFilter(btn.dataset.filterType || 'all', btn.dataset.filterSlug || '', true);
-        });
-      });
-      const m = window.location.hash.match(/^#filter=(deity|festival):([^&]+)$/);
-      if (m) applyFilter(m[1], decodeURIComponent(m[2]), false);
-    })();
-  </script>
 </BaseLayout>

@@ -76,12 +76,14 @@ const lines = [
   '/mr/booklet-builder/ /booklet-builder/ 301',
   '/hinglish/booklet-builder /booklet-builder/ 301',
   '/hinglish/booklet-builder/ /booklet-builder/ 301',
-  '/hi/guides /guides/ 301',
-  '/hi/guides/ /guides/ 301',
-  '/mr/guides /guides/ 301',
-  '/mr/guides/ /guides/ 301',
-  '/hinglish/guides /guides/ 301',
-  '/hinglish/guides/ /guides/ 301',
+  '/guides / 301',
+  '/guides/ / 301',
+  '/hi/guides /hi/ 301',
+  '/hi/guides/ /hi/ 301',
+  '/mr/guides /mr/ 301',
+  '/mr/guides/ /mr/ 301',
+  '/hinglish/guides / 301',
+  '/hinglish/guides/ / 301',
   '/hinglish/guides/* /guides/:splat 301',
   `/${legacySubpath} / 301`,
   `/${legacySubpath}/ / 301`,
@@ -155,9 +157,9 @@ for (const slug of RETIRED_PRAYER_SLUGS[mod.SITE_CONFIG.domainKey] || []) {
   addSingleRule(`/mr/${slug}`, '/mr/');
 }
 for (const slug of RETIRED_GUIDE_SLUGS[mod.SITE_CONFIG.domainKey] || []) {
-  addSingleRule(`/guides/${slug}`, '/guides/');
-  addSingleRule(`/hi/guides/${slug}`, '/guides/');
-  addSingleRule(`/mr/guides/${slug}`, '/guides/');
+  addSingleRule(`/guides/${slug}`, '/');
+  addSingleRule(`/hi/guides/${slug}`, '/hi/');
+  addSingleRule(`/mr/guides/${slug}`, '/mr/');
 }
 
 for (const r of mod.SITE_SLUG_REDIRECTS) {
