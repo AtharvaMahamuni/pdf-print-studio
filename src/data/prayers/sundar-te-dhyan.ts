@@ -86,9 +86,9 @@ export const sundarTeDhyan: DevotionalDocument = {
         'Yes. Switch script tabs above for Marathi Balbodh, Hindi, Hinglish, or English translation, adjust font size if needed, and export an A4 PDF below.',
     },
     {
-      question: 'Where can I read Sundar Te Dhyan lyrics in English with meaning?',
+      question: 'Where can I read Sundar Te Dhyan lyrics in English and Sundar Te Dhyan meaning?',
       answer:
-        'Switch the reading tabs above to Hinglish for Romanized Sundar Te Dhyan lyrics in English script, or tap English / + Meaning to read the full translation alongside the Marathi abhang.',
+        'Switch the reading tabs above to Marathi for Sundar Te Dhyan lyrics in Marathi, Hinglish for Romanized lyrics in English script, or tap English / + Meaning for Sundar Te Dhyan Ubhe Vitevari meaning alongside the full abhang.',
     },
   ],
   qaByLocale: {

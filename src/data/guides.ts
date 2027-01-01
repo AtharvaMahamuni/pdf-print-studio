@@ -78,7 +78,7 @@ export const GUIDES: GuideArticle[] = [
       {
         heading: 'How Families Recite Haripath in Evening Satsang',
         paragraphs: [
-          'In Warkari mandals, Abhangas are sung in Raga Bhairavi to steady Bhajani Theka clapping (taal), interspersed with short "Vithoba Rakhumai" refrains so everyone from children to elders can join.',
+          'In Warkari mandals, Abhangas are sung in Raga Bhairavi to steady Bhajani Theka clapping (taal), interspersed with short "Vithoba Rakhumai" refrains so everyone from children to elders can join. Use the main Haripath PDF with meaning page below to follow all 28 Abhangas or print an A4 booklet for the group.',
         ],
       },
     ],

@@ -67,6 +67,24 @@ const defaultLang: LanguageCode =
     </div>
   </div>
 
+  {doc.segments.length >= 10 && (
+    <nav
+      class="abhang-jump no-print"
+      aria-label={locale === 'mr' ? 'अभंग क्रमांक निवडा' : locale === 'hi' ? 'अभंग क्रम चुनें' : 'Jump to Abhang'}
+    >
+      <span class="abhang-jump-label">
+        {locale === 'mr' ? 'अभंग:' : locale === 'hi' ? 'अभंग:' : 'Abhang:'}
+      </span>
+      <div class="abhang-jump-grid">
+        {doc.segments.map((seg, idx) => (
+          <a href={`#${seg.id}`} class="abhang-jump-link" aria-label={`${locale === 'mr' || locale === 'hi' ? 'अभंग' : 'Abhang'} ${idx + 1}`}>
+            {idx + 1}
+          </a>
+        ))}
+      </div>
+    </nav>
+  )}
+
   <div class="pothi-paper">
     {
       doc.segments.map((seg) => (

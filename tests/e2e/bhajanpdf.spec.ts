@@ -17,6 +17,7 @@ test.describe('BhajanPDF.in Multilingual, Satsang Songbook & Mobile E2E', () => 
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     await expect(page.locator('#reader-h1')).toHaveText('Sampurna Haripath PDF (All 28 Abhangas)');
     await expect(page.locator('.segment-card')).toHaveCount(28);
+    await expect(page.locator('.abhang-jump-link')).toHaveCount(28);
     await expect(page.locator('#prayer-reader')).toHaveAttribute('data-active-lang', 'mr');
     await expect(page.locator('.site-locale-pills')).toHaveCount(0);
     await expect(page.locator('link[rel="alternate"][hreflang="hi"]')).toBeAttached();
