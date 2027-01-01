@@ -44,10 +44,10 @@ export const SITE_UI = {
     navFestivals: 'Satsangs',
     navBuilder: 'Songbook Builder',
     homeBadge: 'Sant Vani Abhangs · Auto-Indexed Songbook · Vector PDF',
-    homeH1: 'Sant Vani Abhangs, Bhajans & Satsang Songbooks',
+    homeH1: 'Bhajan PDF & Marathi Abhang Songbooks',
     homeLead:
-      'Read Sant Dnyaneshwar Haripath, Tukaram Abhangs, Achyutam Keshavam, and Vaishnava Jana To in 4 languages and export an auto-indexed A4 songbook PDF.',
-    sectionMainTitle: 'Bhajans & Sant Abhangs (Lyrics + PDF)',
+      'Read and download free A4 bhajan PDF and Marathi abhang PDF booklets: Sant Dnyaneshwar Sampurna Haripath (all 28 abhangas), Sundar Te Dhyan, and Achyutam Keshavam in Hindi, Marathi, Hinglish, and English.',
+    sectionMainTitle: 'Bhajans & Marathi Abhang PDF Library',
     customBookletLink: 'Build Auto-Indexed Songbook PDF →',
     readAndPdfCta: 'Read & PDF',
     downloadPdfCta: 'Download PDF',
@@ -59,9 +59,9 @@ export const SITE_UI = {
     customizePdfHeading: 'Customize & Download Songbook PDF',
     customizePdfSub:
       'Bundling 3+ Bhajans or Abhangs automatically adds a Cover Page & numbered Table of Contents.',
-    homeSeoTitle: 'BhajanPDF.in: Haripath PDF, Sant Abhangs & Bhajan Songbooks',
+    homeSeoTitle: 'Bhajan PDF & Marathi Abhang PDF Songbooks | BhajanPDF',
     homeSeoDesc:
-      'Read and download Haripath PDF, Sundar Te Dhyan Abhang, Achyutam Keshavam, and Vaishnava Jana To in Hindi, Marathi, Hinglish, and English.',
+      'Print free A4 bhajan PDF and Marathi abhang PDF booklets: Sant Dnyaneshwar Sampurna Haripath (28 abhangas), Tukaram abhangs, and Krishna bhajans.',
   },
   hi: {
     navMain: 'भजन संग्रह',
@@ -69,10 +69,10 @@ export const SITE_UI = {
     navFestivals: 'सत्संग',
     navBuilder: 'भजन पुस्तिका',
     homeBadge: '४ भाषाएँ · स्वचालित अनुक्रमणिका · वेक्टर PDF',
-    homeH1: 'संत वाणी अभंग, भजन एवं सत्संग गीत-पुस्तिका PDF',
+    homeH1: 'भजन PDF, संपूर्ण हरिपाठ व संत अभंग संग्रह',
     homeLead:
-      'संत ज्ञानेश्वर हरिपाठ, तुकाराम अभंग, अच्युतम केशवम और वैष्णव जन तो हिंदी, मराठी, हिंग्लिश व अर्थ सहित पढ़ें और अनुक्रमणिका सहित A4 PDF बनाएँ।',
-    sectionMainTitle: 'भजन एवं संत अभंग (पाठ + PDF)',
+      'संत ज्ञानेश्वर का संपूर्ण हरिपाठ (सभी २८ अभंग), तुकाराम अभंग सुंदर ते ध्यान और अच्युतम केशवम कृष्ण भजन हिंदी, मराठी, हिंग्लिश व अर्थ सहित पढ़ें और अनुक्रमणिका सहित A4 PDF बनाएँ।',
+    sectionMainTitle: 'संपूर्ण हरिपाठ, अभंग व कृष्ण भजन (पाठ + PDF)',
     customBookletLink: 'सत्संग भजन पुस्तिका PDF बनाएँ →',
     readAndPdfCta: 'पाठ व PDF',
     downloadPdfCta: 'PDF डाउनलोड',
@@ -84,9 +84,9 @@ export const SITE_UI = {
     customizePdfHeading: 'भजन पुस्तिका वेक्टर PDF डाउनलोड करें',
     customizePdfSub:
       '३ या अधिक भजन चुनने पर स्वतः मुखपृष्ठ व अनुक्रमणिका (Table of Contents) जुड़ जाती है।',
-    homeSeoTitle: 'BhajanPDF.in: हरिपाठ PDF, कृष्ण भजन व संत वाणी संग्रह हिंदी में',
+    homeSeoTitle: 'भजन PDF व संपूर्ण हरिपाठ हिंदी संग्रह | BhajanPDF',
     homeSeoDesc:
-      'हरिपाठ, अच्युतम केशवम, वैष्णव जन तो और संत तुकाराम अभंग हिंदी व मराठी PDF डाउनलोड करें।',
+      'संत ज्ञानेश्वर के २८ अभंगों का संपूर्ण हरिपाठ, सुंदर ते ध्यान अभंग और अच्युतम केशवम कृष्ण भजन की निःशुल्क A4 PDF डाउनलोड करें।',
   },
   mr: {
     navMain: 'भजन व अभंग',
@@ -94,10 +94,10 @@ export const SITE_UI = {
     navFestivals: 'सत्संग',
     navBuilder: 'भजन पुस्तिका',
     homeBadge: 'मराठी बाळबोध · वारकरी अभंग · वेक्टर PDF',
-    homeH1: 'संत वाणी अभंग, हरिपाठ व भजन मंडळ PDF पुस्तिका',
+    homeH1: 'भजन मराठी अभंग PDF व वारकरी हरिपाठ पुस्तिका',
     homeLead:
-      'संत ज्ञानेश्वर महाराजांचा हरिपाठ, तुकोबांचे अभंग व भजने मराठी बाळबोध, हिंदी, हिंग्लिश व अर्थासह वाचा आणि अनुक्रमणिकेसह A4 PDF बनवा.',
-    sectionMainTitle: 'हरिपाठ, अभंग व भजने (पठण + PDF)',
+      'ज्ञानेश्वर महाराजांचा संपूर्ण हरिपाठ (सर्व २८ अभंग), तुकाराम महाराजांचा सुंदर ते ध्यान अभंग आणि अच्युतम केशवम मराठी बाळबोध, हिंदी व अर्थासह वाचा आणि अनुक्रमणिकेसह A4 मराठी अभंग PDF डाउनलोड करा.',
+    sectionMainTitle: 'हरिपाठ, मराठी अभंग व भजन (पठण + PDF)',
     customBookletLink: 'भजन मंडळ पुस्तिका PDF बनवा →',
     readAndPdfCta: 'वाचन व PDF',
     downloadPdfCta: 'PDF डाउनलोड',
@@ -109,9 +109,9 @@ export const SITE_UI = {
     customizePdfHeading: 'तुमची भजन पुस्तिका PDF डाउनलोड करा',
     customizePdfSub:
       '३+ अभंग किंवा भजने निवडल्यास मुखपृष्ठ व अनुक्रमणिका (Index) आपोआप तयार होते.',
-    homeSeoTitle: 'BhajanPDF.in: श्री हरिपाठ मराठी PDF, तुकाराम अभंग व भजन पुस्तिका',
+    homeSeoTitle: 'भजन मराठी अभंग PDF व संपूर्ण हरिपाठ | BhajanPDF',
     homeSeoDesc:
-      'संत ज्ञानेश्वर हरिपाठ मराठी PDF, सुंदर ते ध्यान अभंग, अच्युतम केशवम व भजन मंडळ पुस्तिका डाउनलोड करा.',
+      'मराठी अभंग PDF आणि वारकरी भजन पुस्तिका: संत ज्ञानेश्वरांचा संपूर्ण २८ अभंग हरिपाठ, तुकाराम अभंग व अच्युतम केशवम A4 PDF मध्ये डाउनलोड करा.',
   },
 } as const;
 

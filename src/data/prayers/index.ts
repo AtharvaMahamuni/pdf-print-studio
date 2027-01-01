@@ -2,13 +2,11 @@ import type { DevotionalDocument } from '../../types/devotional';
 import { haripath } from './haripath';
 import { sundarTeDhyan } from './sundar-te-dhyan';
 import { achyutamKeshavam } from './achyutam-keshavam';
-import { vaishnavaJanaTo } from './vaishnava-jana-to';
 
 export const PRAYERS: DevotionalDocument[] = [
   haripath,
   sundarTeDhyan,
   achyutamKeshavam,
-  vaishnavaJanaTo,
 ];
 
 export function getPrayerBySlug(slug: string): DevotionalDocument | undefined {

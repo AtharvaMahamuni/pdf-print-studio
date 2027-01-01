@@ -71,8 +71,16 @@ export function initReaderControls(): void {
   const reader = document.getElementById('prayer-reader');
   if (!reader) return;
 
+  const readerH1 = document.getElementById('reader-h1');
+  let titleMap: Partial<Record<LanguageCode, string>> | null = null;
+  if (readerH1?.dataset.titles) {
+    try {
+      titleMap = JSON.parse(readerH1.dataset.titles) as Partial<Record<LanguageCode, string>>;
+    } catch {}
+  }
+
   const langButtons = Array.from(reader.querySelectorAll<HTMLButtonElement>('[data-set-lang]'));
-  const applyLang = (lang: LanguageCode) => {
+  const applyLang = (lang: LanguageCode, updateHeading = false) => {
     reader.dataset.activeLang = lang;
     for (const btn of langButtons) {
       const active = btn.dataset.setLang === lang;
@@ -83,8 +91,14 @@ export function initReaderControls(): void {
       const isMatch = node.dataset.lang === lang;
       node.setAttribute('aria-hidden', String(!isMatch));
     }
-    for (const titleEl of document.querySelectorAll<HTMLElement>('[data-title-lang]')) {
-      titleEl.hidden = titleEl.dataset.titleLang !== lang;
+    if (updateHeading && readerH1 && titleMap?.[lang]) {
+      readerH1.textContent = titleMap[lang]!;
+      readerH1.lang = lang === 'hinglish' ? 'hi-Latn' : lang;
+      const isDeva = lang === 'hi' || lang === 'mr';
+      readerH1.classList.toggle('deva-title', isDeva);
+      readerH1.style.fontFamily = isDeva ? '' : 'var(--font-sans)';
+      readerH1.style.letterSpacing = isDeva ? '' : '-0.02em';
+      readerH1.style.fontWeight = isDeva ? '' : '400';
     }
     try {
       localStorage.setItem('ab_lang', lang);
@@ -92,12 +106,12 @@ export function initReaderControls(): void {
   };
 
   const initialLang = (reader.dataset.defaultLang as LanguageCode) || 'hi';
-  applyLang(initialLang);
+  applyLang(initialLang, false);
 
   for (const btn of langButtons) {
     btn.addEventListener('click', () => {
       const lang = btn.dataset.setLang as LanguageCode;
-      if (lang) applyLang(lang);
+      if (lang) applyLang(lang, true);
     });
   }
 

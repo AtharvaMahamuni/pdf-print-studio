@@ -30,16 +30,19 @@ const defaultLang: LanguageCode =
 
   <header class="reader-hero-header">
     {doc.composer && <span class="mono-badge" style="margin-bottom: 10px;">{doc.composer}</span>}
-    <h1 class="deva-title" style="margin: 0 0 6px; font-size: clamp(1.75rem, 3.8vw, 2.45rem); line-height: 1.25;">
-      <span data-title-lang="hi" lang="hi" hidden={defaultLang !== 'hi'}>{doc.titles.hi}</span>
-      <span data-title-lang="mr" lang="mr" hidden={defaultLang !== 'mr'}>{doc.titles.mr}</span>
-      <span data-title-lang="hinglish" lang="hi-Latn" hidden={defaultLang !== 'hinglish'} style="font-family: var(--font-sans); font-weight: 400; letter-spacing: -0.02em;">{doc.titles.hinglish}</span>
-      <span data-title-lang="en" lang="en" hidden={defaultLang !== 'en'} style="font-family: var(--font-sans); font-weight: 400; letter-spacing: -0.02em;">{doc.titles.en}</span>
-    </h1>
+    <h1
+      id="reader-h1"
+      class={locale === 'hi' || locale === 'mr' ? 'deva-title' : ''}
+      lang={locale}
+      data-titles={JSON.stringify(doc.titles)}
+      style={locale === 'hi' || locale === 'mr'
+        ? 'margin: 0 0 6px; font-size: clamp(1.75rem, 3.8vw, 2.45rem); line-height: 1.25;'
+        : 'margin: 0 0 6px; font-family: var(--font-sans); font-weight: 400; letter-spacing: -0.02em; font-size: clamp(1.7rem, 3.6vw, 2.3rem); line-height: 1.22;'}
+    >{doc.titles[locale]}</h1>
     <p style="margin: 0 0 8px; font-size: 0.9375rem; color: var(--color-muted);">
       {locale === 'hi' || locale === 'mr'
         ? `${doc.recitationMinutes} ${sharedUi.minutesUnit}`
-        : `${doc.titles.en}${doc.ragaTaal ? ` · ${doc.ragaTaal}` : ''} · ${doc.recitationMinutes} ${sharedUi.minutesUnit}`}
+        : `${doc.originLanguage === 'mr' ? doc.titles.mr : doc.titles.hi}${doc.ragaTaal ? ` · ${doc.ragaTaal}` : ''} · ${doc.recitationMinutes} ${sharedUi.minutesUnit}`}
     </p>
     <p style="margin: 0 auto; max-width: 58ch; font-size: 0.9375rem; color: var(--color-body); line-height: 1.6;">
       {whenToReciteText}
@@ -67,7 +70,7 @@ const defaultLang: LanguageCode =
   <div class="pothi-paper">
     {
       doc.segments.map((seg) => (
-        <article class="segment-card">
+        <article id={seg.id} class="segment-card">
           <div class="segment-header">
             <span style="font-size: 0.8125rem; font-weight: 500; color: var(--color-muted);">
               {seg.label || 'Verse'}

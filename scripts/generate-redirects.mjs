@@ -131,7 +131,7 @@ function addSingleRule(fromPath, toPath) {
   lines.push(`${cleanFrom} ${cleanTo} 301`);
 }
 const RETIRED_PRAYER_SLUGS = {
-  bhajanpdf: ['shri-krishna-govind-hare-murari-pdf'],
+  bhajanpdf: ['shri-krishna-govind-hare-murari-pdf', 'vaishnava-jana-to-bhajan-pdf'],
   mantrapdf: ['mahalakshmi-ashtakam-pdf', 'sankat-mochan-hanuman-ashtak-pdf'],
   aartipdf: [
     'hanuman-chalisa-pdf',

@@ -10,26 +10,26 @@ export const GUIDES: GuideArticle[] = [
       hinglish: 'Haripath Guide: Sampurna 28 Abhangas & Devaachiye Dwari Meaning',
     },
     seoTitles: {
-      en: "Haripath Guide: Sant Dnyaneshwar's 28 Abhangas & Meaning | BhajanPDF",
-      hi: 'संपूर्ण हरिपाठ २८ अभंग व देवाचिये द्वारीं अर्थ की जानकारी | BhajanPDF',
-      mr: 'संपूर्ण हरिपाठ माहिती: २८ अभंग, देवाचिये द्वारीं अर्थ व वारी परंपरा | BhajanPDF',
-      hinglish: 'Sampurna Haripath 28 Abhangas Overview & Devaachiye Dwari Guide | BhajanPDF',
+      en: 'Sampurna Haripath Guide: 28 Abhangas Explained | BhajanPDF',
+      hi: 'संपूर्ण हरिपाठ २८ अभंग व भावार्थ मार्गदर्शन | BhajanPDF',
+      mr: 'संपूर्ण हरिपाठ माहिती: २८ अभंग व वारी परंपरा | BhajanPDF',
+      hinglish: 'Sampurna Haripath 28 Abhangas Guide | BhajanPDF',
     },
     seoDescriptions: {
-      en: "Understand the structure of Sant Dnyaneshwar Maharaj's 28-Abhang Sampurna Haripath, simple meaning of Abhang 1 (Devaachiye Dwari), and daily Warkari recitation.",
-      hi: 'संत ज्ञानेश्वर महाराज रचित २८ अभंगों के संपूर्ण हरिपाठ की संरचना, पहले अभंग देवाचिये द्वारीं का भावार्थ और एकादशी पाठ परंपरा जानें।',
-      mr: 'संत ज्ञानेश्वर महाराजांच्या २८ अभंगांच्या हरिपाठाची रचना, देवाचिये द्वारीं अभंगाचा अर्थ आणि वारकरी भजन नियम जाणून घ्या.',
-      hinglish: 'Sant Dnyaneshwar Haripath ke 28 Abhangas ka parichay aur pehle abhang Devaachiye Dwari ka saral arth padhein.',
+      en: 'Explore Sant Dnyaneshwar Maharaj Sampurna Haripath (28 abhangas), Abhang 1 (Devaachiye Dwari) meaning, and link to the complete Haripath PDF with meaning.',
+      hi: 'संत ज्ञानेश्वर महाराज रचित २८ अभंगों के संपूर्ण हरिपाठ की संरचना, देवाचिये द्वारीं का भावार्थ और पूर्ण हरिपाठ PDF पाठ की परंपरा जानें।',
+      mr: 'संत ज्ञानेश्वर महाराजांच्या २८ अभंगांच्या संपूर्ण हरिपाठाची रचना, देवाचिये द्वारीं अभंगाचा अर्थ आणि वारकरी भजन नियम जाणून घ्या.',
+      hinglish: 'Sant Dnyaneshwar Sampurna Haripath ke 28 Abhangas ka parichay aur Devaachiye Dwari ka saral arth padhein.',
     },
     answerSummary:
-      'Sampurna Haripath is a sacred collection of 28 Marathi Abhangas composed by 13th-century saint Sant Dnyaneshwar Maharaj, all centered on accessible remembrance of God ("Hari mukhe mhana"). Abhang 1 ("Devaachiye Dwari") opens the sequence by assuring householders that even a brief sincere pause at the Divine threshold fulfills spiritual life.',
+      'Sampurna Haripath is a sacred collection of 28 Marathi Abhangas composed by 13th-century saint Sant Dnyaneshwar Maharaj, all centered on accessible remembrance of God ("Hari mukhe mhana"). BhajanPDF now hosts all 28 Abhangas in full with Marathi, Hindi, Hinglish transliteration, English meaning, and a free printable A4 Haripath PDF download.',
     answerSummaryByLocale: {
-      hi: 'संपूर्ण हरिपाठ १३वीं शताब्दी के संत श्री ज्ञानेश्वर महाराज रचित २८ मराठी अभंगों का पावन संग्रह है, जिसका मुख्य संदेश सरल नामस्मरण ("हरि मुखे म्हणा") है। इसका पहला अभंग "देवाचिये द्वारीं" यह आश्वासन देता है कि गृहस्थ कर्तव्य निभाते हुए भी सच्चे भाव से हरि-स्मरण जीवन को सार्थक कर देता है।',
-      mr: 'संपूर्ण हरिपाठ हा संत ज्ञानेश्वर महाराजांनी रचलेल्या २८ मराठी अभंगांचा पावन संग्रह असून त्यात सोप्या नामस्मरणाचा ("हरी मुखे म्हणा") संदेश दिला आहे. पहिल्या अभंगात ("देवाचिये द्वारीं") संत ज्ञानेश्वर सांगतात की संसार करता करता क्षणाचाही भावपूर्ण नामजप जीवन धन्य करतो.',
+      hi: 'संपूर्ण हरिपाठ १३वीं शताब्दी के संत श्री ज्ञानेश्वर महाराज रचित २८ मराठी अभंगों का पावन संग्रह है, जिसका मुख्य संदेश सरल नामस्मरण ("हरि मुखे म्हणा") है। अब BhajanPDF पर संपूर्ण हरिपाठ के सभी २८ अभंग हिंदी, मराठी, हिंग्लिश व A4 PDF डाउनलोड के साथ उपलब्ध हैं।',
+      mr: 'संपूर्ण हरिपाठ हा संत ज्ञानेश्वर महाराजांनी रचलेल्या २८ मराठी अभंगांचा पावन संग्रह असून त्यात सोप्या नामस्मरणाचा ("हरी मुखे म्हणा") संदेश दिला आहे. आता BhajanPDF वर सर्व २८ लिहिलेले अभंग मराठी भावार्थ व संपूर्ण A4 हरिपाठ PDF सह उपलब्ध आहेत.',
     },
     readingMinutes: 4,
     publishedAt: '2026-12-04',
-    updatedAt: '2026-12-06',
+    updatedAt: '2027-01-01',
     relatedPrayerSlugs: ['haripath-abhang-pdf', 'sundar-te-dhyan-abhang-pdf'],
     sourceNote: 'Sant Dnyaneshwar Maharaj Haripath (Warkari Sampradaya).',
     sourceNoteByLocale: {
@@ -41,7 +41,7 @@ export const GUIDES: GuideArticle[] = [
       headers: ['Aspect', 'Detail'],
       rows: [
         ['Composer', 'Sant Dnyaneshwar Maharaj (13th century, Alandi / Nevasa)'],
-        ['Total Abhangas in Full Text', '28 Marathi Abhangas (Abhang 1 featured on BhajanPDF for clean satsang booklets)'],
+        ['Total Abhangas in Full Text', 'All 28 Marathi Abhangas included in full with meaning & A4 Haripath PDF download'],
         ['Opening Refrain', 'Devaachiye dvari ubha kshanabhari / Hari mukhe mhana Hari mukhe mhana'],
         ['Traditional Time & Setting', 'Daily evening Warkari bhajans, Pandharpur Wari, Ashadhi & Kartiki Ekadashi'],
       ],
@@ -52,7 +52,7 @@ export const GUIDES: GuideArticle[] = [
         headers: ['तथ्य', 'विवरण'],
         rows: [
           ['रचयिता', 'संत ज्ञानेश्वर महाराज (१३वीं शताब्दी, आळंदी / नेवासा)'],
-          ['कुल अभंग', 'संपूर्ण पाठ में २८ अभंग (यहाँ प्रथम प्रमुख अभंग उपलब्ध)'],
+          ['कुल अभंग', 'संपूर्ण हरिपाठ के सभी २८ अभंग भावार्थ व A4 PDF सहित उपलब्ध'],
           ['प्रमुख ध्रुवपद', 'देवाचिये द्वारीं उभा क्षणभरी / हरी मुखे म्हणा हरी मुखे म्हणा'],
           ['गायन समय', 'दैनिक संध्या वारकरी भजन, पंढरपुर वारी, आषाढी व कार्तिकी एकादशी'],
         ],
@@ -62,7 +62,7 @@ export const GUIDES: GuideArticle[] = [
         headers: ['तपशील', 'माहिती'],
         rows: [
           ['रचयिता', 'संत ज्ञानेश्वर महाराज (१३वे शतक, आळंदी / नेवासे)'],
-          ['एकूण अभंग', 'मूळ हरिपाठात २८ अभंग (येथे पहिला अभंग अर्थ व PDF सह)'],
+          ['एकूण अभंग', 'संपूर्ण हरिपाठाचे सर्व २८ अभंग भावार्थ व A4 PDF सह उपलब्ध'],
           ['ध्रुवपद', 'देवाचिये द्वारीं उभा क्षणभरी / हरी मुखे म्हणा हरी मुखे म्हणा'],
           ['पठण परंपरा', 'नित्य सायंकाळचे भजन, पंढरपूर वारी, आषाढी व कार्तिकी एकादशी'],
         ],
@@ -114,14 +114,14 @@ export const GUIDES: GuideArticle[] = [
     },
     qa: [
       {
-        question: 'Does BhajanPDF include all 28 Abhangas or Abhang 1?',
+        question: 'Does BhajanPDF include all 28 Abhangas of Sampurna Haripath?',
         answer:
-          'BhajanPDF currently provides the full text of opening Abhang 1 (Devaachiye Dwari) across Marathi Balbodh, Hindi, Hinglish, and English translation so it pairs cleanly inside a printable satsang songbook.',
+          'Yes. The main Haripath page provides all 28 Abhangas (Abhang 1 Devaachiye Dwari through Abhang 28 Phalashruti) in Marathi Balbodh, Hindi, Hinglish, and English meaning, with a complete A4 Haripath PDF download.',
       },
       {
         question: 'What Abhangs are commonly sung right after Haripath?',
         answer:
-          'Warkari bhajan gatherings traditionally pair Haripath with Sant Tukaram’s Sundar Te Dhyan Ubhe Vitevari and close with Aarti.',
+          'Warkari bhajan gatherings traditionally pair Haripath with Sant Tukaram’s Sundar Te Dhyan Ubhe Vitevari and close with bhajan/aarti.',
       },
     ],
     qaByLocale: {
@@ -129,21 +129,21 @@ export const GUIDES: GuideArticle[] = [
         {
           question: 'संपूर्ण हरिपाठ में कितने अभंग हैं और इसकी रचना किसने की?',
           answer:
-            'संत ज्ञानेश्वर महाराज रचित संपूर्ण हरिपाठ में २८ मराठी अभंग हैं। यह पृष्ठ पहले प्रमुख अभंग "देवाचिये द्वारीं" को हिंदी व हिंग्लिश अर्थ सहित प्रस्तुत करता है।',
+            'संत ज्ञानेश्वर महाराज रचित संपूर्ण हरिपाठ में २८ मराठी अभंग हैं। मुख्य हरिपाठ पृष्ठ पर सभी २८ अभंग देवनागरी, हिंदी भावार्थ, हिंग्लिश व A4 PDF के साथ उपलब्ध हैं।',
         },
       ],
       mr: [
         {
           question: 'हरिपाठाचे एकूण अभंग किती आहेत आणि तो कधी म्हणावा?',
           answer:
-            'संत ज्ञानेश्वर महाराजांच्या संपूर्ण हरिपाठात २८ अभंग आहेत. वारकरी संप्रदायात रोज संध्याकाळी व एकादशीला टाळ-मृदंगाच्या गजरात हरिपाठ म्हटला जातो.',
+            'संत ज्ञानेश्वर महाराजांच्या संपूर्ण हरिपाठात २८ अभंग आहेत आणि ते सर्व BhajanPDF च्या मुख्य हरिपाठ पानावर अर्थ व PDF सह उपलब्ध आहेत. वारकरी संप्रदायात रोज संध्याकाळी व एकादशीला टाळ-मृदंगाच्या गजरात हरिपाठ म्हटला जातो.',
         },
       ],
       hinglish: [
         {
-          question: 'Sampurna Haripath mein kitne Abhang hain aur Abhang 1 ka arth kya hai?',
+          question: 'Sampurna Haripath mein kitne Abhang hain aur kya sabhi 28 yahan milenge?',
           answer:
-            'Sampurna Haripath mein Sant Dnyaneshwar Maharaj ke 28 Abhang hain. Abhang 1 ("Devaachiye Dwari") batata hai ki sansar ke kaam karte hue bhi "Hari" naam lene se mann shant aur pavitra rehta hai.',
+            'Haan. Sampurna Haripath mein Sant Dnyaneshwar Maharaj ke 28 Abhang hain aur main Haripath page par sabhi 28 Abhang meaning aur A4 PDF download ke saath uplabdh hain.',
         },
       ],
     },

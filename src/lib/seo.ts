@@ -1,7 +1,7 @@
 import type { QaItem, SiteLocale } from '../types/devotional';
 
 export const EDITORIAL_PUBLISHED_DATE = '2026-12-04';
-export const EDITORIAL_UPDATED_DATE = '2026-12-06';
+export const EDITORIAL_UPDATED_DATE = '2027-01-01';
 
 export function resolveQa(
   item: { qa?: QaItem[]; qaByLocale?: Partial<Record<SiteLocale, QaItem[]>> },

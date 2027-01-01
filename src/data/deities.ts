@@ -35,8 +35,8 @@ export const DEITIES: DeityMeta[] = [
     summary:
       'Timeless Krishna & Rama bhajans such as Achyutam Keshavam for evening satsangs and printable bhajan mandal booklets.',
     summaryByLocale: {
-      hi: 'संध्या सत्संग और पारिवारिक भजन मंडळ पुस्तिकाओं हेतु अच्युतम केशवम तथा श्री कृष्ण गोविंद हरे मुरारी जैसे पावन कृष्ण भजन।',
-      mr: 'सायंकाळच्या सत्संगासाठी आणि भजन मंडळ पुस्तिकेसाठी अच्युतम केशवम व श्रीकृष्ण गोविंद हरे मुरारी भजने मराठी PDF सह.',
+      hi: 'संध्या सत्संग और पारिवारिक भजन मंडळ पुस्तिकाओं हेतु अच्युतम केशवम जैसे पावन कृष्ण भजन।',
+      mr: 'सायंकाळच्या सत्संगासाठी आणि भजन मंडळ पुस्तिकेसाठी अच्युतम केशवम व तुकाराम अभंग मराठी PDF सह.',
     },
     recommendedDay: 'Wednesday & Janmashtami',
     recommendedDayByLocale: {
@@ -61,10 +61,10 @@ export const DEITIES: DeityMeta[] = [
     slug: 'vishnu',
     name: { hi: 'श्री हरि / विष्णु', mr: 'श्री हरी विष्णू', en: 'Lord Vishnu & Hari' },
     summary:
-      'Haripath, Vaishnava Jana To, and Ekadashi devotional hymns formatted with Sant/Composer notes and Bhavarth.',
+      'Sampurna Haripath (28 Abhangas) and Ekadashi devotional hymns formatted with Sant/Composer notes and Bhavarth.',
     summaryByLocale: {
-      hi: 'एकादशी व गुरुवार भजन हेतु संत ज्ञानेश्वर हरिपाठ एवं संत नरसिंह मेहता रचित वैष्णव जन तो भावार्थ सहित।',
-      mr: 'एकादशी व गुरुवारच्या पठणासाठी हरिपाठ, वैष्णव जन तो आणि संत रचना भावार्थासह.',
+      hi: 'एकादशी व गुरुवार भजन हेतु संत ज्ञानेश्वर संपूर्ण हरिपाठ (२८ अभंग) व कृष्ण भजन भावार्थ सहित।',
+      mr: 'एकादशी व गुरुवारच्या पठणासाठी संत ज्ञानेश्वरांचा संपूर्ण २८ अभंग हरिपाठ व अभंग भावार्थासह.',
     },
     recommendedDay: 'Ekadashi & Thursday',
     recommendedDayByLocale: {
@@ -72,10 +72,10 @@ export const DEITIES: DeityMeta[] = [
       mr: 'एकादशी आणि गुरुवार',
     },
     guideNote:
-      'Thursdays and Ekadashi fasts center on remembering Lord Hari through Sant Dnyaneshwar’s Haripath and Sant Narsinh Mehta’s timeless bhajan Vaishnava Jana To.',
+      'Thursdays and Ekadashi fasts center on remembering Lord Hari through Sant Dnyaneshwar’s 28-Abhang Sampurna Haripath.',
     guideNoteByLocale: {
-      hi: 'गुरुवार व एकादशी पर संत ज्ञानेश्वर के हरिपाठ और संत नरसिंह मेहता के वैष्णव जन तो के माध्यम से श्री हरि का स्मरण किया जाता है।',
-      mr: 'गुरुवारी आणि एकादशीला संत ज्ञानेश्वरांचा हरिपाठ व संत नरसिंह मेहतांचे वैष्णव जन तो हे भजन गायले जाते.',
+      hi: 'गुरुवार व एकादशी पर संत ज्ञानेश्वर के २८ अभंगों के संपूर्ण हरिपाठ के माध्यम से श्री हरि का स्मरण किया जाता है।',
+      mr: 'गुरुवारी आणि एकादशीला संत ज्ञानेश्वरांचा संपूर्ण हरिपाठ (२८ अभंग) भक्तिभावाने गायला जातो.',
     },
     qa: [
       {

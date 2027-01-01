@@ -17,19 +17,19 @@ export const achyutamKeshavam: DevotionalDocument = {
     hi: 'अच्युतम केशवम कृष्ण दामोदरम्',
     mr: 'अच्युतम केशवम कृष्ण दामोदरम्',
     hinglish: 'Achyutam Keshavam Krishna Damodaram',
-    en: 'Achyutam Keshavam Bhajan PDF',
+    en: 'Achyutam Keshavam PDF (Krishna Bhajan)',
   },
   seoTitles: {
-    en: 'Achyutam Keshavam Bhajan PDF: Krishna Lyrics, Meaning & Print | BhajanPDF',
-    hi: 'अच्युतम केशवम कृष्ण दामोदरम् भजन PDF: हिंदी बोल व अर्थ | BhajanPDF',
-    mr: 'अच्युतम केशवम कृष्ण दामोदरम् मराठी व हिंदी PDF | BhajanPDF',
-    hinglish: 'Achyutam Keshavam Krishna Damodaram Lyrics, Meaning & PDF | BhajanPDF',
+    en: 'Achyutam Keshavam PDF: Lyrics & Meaning | BhajanPDF',
+    hi: 'अच्युतम केशवम PDF: कृष्ण भजन हिंदी बोल व अर्थ | BhajanPDF',
+    mr: 'अच्युतम केशवम PDF: श्रीकृष्ण भजन मराठी व हिंदी बोल',
+    hinglish: 'Achyutam Keshavam PDF: Lyrics & Meaning | BhajanPDF',
   },
   seoDescriptions: {
-    en: 'Read and download Achyutam Keshavam Krishna Damodaram Bhajan PDF in Hindi, Marathi, Hinglish, and English.',
-    hi: 'श्रीकृष्ण भजन अच्युतम केशवम कृष्ण दामोदरम् संपूर्ण हिंदी बोल, भावार्थ व वेक्टर A4 PDF डाउनलोड करें।',
-    mr: 'अच्युतम केशवम कृष्ण दामोदरम् श्रीकृष्ण भजन मराठी, हिंदी व हिंग्लिशमध्ये वाचा आणि PDF डाउनलोड करा.',
-    hinglish: 'Achyutam Keshavam Krishna Damodaram lyrics Hinglish aur Hindi mein padhein aur free PDF download karein.',
+    en: 'Free Achyutam Keshavam PDF download: complete Krishna bhajan lyrics in Hindi, Marathi, Hinglish, and English meaning formatted for A4 printing.',
+    hi: 'लोकप्रिय कृष्ण भजन अच्युतम केशवम कृष्ण दामोदरम् के संपूर्ण हिंदी बोल, मीरा-शबरी भावार्थ व निःशुल्क A4 PDF यहाँ डाउनलोड करें।',
+    mr: 'अच्युतम केशवम कृष्ण दामोदरम् श्रीकृष्ण भजन मराठी, हिंदी व हिंग्लिशमध्ये वाचा आणि स्वच्छ A4 PDF मोफत डाउनलोड करा.',
+    hinglish: 'Achyutam Keshavam PDF download: lyrics of Achyutam Keshavam Hindi aur Hinglish mein arth ke saath.',
   },
   segments: [
     {
@@ -58,7 +58,7 @@ export const achyutamKeshavam: DevotionalDocument = {
       hi: 'पारिवारिक भजन संध्या, श्रीकृष्ण जन्माष्टमी और आनंदमयी सत्संग में गाया जाता है।',
       mr: 'कौटुंबिक भजन संध्या, श्रीकृष्ण जन्माष्टमी व सामूहिक सत्संगात गायले जाते.',
     },
-    traditionalSequenceNextSlug: 'vaishnava-jana-to-bhajan-pdf',
+    traditionalSequenceNextSlug: 'haripath-abhang-pdf',
     scienceAndMindfulnessNote: 'Call-and-response refrain structure creates effortless emotional warmth during group singing.',
     scienceAndMindfulnessNoteByLocale: {
       hi: 'प्रश्न-उत्तर (जुगलबंदी) शैली में समवेत भजन गायन पूरे समूह में सहज आनंद और आत्मीयता लाता है।',
@@ -82,9 +82,9 @@ export const achyutamKeshavam: DevotionalDocument = {
         'Families and satsang groups sing it during evening prayers, Krishna Janmashtami, Rama Navami, Ekadashi bhajans, and calm family sing-alongs.',
     },
     {
-      question: 'Can I download Achyutam Keshavam lyrics in Hinglish and Hindi PDF?',
+      question: 'Where can I get Achyutam Keshavam PDF in Hindi and Hinglish?',
       answer:
-        'Yes. Choose Hinglish, Hindi, Marathi, or English meaning above, or bundle 3+ bhajans below to generate a printable A4 Bhajan Mandal songbook with an automatic Table of Contents.',
+        'Use the script tabs above for Hindi Devanagari, Marathi, Hinglish, or English meaning, then export a clean Achyutam Keshavam PDF download below — or bundle it into a Krishna bhajan PDF booklet with Haripath and Sundar Te Dhyan.',
     },
   ],
   qaByLocale: {
@@ -93,6 +93,11 @@ export const achyutamKeshavam: DevotionalDocument = {
         question: 'अच्युतम केशवम भजन में भगवान के किन नामों का स्मरण है?',
         answer:
           'मुख्य ध्रुवपद में अच्युत, केशव, कृष्ण, दामोदर, राम, नारायण और जानकी वल्लभ: भगवान विष्णु के इन आठ पावन नामों का स्तवन है।',
+      },
+      {
+        question: 'यह कृष्ण भजन PDF हिंदी में कैसे डाउनलोड करें?',
+        answer:
+          'नीचे PDF अनुभाग से सीधे Achyutam Keshavam PDF हिंदी या द्विभाषी (देवनागरी + हिंग्लिश) रूप में बड़े व साफ़ A4 प्रिंट के लिए डाउनलोड कर सकते हैं।',
       },
     ],
     mr: [
